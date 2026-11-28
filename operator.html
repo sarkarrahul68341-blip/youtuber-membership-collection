@@ -14,8 +14,9 @@
     .inp, .sel { width: 100%; padding: 10px 12px; border-radius: 12px; background: #0b0b11; border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 13px; }
     .pass-row { display: flex; gap: 8px; align-items: center; }
     .eye-btn { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #1e1e2b; color: #f4f4f6; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 12px; }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
     .btn-red { background: #ff2e54; color: #fff; }
+    .btn-del { background: #27151c; color: #ff6b86; border: 1px solid rgba(255,46,84,0.45); }
     .btn-gold { background: #ffb800; color: #09090d; }
     .qr-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -37,7 +38,7 @@
 
   <div id="panelCard" class="box" style="display:none;">
     <h1>All Operator Panel</h1>
-    <p class="sub">Set videos (Slots 1–20 across 20 profiles) & ₹45 / ₹99 QR codes</p>
+    <p class="sub">Set or delete videos (Slots 1–20 across 20 profiles) & ₹45 / ₹99 QR codes</p>
 
     <label>1. Select Creator Profile (1–20)</label>
     <select id="creatorSel" class="sel"></select>
@@ -53,6 +54,7 @@
     <input id="vidFile" type="file" accept="video/*" style="margin-top:8px;font-size:12px;color:#a1a1aa;width:100%;" />
 
     <button id="saveVidBtn" class="btn btn-red" type="button">Save Video For Selected Slot</button>
+    <button id="delVidBtn" class="btn btn-del" type="button">Delete Video For Selected Slot</button>
     <div id="vidStatus" class="status"></div>
 
     <div class="qr-box">
@@ -114,29 +116,44 @@
         });
       }
 
+      async function deleteBlob(id) {
+        const db = await openMediaDb();
+        if (!db) return false;
+        return new Promise(resolve => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      }
+
       function makeThumb(text) {
         const safe = String(text || '1080p Video').replace(/[<>&"]/g, '');
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">${safe}</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>`;
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
+      function createDefaultSlotVideo(cIdx, slot) {
+        const isFree = slot < 3;
+        const tier = isFree ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
+        const num = slot + 1;
+        const label = isFree ? `Free Video ${num}` : `Members Lock ${num}`;
+        return {
+          id: `c${cIdx + 1}-v${num}`,
+          cIdx,
+          title: `Creator ${cIdx + 1} — ${label}`,
+          tier,
+          thumb: makeThumb(`${label} • 1080p`),
+          url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+          isLocal: false
+        };
+      }
+
       function buildDefaultVideos() {
         const list = [];
         for (let cIdx = 0; cIdx < 20; cIdx++) {
           for (let slot = 0; slot < 20; slot++) {
-            const isFree = slot < 3;
-            const tier = isFree ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
-            const num = slot + 1;
-            const label = isFree ? `Free Video ${num}` : `Members Lock ${num}`;
-            list.push({
-              id: `c${cIdx + 1}-v${num}`,
-              cIdx,
-              title: `Creator ${cIdx + 1} — ${label}`,
-              tier,
-              thumb: makeThumb(`${label} • 1080p`),
-              url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-              isLocal: false
-            });
+            list.push(createDefaultSlotVideo(cIdx, slot));
           }
         }
         return list;
@@ -256,6 +273,25 @@
 
         persistAllState();
         document.getElementById('vidStatus').textContent = `Saved Slot ${slotIdx + 1} for ${profiles[cIdx].name}!`;
+      });
+
+      document.getElementById('delVidBtn').addEventListener('click', async () => {
+        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
+        const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
+        const id = `c${cIdx + 1}-v${slotIdx + 1}`;
+
+        await deleteBlob(id);
+        const defaultItem = createDefaultSlotVideo(cIdx, slotIdx);
+        const idx = videos.findIndex(v => v.id === id);
+        if (idx !== -1) videos[idx] = defaultItem;
+        else videos.push(defaultItem);
+
+        persistAllState();
+        document.getElementById('vidTitle').value = defaultItem.title;
+        document.getElementById('vidUrl').value = '';
+        document.getElementById('vidFile').value = '';
+        stagedFile = null;
+        document.getElementById('vidStatus').textContent = `Deleted custom video & reset Slot ${slotIdx + 1} for ${profiles[cIdx].name}!`;
       });
 
       document.getElementById('qr45Inp').addEventListener('change', e => {
