@@ -226,7 +226,7 @@
   </style>
 </head>
 <body>
-    <header class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon">▶</div>
@@ -415,8 +415,8 @@
       </div>
       <div id="plStage" style="aspect-ratio:16/9; background:#000; width:100%;"></div>
     </div>
-            </div>
-              <script>
+          </div>
+            <script>
     (function () {
       const MAX_BYTES = 500 * 1024 * 1024;
       const PALETTE = ['#3b82f6','#10b981','#f59e0b','#ec4899','#8b5cf6','#06b6d4','#ef4444','#14b8a6'];
@@ -562,12 +562,13 @@
       let upiId = 'creator@upi';
       let qrAmount = 99;
       let activeBlobUrl = '';
+      let editingVideoId = null;
 
       try {
         const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
         if (Array.isArray(sp) && sp.length === 20) profiles = sp;
         const sv = JSON.parse(localStorage.getItem('ympc_v4') || 'null');
-        if (Array.isArray(sv) && sv.length) videos = sv;
+        if (Array.isArray(sv)) videos = sv;
         const st = localStorage.getItem('ympc_t4');
         if (st) userTier = st;
         const sq = localStorage.getItem('ympc_q4');
@@ -577,6 +578,41 @@
       } catch (e) {}
 
       document.getElementById('upiInp').value = upiId;
+
+      const vidEditModal = document.createElement('div');
+      vidEditModal.className = 'modal-overlay';
+      vidEditModal.innerHTML = `
+        <div class="modal-card">
+          <div class="m-head">
+            <h3 class="m-title">Manage Video (Edit / Delete)</h3>
+            <button id="closeVidEdit" class="m-x" type="button">✕</button>
+          </div>
+          <div class="m-field">
+            <label>Video Title</label>
+            <input id="veTitle" class="inp" type="text" />
+          </div>
+          <div class="m-field">
+            <label>Creator Profile</label>
+            <select id="veCreator" class="sel"></select>
+          </div>
+          <div class="m-field">
+            <label>Access Tier</label>
+            <select id="veTier" class="sel">
+              <option value="free">Free Preview</option>
+              <option value="silver">₹45 Silver</option>
+              <option value="gold">₹99 Gold VIP</option>
+            </select>
+          </div>
+          <div class="m-foot" style="justify-content:space-between;">
+            <button id="veDeleteBtn" class="pill-btn active-red" type="button">🗑 Delete Video</button>
+            <div style="display:flex; gap:8px;">
+              <button id="cancelVidEdit" class="pill-btn" type="button">Cancel</button>
+              <button id="saveVidEdit" class="pill-btn active-gold" type="button">Save</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(vidEditModal);
 
       function refreshQrBox(amt) {
         if (amt) qrAmount = amt;
@@ -679,6 +715,23 @@
         return false;
       }
 
+      async function removeVideoById(id) {
+        const target = videos.find(item => item.id === id);
+        if (!target) return;
+        videos = videos.filter(item => item.id !== id);
+        if (target.isLocal) await deleteVideoBlob(id);
+        saveState();
+        renderVideos();
+      }
+
+      function openVideoEditor(v) {
+        editingVideoId = v.id;
+        document.getElementById('veTitle').value = v.title;
+        document.getElementById('veCreator').innerHTML = profiles.map((p, i) => `<option value="${i}" ${i === v.cIdx ? 'selected' : ''}>${p.name}</option>`).join('');
+        document.getElementById('veTier').value = v.tier;
+        vidEditModal.classList.add('show');
+      }
+
       function renderVideos() {
         const q = document.getElementById('searchInp').value.trim().toLowerCase();
         const tf = document.getElementById('tierFilt').value;
@@ -697,6 +750,11 @@
         document.getElementById('listCount').textContent = `${list.length} Video Box${list.length === 1 ? '' : 'es'}`;
         const grid = document.getElementById('videosGrid');
         grid.innerHTML = '';
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="card-box" style="grid-column:1/-1;text-align:center;color:#a1a1aa;">No videos here yet. Tap <b>+ Upload</b> to add a new video.</div>`;
+          return;
+        }
 
         list.forEach(v => {
           const c = profiles[v.cIdx] || profiles[0];
@@ -718,17 +776,21 @@
                 <div class="vid-t">${v.title}</div>
                 <div class="vid-m">${c.name} • 1080p${v.isLocal ? ' • Saved File' : ''}</div>
               </div>
-              <button type="button" class="pill-btn del-vid-btn" style="padding:4px 8px; font-size:11px;">✕</button>
+              <button type="button" class="pill-btn edit-vid-btn" style="padding:5px 9px; font-size:11px;" title="Edit Video">✎</button>
+              <button type="button" class="pill-btn active-red del-vid-btn" style="padding:5px 9px; font-size:11px;" title="Delete Video">🗑</button>
             </div>
           `;
 
-          const delBtn = box.querySelector('.del-vid-btn');
-          delBtn.addEventListener('click', async e => {
+          box.querySelector('.edit-vid-btn').addEventListener('click', e => {
             e.stopPropagation();
-            videos = videos.filter(item => item.id !== v.id);
-            if (v.isLocal) await deleteVideoBlob(v.id);
-            saveState();
-            renderVideos();
+            openVideoEditor(v);
+          });
+
+          box.querySelector('.del-vid-btn').addEventListener('click', async e => {
+            e.stopPropagation();
+            if (confirm(`Delete "${v.title}" permanently?`)) {
+              await removeVideoById(v.id);
+            }
           });
 
           box.addEventListener('click', async () => {
@@ -764,6 +826,33 @@
         });
       }
 
+      document.getElementById('closeVidEdit').addEventListener('click', () => vidEditModal.classList.remove('show'));
+      document.getElementById('cancelVidEdit').addEventListener('click', () => vidEditModal.classList.remove('show'));
+      document.getElementById('saveVidEdit').addEventListener('click', () => {
+        const idx = videos.findIndex(item => item.id === editingVideoId);
+        if (idx !== -1) {
+          const newTitle = document.getElementById('veTitle').value.trim();
+          const newCreator = parseInt(document.getElementById('veCreator').value, 10) || 0;
+          const newTier = document.getElementById('veTier').value;
+          if (newTitle) {
+            videos[idx].title = newTitle;
+            videos[idx].thumb = makeThumb(newTitle.slice(0, 22));
+          }
+          videos[idx].cIdx = newCreator;
+          videos[idx].tier = newTier;
+          saveState();
+          renderVideos();
+        }
+        vidEditModal.classList.remove('show');
+      });
+      document.getElementById('veDeleteBtn').addEventListener('click', async () => {
+        if (!editingVideoId) return;
+        if (confirm('Delete this video permanently?')) {
+          await removeVideoById(editingVideoId);
+          vidEditModal.classList.remove('show');
+        }
+      });
+
       function openEdit() {
         tempAv = '';
         document.getElementById('editModalTitle').textContent = 'Edit Creator Profile';
@@ -797,99 +886,4 @@
       });
 
       function openUpload() {
-        stagedFiles = [];
-        document.getElementById('upFiles').value = '';
-        document.getElementById('upTitle').value = '';
-        document.getElementById('upUrl').value = '';
-        document.getElementById('upErr').textContent = '';
-        document.getElementById('upFileText').textContent = 'No file selected';
-        const sel = document.getElementById('upCreator');
-        sel.innerHTML = profiles.map((p, i) => `<option value="${i}" ${i === selected ? 'selected' : ''}>${p.name}</option>`).join('');
-        document.getElementById('uploadModal').classList.add('show');
-      }
-      ['openUp1', 'openUp2'].forEach(id => {
-        document.getElementById(id).addEventListener('click', openUpload);
-      });
-      document.getElementById('upFiles').addEventListener('change', e => {
-        const arr = Array.from(e.target.files || []);
-        stagedFiles = arr.filter(f => f.size <= MAX_BYTES);
-        document.getElementById('upErr').textContent = arr.some(f => f.size > MAX_BYTES) ? 'Some file exceeded 500MB limit.' : '';
-        document.getElementById('upFileText').textContent = stagedFiles.length
-          ? stagedFiles.map(f => `${f.name} (${(f.size / 1048576).toFixed(1)}MB)`).join(', ')
-          : 'No file selected';
-      });
-      document.getElementById('pubUp').addEventListener('click', async () => {
-        const cIdx = parseInt(document.getElementById('upCreator').value, 10) || 0;
-        const vt = document.getElementById('upTier').value;
-        const title = document.getElementById('upTitle').value.trim();
-        const url = document.getElementById('upUrl').value.trim();
-
-        if (!stagedFiles.length && !url) {
-          document.getElementById('upErr').textContent = 'Select a video file (max 500MB) or link.';
-          return;
-        }
-
-        const added = [];
-        for (let idx = 0; idx < stagedFiles.length; idx++) {
-          const f = stagedFiles[idx];
-          const vidId = `f-${Date.now()}-${idx}`;
-          const clean = f.name.replace(/\.[^/.]+$/, '');
-          await saveVideoBlob(vidId, f);
-          added.push({
-            id: vidId,
-            cIdx,
-            title: stagedFiles.length === 1 && title ? title : clean,
-            tier: vt,
-            thumb: makeThumb(clean.slice(0, 22)),
-            url: '',
-            isLocal: true,
-            isNew: true
-          });
-        }
-
-        if (url) {
-          const finalT = title || `${profiles[cIdx].name} — 1080p Video`;
-          added.push({
-            id: `u-${Date.now()}`,
-            cIdx,
-            title: finalT,
-            tier: vt,
-            thumb: makeThumb(finalT.slice(0, 22)),
-            url,
-            isLocal: false,
-            isNew: true
-          });
-        }
-
-        videos = [...added.reverse(), ...videos];
-        saveState();
-        document.getElementById('uploadModal').classList.remove('show');
-        renderVideos();
-        document.getElementById('videosSection').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      document.getElementById('openPasses').addEventListener('click', () => {
-        refreshQrBox(qrAmount);
-        document.getElementById('passesModal').classList.add('show');
-      });
-      document.getElementById('buy45').addEventListener('click', () => {
-        refreshQrBox(45);
-        setTier('silver');
-      });
-      document.getElementById('buy99').addEventListener('click', () => {
-        refreshQrBox(99);
-        setTier('gold');
-      });
-      document.getElementById('qrFile').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          customQrImg = r.result;
-          try { localStorage.setItem('ympc_q4', customQrImg); } catch (err) {}
-          refreshQrBox(qrAmount);
-        };
-        r.readAsDataURL(f);
-      });
-      document.getElementById('saveQr').addEventListener('click', () => {
-        const enteredUpi = document.getEleme
+        st
