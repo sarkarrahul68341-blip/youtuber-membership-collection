@@ -3,436 +3,320 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operator Console</title>
+  <title>Operator Control Panel — ₹45 & ₹99 QR</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #09090d; color: #f4f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; }
-    .box { max-width: 540px; margin: 24px auto; background: #14141d; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 18px; }
-    h1 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
-    .sub { margin: 0 0 14px; font-size: 12px; color: #a1a1aa; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #d4d4d8; margin: 10px 0 5px; }
-    .inp, .sel { width: 100%; padding: 10px 12px; border-radius: 12px; background: #0b0b11; border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 13px; }
-    .pass-row { display: flex; gap: 8px; align-items: center; }
-    .eye-btn { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #1e1e2b; color: #f4f4f6; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
-    .btn-red { background: #ff2e54; color: #fff; }
-    .btn-del { background: #27151c; color: #ff6b86; border: 1px solid rgba(255,46,84,0.45); }
-    .btn-gold { background: #ffb800; color: #09090d; }
-    .btn-blue { background: #2563eb; color: #fff; }
-    .sec-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
-    .prof-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-    .avatar-prev { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; background: #0b0b11; border: 2px solid #ffb800; flex-shrink: 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .status { font-size: 11px; color: #34d399; margin-top: 6px; min-height: 16px; }
-    .top-link { display: inline-block; margin-top: 12px; font-size: 12px; color: #ffd15c; text-decoration: none; font-weight: 700; }
+    body {
+      margin: 0;
+      background: #09090d;
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+    }
+    .wrap {
+      max-width: 540px;
+      margin: 10px auto;
+      background: #14141d;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 20px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fbbf24;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .sub {
+      margin: 0 0 18px;
+      font-size: 12px;
+      color: #a1a1aa;
+      line-height: 1.5;
+    }
+    .card {
+      background: #1b1c28;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #e4e4e7;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0b0b11;
+      color: #ffffff;
+      font-size: 13px;
+    }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .qr-card {
+      background: #ffffff;
+      color: #111318;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .qr-holder {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .qr-holder canvas,
+    .qr-holder img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      display: block;
+    }
+    .pill-45 {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .pill-99 {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .upi-uri {
+      margin-top: 6px;
+      font-size: 10px;
+      color: #4b5563;
+      word-break: break-all;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-save {
+      background: #10b981;
+      color: #052e16;
+    }
+    .btn-clear {
+      background: #27272f;
+      color: #e4e4e7;
+      font-size: 12px;
+      padding: 10px;
+    }
+    .msg {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      font-size: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .links a {
+      color: #fbbf24;
+      text-decoration: none;
+      font-weight: 700;
+    }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 </head>
 <body>
-  <div id="authCard" class="box" style="max-width:380px;">
-    <h1>Operator Login</h1>
-    <p class="sub">Enter secret password to open console</p>
-    <div class="pass-row">
-      <input id="passInp" class="inp" type="password" autocomplete="off" placeholder="Enter PIN (524678)" />
-      <button id="togglePassBtn" class="eye-btn" type="button">Show</button>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1>Operator Panel</h1>
+      <span class="badge">₹45 &amp; ₹99 Fixed</span>
     </div>
-    <button id="loginBtn" class="btn btn-gold" type="button">Unlock</button>
-    <div id="authMsg" style="font-size:12px;color:#ff6b86;margin-top:8px;"></div>
+    <p class="sub">
+      Payee: <strong>Subrata Sarkar</strong> • Default UPI: <strong>puja6489@ptyes</strong><br />
+      Save karne par main page aur payment page par fixed ₹45 aur ₹99 QR update ho jayega.
+    </p>
+
+    <div class="card">
+      <label for="upiInput">UPI ID</label>
+      <input id="upiInput" type="text" value="puja6489@ptyes" placeholder="puja6489@ptyes" />
+    </div>
+
+    <div class="card">
+      <label>Fixed Amount QR Codes (Alag-Alag Price Lock)</label>
+      <div class="qr-grid">
+        <div class="qr-card">
+          <div id="holder45" class="qr-holder"></div>
+          <span class="pill-45">₹45 Silver Fixed</span>
+          <div id="uri45" class="upi-uri"></div>
+        </div>
+        <div class="qr-card">
+          <div id="holder99" class="qr-holder"></div>
+          <span class="pill-99">₹99 VIP Fixed</span>
+          <div id="uri99" class="upi-uri"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label for="upload45">Custom ₹45 QR Image Upload (Optional)</label>
+      <input id="upload45" type="file" accept="image/*" />
+      <div style="height: 10px;"></div>
+      <label for="upload99">Custom ₹99 VIP QR Image Upload (Optional)</label>
+      <input id="upload99" type="file" accept="image/*" />
+    </div>
+
+    <button id="saveAllBtn" class="btn btn-save" type="button">Save UPI &amp; Both Fixed QR Codes</button>
+    <button id="resetQrBtn" class="btn btn-clear" type="button">Reset to Auto ₹45 &amp; ₹99 Fixed QRs</button>
+
+    <div id="saveMsg" class="msg">Saved! UPI ID aur ₹45 / ₹99 fixed QR settings save ho gaye hain.</div>
+
+    <div class="links">
+      <a href="./index.html">← Main Storefront</a>
+      <a href="./pay.html">Direct Pay Page →</a>
+    </div>
   </div>
-
-  <div id="panelCard" class="box" style="display:none;">
-    <h1>All Operator Panel</h1>
-    <p class="sub">Edit profiles, videos (Slots 1–20) & ₹45 / ₹99 QR codes</p>
-
-    <label>1. Select Creator Profile (1–20)</label>
-    <select id="creatorSel" class="sel"></select>
-
-    <div class="sec-box">
-      <div style="font-size:13px;font-weight:800;color:#60a5fa;">Profile Name & Photo Settings</div>
-      <label>Creator Name</label>
-      <input id="profNameInp" class="inp" type="text" placeholder="Enter creator name..." />
-      <div class="prof-row">
-        <img id="avatarPreview" class="avatar-prev" alt="Avatar" />
-        <div style="flex:1;">
-          <label style="margin-top:0;">Profile Photo (Gallery Image)</label>
-          <input id="profPhotoInp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
-        </div>
-      </div>
-      <div class="grid-2">
-        <button id="saveProfBtn" class="btn btn-blue" type="button">Save Name & Photo</button>
-        <button id="removePhotoBtn" class="btn btn-del" type="button">Remove Photo</button>
-      </div>
-      <div id="profStatus" class="status"></div>
-    </div>
-
-    <div class="sec-box">
-      <label>2. Select Video Slot (1–20 • Slots 1–3 Free, 4–20 Locked)</label>
-      <select id="slotSel" class="sel"></select>
-
-      <label>Video Title</label>
-      <input id="vidTitle" class="inp" type="text" placeholder="Enter video title..." />
-
-      <label>Video Link (.mp4 / YouTube) OR Local File (Up to 1GB)</label>
-      <input id="vidUrl" class="inp" type="text" placeholder="https://.../video.mp4 or https://youtu.be/..." />
-      <input id="vidFile" type="file" accept="video/*" style="margin-top:8px;font-size:12px;color:#a1a1aa;width:100%;" />
-
-      <button id="saveVidBtn" class="btn btn-red" type="button">Save Video For Selected Slot</button>
-      <button id="delVidBtn" class="btn btn-del" type="button">Delete Video For Selected Slot</button>
-      <div id="vidStatus" class="status"></div>
-    </div>
-
-    <div class="sec-box">
-      <div style="font-size:13px;font-weight:800;color:#ffb800;">3. QR Code & UPI Settings (₹45 & ₹99)</div>
-      <label>UPI ID (Both ₹45 & ₹99)</label>
-      <input id="upiInp" class="inp" type="text" placeholder="yourname@upi" />
-      <div class="grid-2">
-        <div>
-          <label>₹45 Custom QR (Optional)</label>
-          <input id="qr45Inp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
-        </div>
-        <div>
-          <label>₹99 VIP Custom QR (Optional)</label>
-          <input id="qr99Inp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
-        </div>
-      </div>
-      <button id="saveQrBtn" class="btn btn-gold" type="button">Save UPI & Both QR Codes</button>
-      <div id="qrStatus" class="status"></div>
-    </div>
-
-    <a class="top-link" href="./index.html">← Open Main User Site</a>
-  </div>
-
-  <script>
+    <script>
     (function () {
-      const MAX_BYTES = 1024 * 1024 * 1024;
-      const DB_NAME = 'ympc_media_db_v1';
-      const STORE_NAME = 'videos_store';
-      const OPERATOR_PIN = '524678';
+      const DEFAULT_UPI = 'puja6489@ptyes';
+      const PAYEE_NAME = 'Subrata Sarkar';
 
-      let profiles = Array.from({ length: 20 }, (_, i) => ({ name: 'Creator ' + (i + 1), avatar: '' }));
-      let videos = [];
-      let upiId = 'creator@upi';
-      let qr45Custom = '';
-      let qr99Custom = '';
-      let stagedFile = null;
-      let stagedAvatar = null;
+      const upiInput = document.getElementById('upiInput');
+      const holder45 = document.getElementById('holder45');
+      const holder99 = document.getElementById('holder99');
+      const uri45El = document.getElementById('uri45');
+      const uri99El = document.getElementById('uri99');
+      const saveMsg = document.getElementById('saveMsg');
 
-      function defaultAvatarSvg(name) {
-        const ch = String(name || 'C').trim().charAt(0).toUpperCase() || 'C';
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#ff2e54"/><text x="60" y="74" text-anchor="middle" font-size="52" font-family="sans-serif" font-weight="bold" fill="#fff">' + ch + '</text></svg>';
-        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      function buildUri(upi, amount) {
+        return 'upi://pay?pa=' + encodeURIComponent(upi) +
+          '&pn=' + encodeURIComponent(PAYEE_NAME) +
+          '&am=' + amount + '.00&cu=INR&tn=' + encodeURIComponent('Plan_' + amount);
       }
 
-      function compressAvatar(file) {
-        return new Promise(function (resolve, reject) {
+      function drawQrInto(holderEl, uri, customDataUrl) {
+        if (customDataUrl) {
+          holderEl.innerHTML = '<img alt="Custom QR" src="' + customDataUrl + '" />';
+          return;
+        }
+        holderEl.innerHTML = '<canvas width="150" height="150"></canvas>';
+        const canvas = holderEl.querySelector('canvas');
+        const fallbackUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=' + encodeURIComponent(uri);
+
+        if (window.QRCode && typeof window.QRCode.toCanvas === 'function') {
+          window.QRCode.toCanvas(canvas, uri, { width: 150, margin: 1 }, function (err) {
+            if (err) {
+              holderEl.innerHTML = '<img alt="UPI QR" src="' + fallbackUrl + '" />';
+            }
+          });
+        } else {
+          holderEl.innerHTML = '<img alt="UPI QR" src="' + fallbackUrl + '" />';
+        }
+      }
+
+      function renderAll() {
+        const upi = (upiInput.value || DEFAULT_UPI).trim();
+        const u45 = buildUri(upi, 45);
+        const u99 = buildUri(upi, 99);
+        const c45 = localStorage.getItem('ympc_qr45_img_v1');
+        const c99 = localStorage.getItem('ympc_qr99_img_v1');
+
+        uri45El.textContent = u45;
+        uri99El.textContent = u99;
+
+        drawQrInto(holder45, u45, c45);
+        drawQrInto(holder99, u99, c99);
+      }
+
+      function bindUpload(inputId, key) {
+        document.getElementById(inputId).addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
           const reader = new FileReader();
-          reader.onload = function () {
-            const img = new Image();
-            img.onload = function () {
-              const size = 240;
-              const canvas = document.createElement('canvas');
-              canvas.width = size;
-              canvas.height = size;
-              const ctx = canvas.getContext('2d');
-              const minSide = Math.min(img.width, img.height);
-              const sx = (img.width - minSide) / 2;
-              const sy = (img.height - minSide) / 2;
-              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-              resolve(canvas.toDataURL('image/jpeg', 0.82));
-            };
-            img.onerror = reject;
-            img.src = reader.result;
+          reader.onload = function (ev) {
+            localStorage.setItem(key, ev.target.result);
+            renderAll();
           };
-          reader.onerror = reject;
           reader.readAsDataURL(file);
         });
       }
 
-      function openMediaDb() {
-        return new Promise(function (resolve) {
-          if (!('indexedDB' in window)) return resolve(null);
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = function () {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          };
-          req.onsuccess = function () { resolve(req.result); };
-          req.onerror = function () { resolve(null); };
-        });
-      }
+      const existingUpi = localStorage.getItem('ympc_u4');
+      upiInput.value = existingUpi ? existingUpi.trim() : DEFAULT_UPI;
+      localStorage.setItem('ympc_u4', upiInput.value.trim());
 
-      async function saveBlob(id, file) {
-        const db = await openMediaDb();
-        if (!db) return false;
-        return new Promise(function (resolve) {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put({ id: id, blob: file, type: file.type || 'video/mp4', name: file.name });
-          tx.oncomplete = function () { resolve(true); };
-          tx.onerror = function () { resolve(false); };
-        });
-      }
+      upiInput.addEventListener('input', renderAll);
+      bindUpload('upload45', 'ympc_qr45_img_v1');
+      bindUpload('upload99', 'ympc_qr99_img_v1');
 
-      async function deleteBlob(id) {
-        const db = await openMediaDb();
-        if (!db) return false;
-        return new Promise(function (resolve) {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).delete(id);
-          tx.oncomplete = function () { resolve(true); };
-          tx.onerror = function () { resolve(false); };
-        });
-      }
-
-      function makeThumb(text) {
-        const safe = String(text || '1080p Video').replace(/[<>&"]/g, '');
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">' + safe + '</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>';
-        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-      }
-
-      function createDefaultSlotVideo(cIdx, slot) {
-        const isFree = slot < 3;
-        const tier = isFree ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
-        const num = slot + 1;
-        const label = isFree ? ('Free Video ' + num) : ('Members Lock ' + num);
-        return {
-          id: 'c' + (cIdx + 1) + '-v' + num,
-          cIdx: cIdx,
-          title: 'Creator ' + (cIdx + 1) + ' — ' + label,
-          tier: tier,
-          thumb: makeThumb(label + ' • 1080p'),
-          url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-          isLocal: false
-        };
-      }
-
-      function buildDefaultVideos() {
-        const list = [];
-        for (let cIdx = 0; cIdx < 20; cIdx++) {
-          for (let slot = 0; slot < 20; slot++) {
-            list.push(createDefaultSlotVideo(cIdx, slot));
-          }
-        }
-        return list;
-      }
-
-      function loadAllState() {
-        videos = buildDefaultVideos();
-        try {
-          const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
-          if (Array.isArray(sp) && sp.length === 20) profiles = sp;
-          const sv = JSON.parse(localStorage.getItem('ympc_v6') || 'null');
-          if (Array.isArray(sv) && sv.length > 0) videos = sv;
-          const su = localStorage.getItem('ympc_u4');
-          if (su) upiId = su;
-          qr45Custom = localStorage.getItem('ympc_qr45_img_v1') || '';
-          qr99Custom = localStorage.getItem('ympc_qr99_img_v1') || '';
-        } catch (e) {}
-      }
-
-      function persistAllState() {
-        try {
-          localStorage.setItem('ympc_p4', JSON.stringify(profiles));
-          localStorage.setItem('ympc_v6', JSON.stringify(videos));
-          localStorage.setItem('ympc_u4', upiId);
-          if (qr45Custom) localStorage.setItem('ympc_qr45_img_v1', qr45Custom);
-          if (qr99Custom) localStorage.setItem('ympc_qr99_img_v1', qr99Custom);
-        } catch (e) {}
-      }
-
-      function populateSelectors(keepIdx) {
-        const cSel = document.getElementById('creatorSel');
-        const prev = typeof keepIdx === 'number' ? keepIdx : (parseInt(cSel.value, 10) || 0);
-        cSel.innerHTML = profiles.map(function (p, i) {
-          return '<option value="' + i + '">' + (i + 1) + '. ' + p.name + '</option>';
-        }).join('');
-        cSel.value = String(prev);
-        const sSel = document.getElementById('slotSel');
-        if (!sSel.options.length) {
-          sSel.innerHTML = Array.from({ length: 20 }, function (_, i) {
-            return '<option value="' + i + '">Slot ' + (i + 1) + ' (' + (i < 3 ? 'Free' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP')) + ')</option>';
-          }).join('');
-        }
-        document.getElementById('upiInp').value = upiId;
-      }
-
-      function loadProfileDetails() {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const prof = profiles[cIdx] || { name: 'Creator ' + (cIdx + 1), avatar: '' };
-        document.getElementById('profNameInp').value = prof.name || ('Creator ' + (cIdx + 1));
-        document.getElementById('avatarPreview').src = prof.avatar || defaultAvatarSvg(prof.name);
-        document.getElementById('profPhotoInp').value = '';
-        stagedAvatar = null;
-        document.getElementById('profStatus').textContent = prof.avatar ? 'Custom profile photo active' : 'Default avatar active';
-      }
-
-      function loadSlotDetails() {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
-        const item = videos.find(function (v) { return v.id === id; });
-        document.getElementById('vidTitle').value = item ? item.title : ('Creator ' + (cIdx + 1) + ' — Video ' + (slotIdx + 1));
-        document.getElementById('vidUrl').value = item && !item.isLocal ? (item.url || '') : '';
-        document.getElementById('vidFile').value = '';
-        stagedFile = null;
-        document.getElementById('vidStatus').textContent = item && item.isLocal ? 'Saved: Local video in IndexedDB' : 'Saved: URL / Default';
-      }
-          function handleLogin() {
-        const inp = document.getElementById('passInp');
-        const msg = document.getElementById('authMsg');
-        const raw = (inp.value || '').trim();
-        if (!raw) {
-          msg.textContent = 'Please enter password 524678';
-          return;
-        }
-        if (raw === OPERATOR_PIN) {
-          inp.value = '';
-          msg.textContent = '';
-          loadAllState();
-          populateSelectors(0);
-          loadProfileDetails();
-          loadSlotDetails();
-          document.getElementById('authCard').style.display = 'none';
-          document.getElementById('panelCard').style.display = 'block';
-        } else {
-          msg.textContent = 'Invalid password';
-        }
-      }
-
-      document.getElementById('togglePassBtn').addEventListener('click', function () {
-        const inp = document.getElementById('passInp');
-        const btn = document.getElementById('togglePassBtn');
-        const isHidden = inp.type === 'password';
-        inp.type = isHidden ? 'text' : 'password';
-        btn.textContent = isHidden ? 'Hide' : 'Show';
+      document.getElementById('saveAllBtn').addEventListener('click', function () {
+        const clean = (upiInput.value || DEFAULT_UPI).trim();
+        upiInput.value = clean;
+        localStorage.setItem('ympc_u4', clean);
+        renderAll();
+        saveMsg.style.display = 'block';
+        saveMsg.textContent = 'Saved! UPI (' + clean + ') aur ₹45 / ₹99 fixed QRs save ho gaye hain.';
       });
 
-      document.getElementById('loginBtn').addEventListener('click', handleLogin);
-      document.getElementById('passInp').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') handleLogin();
+      document.getElementById('resetQrBtn').addEventListener('click', function () {
+        localStorage.removeItem('ympc_qr45_img_v1');
+        localStorage.removeItem('ympc_qr99_img_v1');
+        document.getElementById('upload45').value = '';
+        document.getElementById('upload99').value = '';
+        renderAll();
+        saveMsg.style.display = 'block';
+        saveMsg.textContent = 'Custom QR images clear ho gayi hain. Auto ₹45 & ₹99 fixed QRs active hain.';
       });
 
-      document.getElementById('creatorSel').addEventListener('change', function () {
-        loadProfileDetails();
-        loadSlotDetails();
-      });
-      document.getElementById('slotSel').addEventListener('change', loadSlotDetails);
-
-      document.getElementById('profPhotoInp').addEventListener('change', async function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) { stagedAvatar = null; return; }
-        try {
-          stagedAvatar = await compressAvatar(f);
-          document.getElementById('avatarPreview').src = stagedAvatar;
-          document.getElementById('profStatus').textContent = 'Photo ready — tap "Save Name & Photo"';
-        } catch (err) {
-          document.getElementById('profStatus').textContent = 'Image load error';
-        }
-      });
-
-      document.getElementById('saveProfBtn').addEventListener('click', function () {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const newName = document.getElementById('profNameInp').value.trim() || ('Creator ' + (cIdx + 1));
-        profiles[cIdx].name = newName;
-        if (stagedAvatar) {
-          profiles[cIdx].avatar = stagedAvatar;
-          stagedAvatar = null;
-        }
-        if (!profiles[cIdx].avatar) {
-          document.getElementById('avatarPreview').src = defaultAvatarSvg(newName);
-        }
-        persistAllState();
-        populateSelectors(cIdx);
-        document.getElementById('profStatus').textContent = 'Saved profile: ' + newName + '!';
-      });
-
-      document.getElementById('removePhotoBtn').addEventListener('click', function () {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        profiles[cIdx].avatar = '';
-        stagedAvatar = null;
-        document.getElementById('profPhotoInp').value = '';
-        document.getElementById('avatarPreview').src = defaultAvatarSvg(profiles[cIdx].name);
-        persistAllState();
-        document.getElementById('profStatus').textContent = 'Profile photo removed!';
-      });
-
-      document.getElementById('vidFile').addEventListener('change', function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) { stagedFile = null; return; }
-        if (f.size > MAX_BYTES) {
-          alert('1GB limit exceed ho gayi.');
-          e.target.value = '';
-          stagedFile = null;
-          return;
-        }
-        stagedFile = f;
-        document.getElementById('vidStatus').textContent = 'Selected file: ' + f.name;
-      });
-
-      document.getElementById('saveVidBtn').addEventListener('click', async function () {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
-        const title = document.getElementById('vidTitle').value.trim() || ('Creator ' + (cIdx + 1) + ' — Video ' + (slotIdx + 1));
-        const url = document.getElementById('vidUrl').value.trim();
-        let isLocal = false;
-        let finalUrl = url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
-
-        if (stagedFile) {
-          await saveBlob(id, stagedFile);
-          isLocal = true;
-          finalUrl = '';
-        }
-
-        const tier = slotIdx < 3 ? 'free' : (slotIdx % 2 === 0 ? 'silver' : 'gold');
-        const nextItem = { id: id, cIdx: cIdx, title: title, tier: tier, thumb: makeThumb(title.slice(0, 22)), url: finalUrl, isLocal: isLocal };
-        const idx = videos.findIndex(function (v) { return v.id === id; });
-        if (idx !== -1) videos[idx] = nextItem;
-        else videos.push(nextItem);
-
-        persistAllState();
-        document.getElementById('vidStatus').textContent = 'Saved Slot ' + (slotIdx + 1) + ' for ' + profiles[cIdx].name + '!';
-      });
-
-      document.getElementById('delVidBtn').addEventListener('click', async function () {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
-
-        await deleteBlob(id);
-        const defaultItem = createDefaultSlotVideo(cIdx, slotIdx);
-        const idx = videos.findIndex(function (v) { return v.id === id; });
-        if (idx !== -1) videos[idx] = defaultItem;
-        else videos.push(defaultItem);
-
-        persistAllState();
-        document.getElementById('vidTitle').value = defaultItem.title;
-        document.getElementById('vidUrl').value = '';
-        document.getElementById('vidFile').value = '';
-        stagedFile = null;
-        document.getElementById('vidStatus').textContent = 'Deleted custom video & reset Slot ' + (slotIdx + 1) + ' for ' + profiles[cIdx].name + '!';
-      });
-
-      document.getElementById('qr45Inp').addEventListener('change', function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = function () { qr45Custom = r.result; };
-        r.readAsDataURL(f);
-      });
-
-      document.getElementById('qr99Inp').addEventListener('change', function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = function () { qr99Custom = r.result; };
-        r.readAsDataURL(f);
-      });
-
-      document.getElementById('saveQrBtn').addEventListener('click', function () {
-        const u = document.getElementById('upiInp').value.trim();
-        if (u) upiId = u;
-        persistAllState();
-        document.getElementById('qrStatus').textContent = 'UPI & ₹45 / ₹99 QR codes saved!';
-      });
+      renderAll();
     })();
   </script>
 </body>
