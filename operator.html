@@ -108,7 +108,7 @@
       const STORE_NAME = 'videos_store';
       const OPERATOR_PIN = '524678';
 
-      let profiles = Array.from({ length: 20 }, (_, i) => ({ name: `Creator ${i + 1}`, avatar: '' }));
+      let profiles = Array.from({ length: 20 }, (_, i) => ({ name: 'Creator ' + (i + 1), avatar: '' }));
       let videos = [];
       let upiId = 'creator@upi';
       let qr45Custom = '';
@@ -118,16 +118,16 @@
 
       function defaultAvatarSvg(name) {
         const ch = String(name || 'C').trim().charAt(0).toUpperCase() || 'C';
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#ff2e54"/><text x="60" y="74" text-anchor="middle" font-size="52" font-family="sans-serif" font-weight="bold" fill="#fff">${ch}</text></svg>`;
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#ff2e54"/><text x="60" y="74" text-anchor="middle" font-size="52" font-family="sans-serif" font-weight="bold" fill="#fff">' + ch + '</text></svg>';
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
       function compressAvatar(file) {
-        return new Promise((resolve, reject) => {
+        return new Promise(function (resolve, reject) {
           const reader = new FileReader();
-          reader.onload = () => {
+          reader.onload = function () {
             const img = new Image();
-            img.onload = () => {
+            img.onload = function () {
               const size = 240;
               const canvas = document.createElement('canvas');
               canvas.width = size;
@@ -148,43 +148,43 @@
       }
 
       function openMediaDb() {
-        return new Promise(resolve => {
+        return new Promise(function (resolve) {
           if (!('indexedDB' in window)) return resolve(null);
           const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
+          req.onupgradeneeded = function () {
             const db = req.result;
             if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
           };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { resolve(null); };
         });
       }
 
       async function saveBlob(id, file) {
         const db = await openMediaDb();
         if (!db) return false;
-        return new Promise(resolve => {
+        return new Promise(function (resolve) {
           const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put({ id, blob: file, type: file.type || 'video/mp4', name: file.name });
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
+          tx.objectStore(STORE_NAME).put({ id: id, blob: file, type: file.type || 'video/mp4', name: file.name });
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
         });
       }
 
       async function deleteBlob(id) {
         const db = await openMediaDb();
         if (!db) return false;
-        return new Promise(resolve => {
+        return new Promise(function (resolve) {
           const tx = db.transaction(STORE_NAME, 'readwrite');
           tx.objectStore(STORE_NAME).delete(id);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
+          tx.oncomplete = function () { resolve(true); };
+          tx.onerror = function () { resolve(false); };
         });
       }
 
       function makeThumb(text) {
         const safe = String(text || '1080p Video').replace(/[<>&"]/g, '');
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">${safe}</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>`;
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">' + safe + '</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>';
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
@@ -192,13 +192,13 @@
         const isFree = slot < 3;
         const tier = isFree ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
         const num = slot + 1;
-        const label = isFree ? `Free Video ${num}` : `Members Lock ${num}`;
+        const label = isFree ? ('Free Video ' + num) : ('Members Lock ' + num);
         return {
-          id: `c${cIdx + 1}-v${num}`,
-          cIdx,
-          title: `Creator ${cIdx + 1} — ${label}`,
-          tier,
-          thumb: makeThumb(`${label} • 1080p`),
+          id: 'c' + (cIdx + 1) + '-v' + num,
+          cIdx: cIdx,
+          title: 'Creator ' + (cIdx + 1) + ' — ' + label,
+          tier: tier,
+          thumb: makeThumb(label + ' • 1080p'),
           url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
           isLocal: false
         };
@@ -241,19 +241,23 @@
       function populateSelectors(keepIdx) {
         const cSel = document.getElementById('creatorSel');
         const prev = typeof keepIdx === 'number' ? keepIdx : (parseInt(cSel.value, 10) || 0);
-        cSel.innerHTML = profiles.map((p, i) => `<option value="${i}">${i + 1}. ${p.name}</option>`).join('');
+        cSel.innerHTML = profiles.map(function (p, i) {
+          return '<option value="' + i + '">' + (i + 1) + '. ' + p.name + '</option>';
+        }).join('');
         cSel.value = String(prev);
         const sSel = document.getElementById('slotSel');
         if (!sSel.options.length) {
-          sSel.innerHTML = Array.from({ length: 20 }, (_, i) => `<option value="${i}">Slot ${i + 1} (${i < 3 ? 'Free' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP')})</option>`).join('');
+          sSel.innerHTML = Array.from({ length: 20 }, function (_, i) {
+            return '<option value="' + i + '">Slot ' + (i + 1) + ' (' + (i < 3 ? 'Free' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP')) + ')</option>';
+          }).join('');
         }
         document.getElementById('upiInp').value = upiId;
       }
 
       function loadProfileDetails() {
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const prof = profiles[cIdx] || { name: `Creator ${cIdx + 1}`, avatar: '' };
-        document.getElementById('profNameInp').value = prof.name || `Creator ${cIdx + 1}`;
+        const prof = profiles[cIdx] || { name: 'Creator ' + (cIdx + 1), avatar: '' };
+        document.getElementById('profNameInp').value = prof.name || ('Creator ' + (cIdx + 1));
         document.getElementById('avatarPreview').src = prof.avatar || defaultAvatarSvg(prof.name);
         document.getElementById('profPhotoInp').value = '';
         stagedAvatar = null;
@@ -263,9 +267,9 @@
       function loadSlotDetails() {
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
         const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = `c${cIdx + 1}-v${slotIdx + 1}`;
-        const item = videos.find(v => v.id === id);
-        document.getElementById('vidTitle').value = item ? item.title : `Creator ${cIdx + 1} — Video ${slotIdx + 1}`;
+        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
+        const item = videos.find(function (v) { return v.id === id; });
+        document.getElementById('vidTitle').value = item ? item.title : ('Creator ' + (cIdx + 1) + ' — Video ' + (slotIdx + 1));
         document.getElementById('vidUrl').value = item && !item.isLocal ? (item.url || '') : '';
         document.getElementById('vidFile').value = '';
         stagedFile = null;
@@ -275,7 +279,7 @@
       function handleLogin() {
         const inp = document.getElementById('passInp');
         const msg = document.getElementById('authMsg');
-        const raw = inp.value.trim();
+        const raw = (inp.value || '').trim();
         if (!raw) {
           msg.textContent = 'Please enter password 524678';
           return;
@@ -294,7 +298,7 @@
         }
       }
 
-      document.getElementById('togglePassBtn').addEventListener('click', () => {
+      document.getElementById('togglePassBtn').addEventListener('click', function () {
         const inp = document.getElementById('passInp');
         const btn = document.getElementById('togglePassBtn');
         const isHidden = inp.type === 'password';
@@ -303,15 +307,17 @@
       });
 
       document.getElementById('loginBtn').addEventListener('click', handleLogin);
-      document.getElementById('passInp').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+      document.getElementById('passInp').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') handleLogin();
+      });
 
-      document.getElementById('creatorSel').addEventListener('change', () => {
+      document.getElementById('creatorSel').addEventListener('change', function () {
         loadProfileDetails();
         loadSlotDetails();
       });
       document.getElementById('slotSel').addEventListener('change', loadSlotDetails);
 
-      document.getElementById('profPhotoInp').addEventListener('change', async e => {
+      document.getElementById('profPhotoInp').addEventListener('change', async function (e) {
         const f = e.target.files && e.target.files[0];
         if (!f) { stagedAvatar = null; return; }
         try {
@@ -323,9 +329,9 @@
         }
       });
 
-      document.getElementById('saveProfBtn').addEventListener('click', () => {
+      document.getElementById('saveProfBtn').addEventListener('click', function () {
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const newName = document.getElementById('profNameInp').value.trim() || `Creator ${cIdx + 1}`;
+        const newName = document.getElementById('profNameInp').value.trim() || ('Creator ' + (cIdx + 1));
         profiles[cIdx].name = newName;
         if (stagedAvatar) {
           profiles[cIdx].avatar = stagedAvatar;
@@ -336,10 +342,10 @@
         }
         persistAllState();
         populateSelectors(cIdx);
-        document.getElementById('profStatus').textContent = `Saved profile: ${newName}!`;
+        document.getElementById('profStatus').textContent = 'Saved profile: ' + newName + '!';
       });
 
-      document.getElementById('removePhotoBtn').addEventListener('click', () => {
+      document.getElementById('removePhotoBtn').addEventListener('click', function () {
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
         profiles[cIdx].avatar = '';
         stagedAvatar = null;
@@ -349,7 +355,7 @@
         document.getElementById('profStatus').textContent = 'Profile photo removed!';
       });
 
-      document.getElementById('vidFile').addEventListener('change', e => {
+      document.getElementById('vidFile').addEventListener('change', function (e) {
         const f = e.target.files && e.target.files[0];
         if (!f) { stagedFile = null; return; }
         if (f.size > MAX_BYTES) {
@@ -359,14 +365,14 @@
           return;
         }
         stagedFile = f;
-        document.getElementById('vidStatus').textContent = `Selected file: ${f.name}`;
+        document.getElementById('vidStatus').textContent = 'Selected file: ' + f.name;
       });
 
-      document.getElementById('saveVidBtn').addEventListener('click', async () => {
+      document.getElementById('saveVidBtn').addEventListener('click', async function () {
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
         const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = `c${cIdx + 1}-v${slotIdx + 1}`;
-        const title = document.getElementById('vidTitle').value.trim() || `Creator ${cIdx + 1} — Video ${slotIdx + 1}`;
+        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
+        const title = document.getElementById('vidTitle').value.trim() || ('Creator ' + (cIdx + 1) + ' — Video ' + (slotIdx + 1));
         const url = document.getElementById('vidUrl').value.trim();
         let isLocal = false;
         let finalUrl = url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
@@ -378,23 +384,23 @@
         }
 
         const tier = slotIdx < 3 ? 'free' : (slotIdx % 2 === 0 ? 'silver' : 'gold');
-        const nextItem = { id, cIdx, title, tier, thumb: makeThumb(title.slice(0, 22)), url: finalUrl, isLocal };
-        const idx = videos.findIndex(v => v.id === id);
+        const nextItem = { id: id, cIdx: cIdx, title: title, tier: tier, thumb: makeThumb(title.slice(0, 22)), url: finalUrl, isLocal: isLocal };
+        const idx = videos.findIndex(function (v) { return v.id === id; });
         if (idx !== -1) videos[idx] = nextItem;
         else videos.push(nextItem);
 
         persistAllState();
-        document.getElementById('vidStatus').textContent = `Saved Slot ${slotIdx + 1} for ${profiles[cIdx].name}!`;
+        document.getElementById('vidStatus').textContent = 'Saved Slot ' + (slotIdx + 1) + ' for ' + profiles[cIdx].name + '!';
       });
 
-      document.getElementById('delVidBtn').addEventListener('click', async () => {
+      document.getElementById('delVidBtn').addEventListener('click', async function () {
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
         const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = `c${cIdx + 1}-v${slotIdx + 1}`;
+        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
 
         await deleteBlob(id);
         const defaultItem = createDefaultSlotVideo(cIdx, slotIdx);
-        const idx = videos.findIndex(v => v.id === id);
+        const idx = videos.findIndex(function (v) { return v.id === id; });
         if (idx !== -1) videos[idx] = defaultItem;
         else videos.push(defaultItem);
 
@@ -403,17 +409,4 @@
         document.getElementById('vidUrl').value = '';
         document.getElementById('vidFile').value = '';
         stagedFile = null;
-        document.getElementById('vidStatus').textContent = `Deleted custom video & reset Slot ${slotIdx + 1} for ${profiles[cIdx].name}!`;
-      });
-
-      document.getElementById('qr45Inp').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => { qr45Custom = r.result; };
-        r.readAsDataURL(f);
-      });
-
-      document.getElementById('qr99Inp').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) r
+        document.getElementById('vidStatus').textContent 
