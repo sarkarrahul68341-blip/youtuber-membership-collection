@@ -12,6 +12,8 @@
     .sub { margin: 0 0 14px; font-size: 12px; color: #a1a1aa; }
     label { display: block; font-size: 12px; font-weight: 700; color: #d4d4d8; margin: 10px 0 5px; }
     .inp, .sel { width: 100%; padding: 10px 12px; border-radius: 12px; background: #0b0b11; border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 13px; }
+    .pass-row { display: flex; gap: 8px; align-items: center; }
+    .eye-btn { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #1e1e2b; color: #f4f4f6; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 12px; }
     .btn-red { background: #ff2e54; color: #fff; }
     .btn-gold { background: #ffb800; color: #09090d; }
@@ -25,7 +27,10 @@
   <div id="authCard" class="box" style="max-width:380px;">
     <h1>Operator Login</h1>
     <p class="sub">Enter secret password to open console</p>
-    <input id="passInp" class="inp" type="password" autocomplete="off" placeholder="Password..." />
+    <div class="pass-row">
+      <input id="passInp" class="inp" type="password" autocomplete="off" placeholder="Enter PIN (524678)" />
+      <button id="togglePassBtn" class="eye-btn" type="button">Show</button>
+    </div>
     <button id="loginBtn" class="btn btn-gold" type="button">Unlock</button>
     <div id="authMsg" style="font-size:12px;color:#ff6b86;margin-top:8px;"></div>
   </div>
@@ -189,10 +194,14 @@
       async function handleLogin() {
         const inp = document.getElementById('passInp');
         const msg = document.getElementById('authMsg');
-        if (!inp.value) return;
-        const h = await sha256Hex(inp.value.trim());
-        inp.value = '';
+        const raw = inp.value.trim();
+        if (!raw) {
+          msg.textContent = 'Please enter password 524678';
+          return;
+        }
+        const h = await sha256Hex(raw);
         if (h === OPERATOR_PIN_HASH) {
+          inp.value = '';
           msg.textContent = '';
           loadAllState();
           populateSelectors();
@@ -203,6 +212,14 @@
           msg.textContent = 'Invalid password';
         }
       }
+
+      document.getElementById('togglePassBtn').addEventListener('click', () => {
+        const inp = document.getElementById('passInp');
+        const btn = document.getElementById('togglePassBtn');
+        const isHidden = inp.type === 'password';
+        inp.type = isHidden ? 'text' : 'password';
+        btn.textContent = isHidden ? 'Hide' : 'Show';
+      });
 
       document.getElementById('loginBtn').addEventListener('click', handleLogin);
       document.getElementById('passInp').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
