@@ -3,77 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YouTuber Membership Premium Collection | 1080p</title>
+  <title>YouTuber Membership Premium Collection</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: #09090d;
-      color: #f4f4f8;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow-x: hidden;
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    button, input, select { font-family: inherit; }
 
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(12, 12, 18, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.09);
-      padding: 10px 14px;
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 11, 16, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
     }
     .topbar-inner {
-      max-width: 980px; margin: 0 auto;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      max-width: 1080px; margin: 0 auto; padding: 10px 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #ff2e54, #ff7a00);
-      color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px; background: #ff2e54;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 14px; flex-shrink: 0;
     }
-    .brand-t1 { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-t1 { font-size: 14px; font-weight: 800; line-height: 1.2; }
     .brand-t2 { font-size: 11px; color: #a1a1aa; }
-
     .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .pill-btn {
       border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.07);
-      color: #e4e4e7; padding: 6px 11px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; cursor: pointer; touch-action: manipulation;
+      background: #171722; color: #e4e4e7;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .pill-btn.active-red { background: #ff2e54; border-color: #ff2e54; color: #fff; }
     .pill-btn.active-gold { background: #ffb800; border-color: #ffb800; color: #09090d; font-weight: 800; }
-    .pill-btn.gold-outline { background: rgba(255,184,0,0.12); border-color: rgba(255,184,0,0.45); color: #ffb800; }
+    .pill-btn.gold-outline { border-color: rgba(255,184,0,0.5); color: #ffd15c; }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 14px; }
 
     .vault-panel {
-      background: radial-gradient(circle at top left, rgba(255, 46, 84, 0.14), transparent 45%),
-                  radial-gradient(circle at top right, rgba(255, 184, 0, 0.12), transparent 45%),
-                  #14141d;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 22px;
-      padding: 18px 16px 20px;
+      background: #12121a;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 14px;
       margin-bottom: 14px;
     }
     .panel-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
     }
-    .panel-title-wrap { display: flex; align-items: center; gap: 10px; }
-    .panel-title {
-      margin: 0; font-size: 15px; line-height: 1.2; font-weight: 900;
-      letter-spacing: 0.4px; text-transform: uppercase; color: #fff;
-    }
-    .edit-pill-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 184, 0, 0.12);
-      border: 1px solid rgba(255, 184, 0, 0.45);
-      color: #ffd15c; padding: 8px 14px; border-radius: 12px;
-      font-size: 12px; font-weight: 800; cursor: pointer; touch-action: manipulation;
-      margin-bottom: 16px;
-    }
+    .panel-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .panel-title { font-size: 16px; font-weight: 800; margin: 0; }
 
     .grid-5x4 {
       display: grid;
@@ -100,62 +83,73 @@
     }
     .slot-av {
       width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
-      border: 1.5px solid rgba(255,255,255,0.22); display: block;
+      border: 1.5px solid rgba(255,255,255,0.22); background: #1e1e2c; display: block;
     }
-    .slot-card.selected .slot-av { border-color: #ffb800; }
-    .slot-pencil {
-      position: absolute; bottom: -2px; right: -2px;
-      width: 18px; height: 18px; border-radius: 50%;
-      background: #ffb800; color: #09090d; font-size: 10px; font-weight: 900;
-      display: none; align-items: center; justify-content: center;
-    }
-    .slot-card.selected .slot-pencil { display: flex; }
+    .slot-card.selected .slot-av { border-color: #ffb800; border-width: 2px; }
     .slot-label {
-      margin-top: 6px; font-size: 11px; font-weight: 700; color: #d4d4d8;
+      margin-top: 6px; font-size: 11px; font-weight: 700; color: #e4e4e7;
       max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       text-align: center;
     }
-    .slot-card.selected .slot-label { color: #ffb800; font-weight: 800; }
-        .big-profile-card {
-      background: linear-gradient(180deg, #1b1824 0%, #12121a 100%);
-      border: 1.5px solid rgba(255, 184, 0, 0.45);
-      border-radius: 22px;
-      padding: 20px 16px;
+    .slot-card.selected .slot-label { color: #ffb800; }
+        .yt-channel-card {
+      background: #121218;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      overflow: hidden;
       margin-bottom: 14px;
-      text-align: center;
     }
-    .big-photo-wrap {
-      position: relative; width: 132px; height: 132px; margin: 0 auto 14px;
+    .yt-top-banner {
+      height: 82px;
+      background: linear-gradient(135deg, #2b1820 0%, #1b1526 55%, #121722 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 10px 14px;
     }
-    .big-photo {
-      width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
-      border: 3px solid #ff5a36; box-shadow: 0 0 24px rgba(255, 90, 54, 0.25);
-      display: block; cursor: pointer;
+    .yt-ch-body { padding: 0 14px 14px; }
+    .yt-ch-head {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: -26px; margin-bottom: 12px;
     }
-    .big-cam-btn {
-      position: absolute; bottom: 2px; right: 2px;
-      width: 34px; height: 34px; border-radius: 50%;
-      background: #ffb800; color: #09090d; border: 2px solid #12121a;
-      font-size: 14px; font-weight: 900; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+    .yt-ch-av-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+    .yt-ch-av {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #121218; background: #1e1e2c; display: block;
     }
-    .big-meta-row {
-      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    .yt-ch-title { margin: 28px 0 2px; font-size: 20px; font-weight: 900; color: #fff; }
+    .yt-ch-submeta { font-size: 12px; color: #a1a1aa; line-height: 1.4; }
+    .yt-act-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .yt-sub-btn {
+      background: #f1f1f1; color: #0f0f0f; border: none; border-radius: 999px;
+      padding: 8px 16px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .badge-slot {
-      background: rgba(255, 46, 84, 0.18); border: 1px solid rgba(255, 46, 84, 0.45);
-      color: #ff6b86; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
-      text-transform: uppercase;
+    .yt-sub-btn.active { background: #27272a; color: #fff; border: 1px solid rgba(255,255,255,0.16); }
+    .yt-join-btn {
+      background: #27272a; color: #fff; border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .badge-handle { color: #a1a1aa; font-size: 12px; font-weight: 700; }
-    .badge-1080 { color: #34d399; font-size: 11px; font-weight: 800; }
-    .badge-member {
-      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #34d399; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    .yt-join-btn.joined {
+      background: rgba(255,184,0,0.16); color: #ffd15c; border-color: rgba(255,184,0,0.5);
     }
-    .big-title { margin: 8px 0 6px; font-size: 24px; font-weight: 900; color: #fff; }
-    .big-desc { margin: 0 auto 14px; max-width: 480px; font-size: 13px; color: #a1a1aa; }
-    .big-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .yt-tabs-bar {
+      display: flex; gap: 18px; overflow-x: auto; border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .yt-tab-btn {
+      background: none; border: none; color: #a1a1aa; font-size: 13px; font-weight: 800;
+      cursor: pointer; padding: 4px 2px; white-space: nowrap; position: relative;
+    }
+    .yt-tab-btn.active { color: #fff; }
+    .yt-tab-btn.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -9px;
+      height: 2.5px; background: #fff; border-radius: 2px;
+    }
+    .yt-chips-bar { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; }
+    .yt-chip {
+      background: #27272a; color: #e4e4e7; border: none; border-radius: 8px;
+      padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .yt-chip.active { background: #f1f1f1; color: #0f0f0f; font-weight: 800; }
 
     .card-box {
       background: #14141d; border: 1px solid rgba(255,255,255,0.09);
@@ -172,17 +166,21 @@
       color: #fff; font-size: 13px;
     }
 
-    .vid-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 600px) { .vid-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 920px) { .vid-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-    .vid-box {
-      background: #14141d; border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px; overflow: hidden; cursor: pointer;
+    .yt-feed-list { display: flex; flex-direction: column; gap: 14px; }
+    .yt-row-card {
+      display: grid; grid-template-columns: 156px 1fr; gap: 10px; align-items: start;
+      cursor: pointer;
     }
-    .vid-box.is-new { border-color: #ffb800; box-shadow: 0 0 0 2px rgba(255,184,0,0.2); }
-    .vid-thumb-box { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
-    .vid-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 440px) {
+      .yt-row-card { grid-template-columns: 136px 1fr; }
+    }
+    .yt-row-thumb {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px;
+      overflow: hidden; background: #000;
+    }
+    .yt-row-thumb img, .yt-row-thumb video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
     .locked-img, .locked-vid-bg {
       width: 100%; height: 100%; object-fit: cover; display: block;
       filter: blur(8px) brightness(0.55) saturate(1.3);
@@ -197,22 +195,22 @@
     }
     .spin-lock-ring {
       position: relative; z-index: 2;
-      width: 56px; height: 56px; border-radius: 50%;
-      border: 3px dashed #ffb800;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2.5px dashed #ffb800;
       background: rgba(9,9,13,0.45);
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; color: #ffb800;
+      font-size: 18px; color: #ffb800;
       animation: spinRing 3.8s linear infinite;
-      box-shadow: 0 0 22px rgba(255,184,0,0.5);
+      box-shadow: 0 0 18px rgba(255,184,0,0.5);
     }
     .lock-sub-txt {
       position: relative; z-index: 2;
-      margin-top: 6px; font-size: 11px; font-weight: 900;
-      color: #ffd15c; letter-spacing: 0.6px; text-transform: uppercase;
+      margin-top: 4px; font-size: 10px; font-weight: 900;
+      color: #ffd15c; letter-spacing: 0.5px; text-transform: uppercase;
       text-shadow: 0 1px 6px rgba(0,0,0,0.9);
     }
     .card-roaming-orb {
-      position: absolute; width: 95px; height: 95px; border-radius: 50%;
+      position: absolute; width: 85px; height: 85px; border-radius: 50%;
       background: radial-gradient(circle, rgba(255,46,84,0.7), transparent 70%);
       filter: blur(8px);
       animation: roamCard 4.5s ease-in-out infinite;
@@ -247,23 +245,16 @@
       position: relative; z-index: 2;
       display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
-    .v-q {
-      position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.82);
-      color: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px;
+    .yt-dur-badge {
+      position: absolute; right: 6px; bottom: 6px; z-index: 3;
+      background: rgba(0,0,0,0.85); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 2px 6px; border-radius: 5px;
     }
-    .v-new {
-      position: absolute; top: 8px; left: 56px; background: #ffb800;
-      color: #09090d; font-size: 10px; font-weight: 900; padding: 3px 7px; border-radius: 6px;
-    }
-    .v-price {
-      position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.85);
-      color: #ffb800; border: 1px solid rgba(255,184,0,0.4);
-      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-    }
-    .vid-info { padding: 12px; display: flex; align-items: center; gap: 10px; }
-    .vid-info img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-    .vid-t { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .vid-m { font-size: 11px; color: #a1a1aa; margin-top: 2px; }
+    .yt-row-title { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.3; }
+    .yt-row-sub { font-size: 12px; color: #a1a1aa; margin-top: 3px; }
+    .yt-row-tag { font-size: 12px; font-weight: 700; margin-top: 4px; display: inline-flex; align-items: center; gap: 5px; }
+    .yt-row-tag.mem { color: #34d399; }
+    .yt-row-tag.pub { color: #d4d4d8; }
 
     .modal-overlay {
       position: fixed; inset: 0; z-index: 60;
@@ -278,34 +269,31 @@
     .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .m-title { margin: 0; font-size: 15px; font-weight: 800; }
     .m-x { background: none; border: none; color: #a1a1aa; font-size: 18px; cursor: pointer; }
-    .m-field { margin-bottom: 12px; }
-    .m-field label { display: block; font-size: 12px; font-weight: 700; color: #d4d4d8; margin-bottom: 5px; }
     .m-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .qr-area {
       background: #0c0c12; border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px; padding: 12px; text-align: center; margin-top: 12px;
+      border-radius: 14px; padding: 12px; text-align: center; margin-top: 10px;
     }
     .qr-area img {
-      width: 156px; height: 156px; object-fit: contain; background: #fff;
+      width: 150px; height: 150px; object-fit: contain; background: #fff;
       border-radius: 10px; padding: 6px; margin: 8px auto; display: block;
     }
   </style>
 </head>
 <body>
-    <header class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon">▶</div>
         <div>
           <div class="brand-t1">YouTuber Membership Premium Collection</div>
-          <div class="brand-t2">1080p • 20 Profiles • ₹45 / ₹99</div>
+          <div class="brand-t2">1080p • 20 Profiles • Free / ₹45 / ₹99</div>
         </div>
       </div>
       <div class="top-actions">
-        <button id="tGuest" class="pill-btn active-red" type="button">Guest</button>
-        <button id="tSilver" class="pill-btn" type="button">₹45</button>
-        <button id="tGold" class="pill-btn gold-outline" type="button">₹99 VIP</button>
-        <button id="openUp1" class="pill-btn active-red" type="button">+ Upload</button>
+        <button id="tGuest" class="pill-btn active-red" type="button">Free</button>
+        <button id="tSilver" class="pill-btn" type="button">🔒 ₹45</button>
+        <button id="tGold" class="pill-btn gold-outline" type="button">🔒 ₹99 VIP</button>
       </div>
     </div>
   </header>
@@ -317,56 +305,55 @@
           <span style="font-size:18px;">👥</span>
           <h1 class="panel-title">20 Creator Profiles</h1>
         </div>
-        <button id="openPasses" class="pill-btn active-gold" type="button">Passes ₹45 / ₹99 & QR</button>
+        <button id="openPasses" class="pill-btn active-gold" type="button">Plans ₹0 / ₹45 / ₹99</button>
       </div>
-
-      <button id="editBtn1" class="edit-pill-btn" type="button">
-        ✎ Edit Selected Name & Photo
-      </button>
-
       <div id="grid20" class="grid-5x4"></div>
     </section>
 
-    <section class="big-profile-card">
-      <div class="big-photo-wrap">
-        <img id="bigAv" class="big-photo" alt="Profile Photo" />
-        <button id="editBtn2" class="big-cam-btn" type="button" title="Change Name & Photo">📷</button>
+    <section id="ytChannelShell" class="yt-channel-card">
+      <div class="yt-top-banner">
+        <span style="font-size:11px;font-weight:800;color:#e4e4e7;">MEMBERSHIP CHANNEL</span>
+        <span id="ytTopStats" style="font-size:11px;font-weight:800;color:#ffd15c;">3 Free • 17 Locked</span>
       </div>
-
-      <div class="big-meta-row">
-        <span id="bigSlotBadge" class="badge-slot">CREATOR VAULT</span>
-        <span id="bigHandle" class="badge-handle">@creator</span>
-        <span class="badge-1080">• 1080p</span>
-        <span id="bigMemberBadge" class="badge-member" style="display:none;"></span>
-      </div>
-
-      <h2 id="bigName" class="big-title">Creator</h2>
-      <p id="bigDesc" class="big-desc">
-        Exclusive YouTube Members-Only 1080p Full HD Videos • Starting ₹45 / VIP ₹99.
-      </p>
-
-      <div class="big-btns">
-        <button id="joinCreatorBtn" class="pill-btn active-gold" type="button">Join Membership</button>
-        <button id="editBtn3" class="pill-btn" type="button">Edit Name & Photo</button>
-        <button id="openUp2" class="pill-btn active-red" type="button">+ Upload 1080p Video</button>
-        <button id="filterOneBtn" class="pill-btn gold-outline" type="button">Show Creator Videos</button>
+      <div class="yt-ch-body">
+        <div class="yt-ch-head">
+          <div class="yt-ch-av-wrap">
+            <img id="ytChAv" class="yt-ch-av" alt="Avatar" />
+          </div>
+          <div style="min-width:0;flex:1;">
+            <h2 id="ytChName" class="yt-ch-title">Creator</h2>
+            <div id="ytChMeta" class="yt-ch-submeta">@creator • 80.2K subscribers • 20 videos</div>
+          </div>
+        </div>
+        <div class="yt-act-row">
+          <button id="ytSubBtn" class="yt-sub-btn" type="button">Subscribe</button>
+          <button id="ytJoinPill" class="yt-join-btn" type="button">★ Join</button>
+          <button id="ytCommBtn" class="yt-join-btn" type="button">Videos</button>
+        </div>
+        <div class="yt-tabs-bar" id="ytTabsBar">
+          <button type="button" class="yt-tab-btn active" data-yt-tab="Videos">Videos</button>
+          <button type="button" class="yt-tab-btn" data-yt-tab="Shorts">Shorts</button>
+          <button type="button" class="yt-tab-btn" data-yt-tab="Live">Live</button>
+          <button type="button" class="yt-tab-btn" data-yt-tab="Playlists">Playlists</button>
+        </div>
+        <div class="yt-chips-bar" id="ytChipsBar">
+          <button type="button" class="yt-chip active" data-yt-chip="all">Latest</button>
+          <button type="button" class="yt-chip" data-yt-chip="members">Members only</button>
+          <button type="button" class="yt-chip" data-yt-chip="public">Public</button>
+        </div>
       </div>
     </section>
 
     <section id="videosSection" class="card-box">
-      <h2 class="col-heading">YouTuber Membership Premium Collection</h2>
-      <p class="col-sub">1080p Full HD • Members-Only Videos & Early Access</p>
-
       <div class="filter-row">
-        <button id="scopeOne" class="pill-btn active-red" type="button">Only Selected Creator</button>
-        <button id="scopeAll" class="pill-btn" type="button">All 20 Creators Videos</button>
+        <button id="scopeOne" class="pill-btn active-red" type="button">Selected Creator</button>
+        <button id="scopeAll" class="pill-btn" type="button">All 20 Creators</button>
       </div>
-
       <div class="search-grid">
-        <input id="searchInp" class="inp" type="text" placeholder="Search YouTuber Membership Premium Collection..." />
+        <input id="searchInp" class="inp" type="text" placeholder="Search videos..." />
         <select id="tierFilt" class="sel">
-          <option value="all">All Tiers</option>
-          <option value="free">Free Preview</option>
+          <option value="all">All Videos</option>
+          <option value="free">Free (3 Videos)</option>
           <option value="silver">₹45 Silver</option>
           <option value="gold">₹99 Gold VIP</option>
         </select>
@@ -374,100 +361,51 @@
     </section>
 
     <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px 10px;">
-      <span id="listTitle" style="font-size:14px; font-weight:800;">YouTuber Membership Premium Collection</span>
+      <span id="listTitle" style="font-size:14px; font-weight:800;">Videos</span>
       <span id="listCount" style="font-size:12px; color:#a1a1aa;"></span>
     </div>
 
-    <div id="videosGrid" class="vid-grid"></div>
-  </div>
-
-  <div id="editModal" class="modal-overlay">
-    <div class="modal-card">
-      <div class="m-head">
-        <h3 id="editModalTitle" class="m-title">Edit Profile</h3>
-        <button id="closeEdit" class="m-x" type="button">✕</button>
-      </div>
-      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-        <img id="editPrev" style="width:62px; height:62px; border-radius:50%; object-fit:cover; border:2px solid #ffb800;" alt="Preview" />
-        <div style="flex:1;">
-          <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Photo from Gallery</label>
-          <input id="editFile" type="file" accept="image/*" style="font-size:12px; color:#a1a1aa; width:100%;" />
-        </div>
-      </div>
-      <div class="m-field">
-        <label>Name</label>
-        <input id="editName" class="inp" type="text" maxlength="40" />
-      </div>
-      <div class="m-foot">
-        <button id="cancelEdit" class="pill-btn" type="button">Cancel</button>
-        <button id="saveEdit" class="pill-btn active-gold" type="button">Save</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="uploadModal" class="modal-overlay">
-    <div class="modal-card">
-      <div class="m-head">
-        <h3 class="m-title">Upload 1080p Video</h3>
-        <button id="closeUp" class="m-x" type="button">✕</button>
-      </div>
-      <div class="m-field">
-        <label>Creator Profile</label>
-        <select id="upCreator" class="sel"></select>
-      </div>
-      <div class="m-field">
-        <label>Access Tier</label>
-        <select id="upTier" class="sel">
-          <option value="free">Free Preview</option>
-          <option value="silver" selected>₹45 Silver</option>
-          <option value="gold">₹99 Gold VIP</option>
-        </select>
-      </div>
-      <div class="m-field">
-        <label>Video Title</label>
-        <input id="upTitle" class="inp" type="text" placeholder="Enter video title" />
-      </div>
-      <div class="m-field">
-        <label>Select Video File(s) — 1080p HD</label>
-        <input id="upFiles" type="file" accept="video/*" multiple style="font-size:12px; color:#a1a1aa; width:100%;" />
-        <div id="upFileText" style="font-size:11px; color:#a1a1aa; margin-top:4px;">No file selected</div>
-      </div>
-      <div class="m-field">
-        <label>Or YouTube / Direct .MP4 Link</label>
-        <input id="upUrl" class="inp" type="text" placeholder="https://youtu.be/... or https://.../video.mp4" />
-      </div>
-      <div id="upErr" style="font-size:12px; color:#ff6b86; font-weight:700;"></div>
-      <div class="m-foot">
-        <button id="cancelUp" class="pill-btn" type="button">Cancel</button>
-        <button id="pubUp" class="pill-btn active-red" type="button">Publish Video Box</button>
-      </div>
-    </div>
+    <div id="videosGrid" class="yt-feed-list"></div>
   </div>
 
   <div id="passesModal" class="modal-overlay">
     <div class="modal-card">
       <div class="m-head">
-        <h3 class="m-title">Passes ₹45 / ₹99 & QR Code</h3>
+        <h3 id="joinModalHeading" class="m-title">Join Creator Membership</h3>
         <button id="closePasses" class="m-x" type="button">✕</button>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button id="buy45" class="pill-btn" style="flex:1; padding:10px; border-radius:12px;" type="button">Starting ₹45</button>
-        <button id="buy99" class="pill-btn active-gold" style="flex:1; padding:10px; border-radius:12px;" type="button">Highest ₹99 VIP</button>
+
+      <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:12px;">
+        <button id="planFreeBtn" class="pill-btn" style="text-align:left; padding:11px 14px; border-radius:12px;" type="button">
+          <div style="font-size:13px; font-weight:900;">1. Free Plan — ₹0</div>
+          <div style="font-size:11px; color:#a1a1aa; font-weight:600;">3 Free videos unlock • 17 Members videos locked</div>
+        </button>
+
+        <button id="buy45" class="pill-btn" style="text-align:left; padding:11px 14px; border-radius:12px;" type="button">
+          <div style="font-size:13px; font-weight:900;">2. Silver Plan — ₹45</div>
+          <div style="font-size:11px; color:#d4d4d8; font-weight:600;">Free + ₹45 Silver videos unlock (₹99 VIP locked)</div>
+        </button>
+
+        <button id="buy99" class="pill-btn active-gold" style="text-align:left; padding:11px 14px; border-radius:12px;" type="button">
+          <div style="font-size:13px; font-weight:900;">3. Gold VIP Plan — ₹99</div>
+          <div style="font-size:11px; font-weight:700;">All 20 Videos Unlock (Free + ₹45 + ₹99 VIP)</div>
+        </button>
       </div>
-      <div class="qr-area">
+
+      <div id="qrPaySection" class="qr-area">
         <div id="qrAmtLabel" style="font-size:12px; font-weight:800; color:#ffb800;">Scan QR Code to Pay ₹99 VIP</div>
         <img id="qrImg" alt="QR Code" />
         <div id="upiShow" style="font-size:12px; font-weight:700; color:#e4e4e7;">UPI ID: creator@upi</div>
         <div id="upiLinkText" style="font-size:10px; color:#a1a1aa; margin-top:4px; word-break:break-all;"></div>
-        <div class="m-field" style="text-align:left; margin-top:10px;">
-          <label>Upload Custom QR Image (Optional)</label>
-          <input id="qrFile" type="file" accept="image/*" style="font-size:12px; color:#a1a1aa; width:100%;" />
-        </div>
-        <div class="m-field" style="text-align:left;">
-          <label>Your UPI ID (Auto QR Generates)</label>
-          <input id="upiInp" class="inp" type="text" placeholder="yourname@upi" />
-        </div>
-        <button id="saveQr" class="pill-btn gold-outline" style="width:100%; border-radius:10px;" type="button">Save UPI ID & Generate QR</button>
+        <button id="confirmJoinPayBtn" class="pill-btn active-red" style="width:100%; margin-top:10px; padding:10px; border-radius:10px;" type="button">
+          ✓ Confirm Payment & Join
+        </button>
+      </div>
+
+      <div id="leavePlanWrap" style="display:none; margin-top:10px; text-align:center;">
+        <button id="leavePlanBtn" class="pill-btn" style="width:100%; border-color:rgba(255,46,84,0.5); color:#ff6b86; border-radius:10px;" type="button">
+          Leave Membership (Back to Free)
+        </button>
       </div>
     </div>
   </div>
@@ -483,8 +421,8 @@
       </div>
       <div id="plStage" style="aspect-ratio:16/9; background:#000; width:100%;"></div>
     </div>
-          </div>
-            <script>
+  </div>
+    <script>
     (function () {
       const MAX_BYTES = 1024 * 1024 * 1024;
       const PALETTE = ['#3b82f6','#10b981','#f59e0b','#ec4899','#8b5cf6','#06b6d4','#ef4444','#14b8a6'];
@@ -506,17 +444,6 @@
         });
       }
 
-      async function saveVideoBlob(id, file) {
-        const db = await openMediaDb();
-        if (!db) return false;
-        return new Promise(resolve => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put({ id, blob: file, type: file.type || 'video/mp4', name: file.name });
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
-        });
-      }
-
       async function getVideoBlob(id) {
         const db = await openMediaDb();
         if (!db) return null;
@@ -526,13 +453,6 @@
           req.onsuccess = () => resolve(req.result ? req.result.blob : null);
           req.onerror = () => resolve(null);
         });
-      }
-
-      async function deleteVideoBlob(id) {
-        const db = await openMediaDb();
-        if (!db) return;
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
       }
 
       function makeAvatar(idx) {
@@ -620,8 +540,7 @@
               tier,
               thumb: makeThumb(`${label} • 1080p`),
               url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-              isLocal: false,
-              isNew: false
+              isLocal: false
             });
           }
         }
@@ -635,147 +554,97 @@
 
       let videos = buildDefaultVideos();
       let selected = 0;
-      let userTier = 'guest';
       let scope = 'one';
-      let stagedFiles = [];
-      let tempAv = '';
-      let customQrImg = '';
       let upiId = 'creator@upi';
       let qrAmount = 99;
+      let pendingPlanTier = 'gold';
       let activeBlobUrl = '';
-      let editingVideoId = null;
-      let joinedCreators = {};
-      let creatorMemberCounts = {};
+      let creatorPlans = {};
+      let ytSubState = {};
+      let ytActiveTab = 'Videos';
+      let ytChipFilter = 'all';
 
       try {
         const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
         if (Array.isArray(sp) && sp.length === 20) profiles = sp;
-        const sv = JSON.parse(localStorage.getItem('ympc_v4') || 'null');
+        const sv = JSON.parse(localStorage.getItem('ympc_v6') || 'null');
         if (Array.isArray(sv) && sv.length > 0) videos = sv;
-        const st = localStorage.getItem('ympc_t4');
-        if (st) userTier = st;
-        const sq = localStorage.getItem('ympc_q4');
-        if (sq) customQrImg = sq;
         const su = localStorage.getItem('ympc_u4');
         if (su) upiId = su;
-        const sj = JSON.parse(localStorage.getItem('ympc_joined_v1') || 'null');
-        if (sj && typeof sj === 'object') joinedCreators = sj;
-        const smc = JSON.parse(localStorage.getItem('ympc_member_counts_v1') || 'null');
-        if (smc && typeof smc === 'object') creatorMemberCounts = smc;
+        const scp = JSON.parse(localStorage.getItem('ympc_creator_plans_v1') || 'null');
+        if (scp && typeof scp === 'object') creatorPlans = scp;
+        const ssub = JSON.parse(localStorage.getItem('ympc_yt_sub_v1') || 'null');
+        if (ssub && typeof ssub === 'object') ytSubState = ssub;
       } catch (e) {}
 
-      document.getElementById('upiInp').value = upiId;
-                    const vidEditModal = document.createElement('div');
-      vidEditModal.className = 'modal-overlay';
-      vidEditModal.innerHTML = `
-        <div class="modal-card">
-          <div class="m-head">
-            <h3 class="m-title">Manage Video (Edit / Delete)</h3>
-            <button id="closeVidEdit" class="m-x" type="button">✕</button>
-          </div>
-          <div class="m-field">
-            <label>Video Title</label>
-            <input id="veTitle" class="inp" type="text" />
-          </div>
-          <div class="m-field">
-            <label>Creator Profile</label>
-            <select id="veCreator" class="sel"></select>
-          </div>
-          <div class="m-field">
-            <label>Access Tier</label>
-            <select id="veTier" class="sel">
-              <option value="free">Free Preview</option>
-              <option value="silver">₹45 Silver</option>
-              <option value="gold">₹99 Gold VIP</option>
-            </select>
-          </div>
-          <div class="m-foot" style="justify-content:space-between;">
-            <button id="veDeleteBtn" class="pill-btn active-red" type="button">🗑 Delete Video</button>
-            <div style="display:flex; gap:8px;">
-              <button id="cancelVidEdit" class="pill-btn" type="button">Cancel</button>
-              <button id="saveVidEdit" class="pill-btn active-gold" type="button">Save</button>
-            </div>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(vidEditModal);
+      function saveState() {
+        try {
+          localStorage.setItem('ympc_p4', JSON.stringify(profiles));
+          localStorage.setItem('ympc_v6', JSON.stringify(videos));
+          localStorage.setItem('ympc_creator_plans_v1', JSON.stringify(creatorPlans));
+          localStorage.setItem('ympc_yt_sub_v1', JSON.stringify(ytSubState));
+        } catch (e) {}
+      }
+
+      function getCreatorPlan(cIdx) {
+        const p = creatorPlans[cIdx];
+        if (p === 'silver' || p === 'gold') return p;
+        return 'free';
+      }
+
+      function canWatchForCreator(vt, cIdx) {
+        if (vt === 'free') return true;
+        const plan = getCreatorPlan(cIdx);
+        if (vt === 'silver') return plan === 'silver' || plan === 'gold';
+        if (vt === 'gold') return plan === 'gold';
+        return false;
+      }
 
       function refreshQrBox(amt) {
         if (amt) qrAmount = amt;
         document.getElementById('qrAmtLabel').textContent = `Scan QR Code to Pay ₹${qrAmount} ${qrAmount === 99 ? 'VIP' : 'Silver'}`;
         document.getElementById('upiShow').textContent = `UPI ID: ${upiId}`;
-        if (customQrImg) {
-          document.getElementById('qrImg').src = customQrImg;
-          document.getElementById('upiLinkText').textContent = `Custom QR • Pay ₹${qrAmount} to ${upiId}`;
-        } else {
-          const q = makeUpiQrSvg(upiId, qrAmount);
-          document.getElementById('qrImg').src = q.src;
-          document.getElementById('upiLinkText').textContent = q.uri;
-        }
+        const q = makeUpiQrSvg(upiId, qrAmount);
+        document.getElementById('qrImg').src = q.src;
+        document.getElementById('upiLinkText').textContent = q.uri;
       }
 
       refreshQrBox(99);
-
-      function saveState() {
-        try {
-          localStorage.setItem('ympc_p4', JSON.stringify(profiles));
-          const lightVideos = videos.map(v => ({
-            ...v,
-            url: v.isLocal ? '' : v.url
-          }));
-          localStorage.setItem('ympc_v4', JSON.stringify(lightVideos));
-          localStorage.setItem('ympc_t4', userTier);
-          localStorage.setItem('ympc_joined_v1', JSON.stringify(joinedCreators));
-          localStorage.setItem('ympc_member_counts_v1', JSON.stringify(creatorMemberCounts));
-        } catch (e) {}
-      }
-
-      function cleanupPlayerBlob() {
-        if (activeBlobUrl) {
-          URL.revokeObjectURL(activeBlobUrl);
-          activeBlobUrl = '';
+            function syncJoinUi() {
+        const plan = getCreatorPlan(selected);
+        const pill = document.getElementById('ytJoinPill');
+        const label = plan === 'gold'
+          ? '✓ Joined ₹99 VIP'
+          : (plan === 'silver' ? '✓ Joined ₹45' : '★ Join');
+        if (pill) {
+          pill.textContent = label;
+          pill.classList.toggle('joined', plan !== 'free');
         }
       }
 
-      function isCreatorJoined(idx) {
-        return Boolean(joinedCreators[idx]) || userTier === 'gold';
-      }
+      function openJoinModal(defaultTier) {
+        const p = profiles[selected] || profiles[0];
+        const currentPlan = getCreatorPlan(selected);
+        pendingPlanTier = defaultTier || (currentPlan === 'silver' ? 'silver' : 'gold');
 
-      function syncJoinButtonUi() {
-        const btn = document.getElementById('joinCreatorBtn');
-        if (!btn) return;
-        const p = profiles[selected];
-        if (isCreatorJoined(selected)) {
-          btn.textContent = `✓ Joined ${p.name}`;
-          btn.className = 'pill-btn active-red';
+        document.getElementById('joinModalHeading').textContent = `Join ${p.name} — Choose Plan`;
+        document.getElementById('planFreeBtn').className = 'pill-btn' + (pendingPlanTier === 'free' ? ' active-red' : '');
+        document.getElementById('buy45').className = 'pill-btn' + (pendingPlanTier === 'silver' ? ' active-gold' : '');
+        document.getElementById('buy99').className = 'pill-btn' + (pendingPlanTier === 'gold' ? ' active-gold' : '');
+
+        const qrSec = document.getElementById('qrPaySection');
+        if (pendingPlanTier === 'free') {
+          qrSec.style.display = 'none';
         } else {
-          btn.textContent = `Join ${p.name} (₹45 / ₹99)`;
-          btn.className = 'pill-btn active-gold';
+          qrSec.style.display = 'block';
+          const amt = pendingPlanTier === 'silver' ? 45 : 99;
+          refreshQrBox(amt);
+          document.getElementById('confirmJoinPayBtn').textContent =
+            `✓ Pay ₹${amt} & Unlock ${pendingPlanTier === 'silver' ? 'Silver' : 'Gold VIP'} Videos`;
         }
-      }
 
-      function syncMemberBadge() {
-        const badge = document.getElementById('bigMemberBadge');
-        if (!badge) return;
-        const joined = isCreatorJoined(selected);
-        const count = creatorMemberCounts[selected] || (joined ? 1 : 0);
-        if (joined || count > 0) {
-          badge.style.display = 'inline-block';
-          badge.textContent = `MEMBER • ${Math.max(1, count)} Active`;
-        } else {
-          badge.style.display = 'none';
-          badge.textContent = '';
-        }
-      }
-
-      function selectSlot(idx) {
-        selected = idx;
-        scope = 'one';
-        document.getElementById('scopeOne').className = 'pill-btn active-red';
-        document.getElementById('scopeAll').className = 'pill-btn';
-        renderGrid20();
-        renderBigCard();
-        renderVideos();
+        document.getElementById('leavePlanWrap').style.display = currentPlan !== 'free' ? 'block' : 'none';
+        document.getElementById('passesModal').classList.add('show');
       }
 
       function renderGrid20() {
@@ -795,166 +664,125 @@
           img.src = p.avatar;
           img.alt = p.name;
 
-          const pen = document.createElement('span');
-          pen.className = 'slot-pencil';
-          pen.textContent = '✎';
-
           const lbl = document.createElement('span');
           lbl.className = 'slot-label';
           lbl.textContent = p.name;
 
           avBox.appendChild(img);
-          avBox.appendChild(pen);
           card.appendChild(avBox);
           card.appendChild(lbl);
 
-          card.addEventListener('click', () => selectSlot(i));
+          card.addEventListener('click', () => {
+            selected = i;
+            scope = 'one';
+            document.getElementById('scopeOne').className = 'pill-btn active-red';
+            document.getElementById('scopeAll').className = 'pill-btn';
+            renderGrid20();
+            renderChannelHeader();
+            renderVideos();
+          });
           box.appendChild(card);
         }
       }
 
-      function renderBigCard() {
-        const p = profiles[selected];
-        document.getElementById('bigAv').src = p.avatar;
-        document.getElementById('bigSlotBadge').textContent = 'CREATOR VAULT';
-        document.getElementById('bigHandle').textContent = '@' + p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-        document.getElementById('bigName').textContent = p.name;
-        syncJoinButtonUi();
-        syncMemberBadge();
-      }
+      function renderChannelHeader() {
+        const p = profiles[selected] || profiles[0];
+        const handle = '@' + p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const cVids = videos.filter(v => v.cIdx === selected);
+        const subK = (80.2 + selected * 1.4).toFixed(1) + 'K';
+        const isSub = Boolean(ytSubState[selected]);
 
-      function setTier(t) {
-        userTier = t;
-        saveState();
-        document.getElementById('tGuest').className = 'pill-btn' + (t === 'guest' ? ' active-red' : '');
-        document.getElementById('tSilver').className = 'pill-btn' + (t === 'silver' ? ' active-red' : '');
-        document.getElementById('tGold').className = 'pill-btn ' + (t === 'gold' ? 'active-gold' : 'gold-outline');
-        syncJoinButtonUi();
-        syncMemberBadge();
-        renderVideos();
-      }
+        document.getElementById('ytChAv').src = p.avatar;
+        document.getElementById('ytChName').textContent = p.name;
+        document.getElementById('ytChMeta').textContent = `${handle} • ${subK} subscribers • ${cVids.length} videos`;
+        document.getElementById('ytTopStats').textContent =
+          `${cVids.filter(v => v.tier === 'free').length} Free • ${cVids.filter(v => v.tier !== 'free').length} Locked`;
 
-      function canWatchForCreator(vt, cIdx) {
-        if (vt === 'free') return true;
-        if (isCreatorJoined(cIdx)) return true;
-        if (vt === 'silver') return userTier === 'silver' || userTier === 'gold';
-        if (vt === 'gold') return userTier === 'gold';
-        return false;
-      }
+        const subBtn = document.getElementById('ytSubBtn');
+        subBtn.textContent = isSub ? 'Subscribed' : 'Subscribe';
+        subBtn.classList.toggle('active', isSub);
 
-      function completeCreatorJoin(tierName) {
-        joinedCreators[selected] = tierName || 'vip';
-        creatorMemberCounts[selected] = (creatorMemberCounts[selected] || 0) + 1;
-        setTier(tierName === 'silver' ? 'silver' : 'gold');
-        saveState();
-        syncJoinButtonUi();
-        syncMemberBadge();
-        renderVideos();
-      }
-
-      async function removeVideoById(id) {
-        const target = videos.find(item => item.id === id);
-        if (!target) return;
-        videos = videos.filter(item => item.id !== id);
-        if (target.isLocal) await deleteVideoBlob(id);
-        saveState();
-        renderVideos();
-      }
-
-      function openVideoEditor(v) {
-        editingVideoId = v.id;
-        document.getElementById('veTitle').value = v.title;
-        document.getElementById('veCreator').innerHTML = profiles.map((p, i) => `<option value="${i}" ${i === v.cIdx ? 'selected' : ''}>${p.name}</option>`).join('');
-        document.getElementById('veTier').value = v.tier;
-        vidEditModal.classList.add('show');
+        syncJoinUi();
       }
 
       function renderVideos() {
         const q = document.getElementById('searchInp').value.trim().toLowerCase();
         const tf = document.getElementById('tierFilt').value;
         const activeCreator = profiles[selected] || profiles[0];
-        document.getElementById('listTitle').textContent = q
-          ? `${scope === 'one' ? activeCreator.name : 'All 20 Creators'} — "${q}"`
-          : (scope === 'one' ? `${activeCreator.name} — Collection` : 'YouTuber Membership Premium Collection');
+        document.getElementById('listTitle').textContent =
+          scope === 'one' ? `${activeCreator.name} • ${ytActiveTab}` : `All 20 Creators • ${ytActiveTab}`;
 
-        const list = videos.filter(v => {
+        const filtered = videos.filter(v => {
           const c = profiles[v.cIdx] || profiles[0];
           if (scope === 'one' && v.cIdx !== selected) return false;
           if (tf !== 'all' && v.tier !== tf) return false;
+          if (ytChipFilter === 'members' && v.tier === 'free') return false;
+          if (ytChipFilter === 'public' && v.tier !== 'free') return false;
           if (q && !(v.title + ' ' + c.name + ' 1080p').toLowerCase().includes(q)) return false;
           return true;
         });
 
-        document.getElementById('listCount').textContent = `${list.length} Video Box${list.length === 1 ? '' : 'es'}`;
+        document.getElementById('listCount').textContent = `${filtered.length} videos`;
         const grid = document.getElementById('videosGrid');
         grid.innerHTML = '';
 
-        if (!list.length) {
-          grid.innerHTML = `<div class="card-box" style="grid-column:1/-1;text-align:center;color:#a1a1aa;">No videos here yet. Tap <b>+ Upload</b> to add a video.</div>`;
-          return;
-        }
-
-        list.forEach(async v => {
+        filtered.forEach(async (v, idx) => {
           const c = profiles[v.cIdx] || profiles[0];
           const ok = canWatchForCreator(v.tier, v.cIdx);
           const isPremium = v.tier === 'silver' || v.tier === 'gold';
           const showLock = isPremium && !ok;
-          const box = document.createElement('div');
-          box.className = 'vid-box' + (v.isNew ? ' is-new' : '');
           const pTag = v.tier === 'free' ? 'FREE' : (v.tier === 'silver' ? '₹45 SILVER' : '₹99 GOLD VIP');
 
           let previewSrc = '';
-          if (showLock) {
-            if (v.isLocal) {
-              const b = await getVideoBlob(v.id);
-              if (b) previewSrc = URL.createObjectURL(b);
-            } else if (v.url && !/(youtube\.com|youtu\.be)/i.test(v.url)) {
-              previewSrc = v.url;
-            }
+          if (v.isLocal) {
+            const b = await getVideoBlob(v.id);
+            if (b) previewSrc = URL.createObjectURL(b);
+          } else if (v.url && !/(youtube\.com|youtu\.be)/i.test(v.url)) {
+            previewSrc = v.url;
           }
 
-          const mediaHtml = showLock && previewSrc
-            ? `<video src="${previewSrc}" class="locked-vid-bg" autoplay muted loop playsinline></video>`
+          const mediaHtml = previewSrc
+            ? `<video src="${previewSrc}" class="${showLock ? 'locked-vid-bg' : ''}" ${showLock ? 'autoplay muted loop playsinline' : 'preload="metadata"'}></video>`
             : `<img src="${v.thumb}" alt="${v.title}" class="${showLock ? 'locked-img' : ''}" />`;
 
-          box.innerHTML = `
-            <div class="vid-thumb-box">
-              ${mediaHtml}
-              <span class="v-q">1080p</span>
-              ${v.isNew ? '<span class="v-new">SAVED</span>' : ''}
-              <span class="v-price">${showLock ? '🔒 ' + pTag : pTag}</span>
-              ${showLock ? `
-                <div class="lock-badge-overlay">
-                  <div class="card-roaming-orb"></div>
-                  <div class="spin-lock-ring">🔒</div>
-                  <div class="lock-sub-txt">Members Only • Locked</div>
-                </div>
-              ` : ''}
+          const lockOverlay = showLock ? `
+            <div class="lock-badge-overlay">
+              <div class="card-roaming-orb"></div>
+              <div class="spin-lock-ring">🔒</div>
+              <div class="lock-sub-txt">${pTag} • Locked</div>
             </div>
-            <div class="vid-info">
-              <img src="${c.avatar}" alt="${c.name}" />
-              <div style="min-width:0; flex:1;">
-                <div class="vid-t">${v.title}</div>
-                <div class="vid-m">${c.name} • 1080p</div>
-              </div>
-              <button type="button" class="pill-btn edit-vid-btn" style="padding:5px 9px; font-size:11px;" title="Edit Video">✎</button>
-              <button type="button" class="pill-btn active-red del-vid-btn" style="padding:5px 9px; font-size:11px;" title="Delete Video">🗑</button>
+          ` : '';
+
+          const mins = 12 + ((idx * 3) % 15);
+          const secs = String((idx * 17 + 10) % 60).padStart(2, '0');
+
+          const row = document.createElement('div');
+          row.className = 'yt-row-card';
+          row.innerHTML = `
+            <div class="yt-row-thumb">
+              ${mediaHtml}
+              ${lockOverlay}
+              <span class="yt-dur-badge">${mins}:${secs}</span>
+            </div>
+            <div>
+              <div class="yt-row-title">${v.title}</div>
+              <div class="yt-row-sub">${c.name} • 1080p • ${ytActiveTab}</div>
+              <div class="yt-row-tag ${isPremium ? 'mem' : 'pub'}">${isPremium ? '◉ Members only' : '◎ Public'}</div>
             </div>
           `;
-                        box.querySelector('.edit-vid-btn').addEventListener('click', e => {
-            e.stopPropagation();
-            openVideoEditor(v);
+
+          row.querySelectorAll('video').forEach(vid => {
+            vid.muted = true;
+            vid.loop = true;
+            vid.playsInline = true;
+            vid.play().catch(() => {});
           });
 
-          box.querySelector('.del-vid-btn').addEventListener('click', async e => {
-            e.stopPropagation();
-            if (confirm(`Delete "${v.title}" permanently?`)) {
-              await removeVideoById(v.id);
+          row.addEventListener('click', async () => {
+            if (activeBlobUrl) {
+              URL.revokeObjectURL(activeBlobUrl);
+              activeBlobUrl = '';
             }
-          });
-
-          box.addEventListener('click', async () => {
-            cleanupPlayerBlob();
             document.getElementById('plTitle').textContent = v.title;
             document.getElementById('plSub').textContent = `${c.name} • 1080p`;
 
@@ -972,22 +800,21 @@
                     <div class="spin-lock-ring">🔒</div>
                     <div style="font-size:16px;font-weight:900;color:#fff;">${pTag} Video Locked</div>
                     <div style="font-size:12px;color:#d4d4d8;max-width:300px;">
-                      Members-only video chal raha hai. Full HD me dekhne ke liye ₹${reqAmt} pass unlock karein.
+                      Join ₹${reqAmt} plan for ${c.name} to unlock this video.
                     </div>
-                    <button id="openPassFromLock" class="pill-btn active-gold" style="margin-top:6px;padding:9px 16px;" type="button">
-                      Unlock ₹${reqAmt} Pass & QR
+                    <button id="openJoinFromLock" class="pill-btn active-gold" style="margin-top:6px;padding:9px 16px;" type="button">
+                      Choose Plan (Free / ₹45 / ₹99)
                     </button>
                   </div>
                 </div>
               `;
               document.getElementById('playerModal').classList.add('show');
-              const unlockBtn = document.getElementById('openPassFromLock');
-              if (unlockBtn) {
-                unlockBtn.addEventListener('click', ev => {
+              const btn = document.getElementById('openJoinFromLock');
+              if (btn) {
+                btn.addEventListener('click', ev => {
                   ev.stopPropagation();
                   document.getElementById('playerModal').classList.remove('show');
-                  refreshQrBox(reqAmt);
-                  document.getElementById('passesModal').classList.add('show');
+                  openJoinModal(reqAmt === 45 ? 'silver' : 'gold');
                 });
               }
               return;
@@ -996,15 +823,10 @@
             let playUrl = v.url;
             if (v.isLocal) {
               const blob = await getVideoBlob(v.id);
-              if (!blob) {
-                document.getElementById('plStage').innerHTML = `<div style="color:#ff6b86;padding:20px;text-align:center;">Video not found. Please upload again.</div>`;
-                document.getElementById('playerModal').classList.add('show');
-                return;
-              }
+              if (!blob) return;
               activeBlobUrl = URL.createObjectURL(blob);
               playUrl = activeBlobUrl;
             }
-
             const yt = playUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
             document.getElementById('plStage').innerHTML = yt
               ? `<iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" style="width:100%;height:100%;border:0;" allowfullscreen></iframe>`
@@ -1012,194 +834,79 @@
             document.getElementById('playerModal').classList.add('show');
           });
 
-          grid.appendChild(box);
+          grid.appendChild(row);
         });
       }
 
-      document.getElementById('joinCreatorBtn').addEventListener('click', () => {
-        if (isCreatorJoined(selected)) {
-          scope = 'one';
-          document.getElementById('scopeOne').className = 'pill-btn active-red';
-          document.getElementById('scopeAll').className = 'pill-btn';
-          renderVideos();
-          document.getElementById('videosSection').scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-        refreshQrBox(99);
-        document.getElementById('passesModal').classList.add('show');
-      });
-
-      document.getElementById('closeVidEdit').addEventListener('click', () => vidEditModal.classList.remove('show'));
-      document.getElementById('cancelVidEdit').addEventListener('click', () => vidEditModal.classList.remove('show'));
-      document.getElementById('saveVidEdit').addEventListener('click', () => {
-        const idx = videos.findIndex(item => item.id === editingVideoId);
-        if (idx !== -1) {
-          const newTitle = document.getElementById('veTitle').value.trim();
-          const newCreator = parseInt(document.getElementById('veCreator').value, 10) || 0;
-          const newTier = document.getElementById('veTier').value;
-          if (newTitle) {
-            videos[idx].title = newTitle;
-            videos[idx].thumb = makeThumb(newTitle.slice(0, 22));
-          }
-          videos[idx].cIdx = newCreator;
-          videos[idx].tier = newTier;
-          saveState();
-          renderVideos();
-        }
-        vidEditModal.classList.remove('show');
-      });
-      document.getElementById('veDeleteBtn').addEventListener('click', async () => {
-        if (!editingVideoId) return;
-        if (confirm('Delete this video permanently?')) {
-          await removeVideoById(editingVideoId);
-          vidEditModal.classList.remove('show');
-        }
-      });
-
-      function openEdit() {
-        tempAv = '';
-        document.getElementById('editModalTitle').textContent = 'Edit Creator Profile';
-        document.getElementById('editPrev').src = profiles[selected].avatar;
-        document.getElementById('editName').value = profiles[selected].name;
-        document.getElementById('editFile').value = '';
-        document.getElementById('editModal').classList.add('show');
-      }
-      ['editBtn1', 'editBtn2', 'editBtn3', 'bigAv'].forEach(id => {
-        document.getElementById(id).addEventListener('click', openEdit);
-      });
-      document.getElementById('editFile').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          tempAv = r.result;
-          document.getElementById('editPrev').src = tempAv;
-        };
-        r.readAsDataURL(f);
-      });
-      document.getElementById('saveEdit').addEventListener('click', () => {
-        const nm = document.getElementById('editName').value.trim();
-        if (nm) profiles[selected].name = nm;
-        if (tempAv) profiles[selected].avatar = tempAv;
+      document.getElementById('ytSubBtn').addEventListener('click', () => {
+        ytSubState[selected] = !ytSubState[selected];
         saveState();
-        renderGrid20();
-        renderBigCard();
-        renderVideos();
-        document.getElementById('editModal').classList.remove('show');
+        renderChannelHeader();
       });
 
-      function openUpload() {
-        stagedFiles = [];
-        document.getElementById('upFiles').value = '';
-        document.getElementById('upTitle').value = '';
-        document.getElementById('upUrl').value = '';
-        document.getElementById('upErr').textContent = '';
-        document.getElementById('upFileText').textContent = 'No file selected';
-        const sel = document.getElementById('upCreator');
-        sel.innerHTML = profiles.map((p, i) => `<option value="${i}" ${i === selected ? 'selected' : ''}>${p.name}</option>`).join('');
-        document.getElementById('uploadModal').classList.add('show');
-      }
-      ['openUp1', 'openUp2'].forEach(id => {
-        document.getElementById(id).addEventListener('click', openUpload);
-      });
-      document.getElementById('upFiles').addEventListener('change', e => {
-        const arr = Array.from(e.target.files || []);
-        stagedFiles = arr.filter(f => f.size <= MAX_BYTES);
-        document.getElementById('upErr').textContent = arr.some(f => f.size > MAX_BYTES) ? 'File size limit exceeded.' : '';
-        document.getElementById('upFileText').textContent = stagedFiles.length
-          ? stagedFiles.map(f => f.name).join(', ')
-          : 'No file selected';
-      });
-      document.getElementById('pubUp').addEventListener('click', async () => {
-        const cIdx = parseInt(document.getElementById('upCreator').value, 10) || 0;
-        const vt = document.getElementById('upTier').value;
-        const title = document.getElementById('upTitle').value.trim();
-        const url = document.getElementById('upUrl').value.trim();
-
-        if (!stagedFiles.length && !url) {
-          document.getElementById('upErr').textContent = 'Select a video file or paste a video link.';
-          return;
-        }
-
-        const added = [];
-        for (let idx = 0; idx < stagedFiles.length; idx++) {
-          const f = stagedFiles[idx];
-          const vidId = `f-${Date.now()}-${idx}`;
-          const clean = f.name.replace(/\.[^/.]+$/, '');
-          await saveVideoBlob(vidId, f);
-          added.push({
-            id: vidId,
-            cIdx,
-            title: stagedFiles.length === 1 && title ? title : clean,
-            tier: vt,
-            thumb: makeThumb(clean.slice(0, 22)),
-            url: '',
-            isLocal: true,
-            isNew: true
-          });
-        }
-
-        if (url) {
-          const finalT = title || `${profiles[cIdx].name} — 1080p Video`;
-          added.push({
-            id: `u-${Date.now()}`,
-            cIdx,
-            title: finalT,
-            tier: vt,
-            thumb: makeThumb(finalT.slice(0, 22)),
-            url,
-            isLocal: false,
-            isNew: true
-          });
-        }
-
-        videos = [...added.reverse(), ...videos];
-        saveState();
-        document.getElementById('uploadModal').classList.remove('show');
-        renderVideos();
+      document.getElementById('ytJoinPill').addEventListener('click', () => openJoinModal());
+      document.getElementById('openPasses').addEventListener('click', () => openJoinModal());
+      document.getElementById('ytCommBtn').addEventListener('click', () => {
         document.getElementById('videosSection').scrollIntoView({ behavior: 'smooth' });
       });
 
-      document.getElementById('openPasses').addEventListener('click', () => {
-        refreshQrBox(qrAmount);
-        document.getElementById('passesModal').classList.add('show');
-      });
-      document.getElementById('buy45').addEventListener('click', () => {
-        refreshQrBox(45);
-        completeCreatorJoin('silver');
-      });
-      document.getElementById('buy99').addEventListener('click', () => {
-        refreshQrBox(99);
-        completeCreatorJoin('gold');
-      });
-      document.getElementById('qrFile').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          customQrImg = r.result;
-          try { localStorage.setItem('ympc_q4', customQrImg); } catch (err) {}
-          refreshQrBox(qrAmount);
-        };
-        r.readAsDataURL(f);
-      });
-      document.getElementById('saveQr').addEventListener('click', () => {
-        const enteredUpi = document.getElementById('upiInp').value.trim();
-        if (enteredUpi) {
-          upiId = enteredUpi;
-          customQrImg = '';
-          try {
-            localStorage.setItem('ympc_u4', upiId);
-            localStorage.removeItem('ympc_q4');
-          } catch (e) {}
-        }
-        refreshQrBox(qrAmount);
+      document.querySelectorAll('[data-yt-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ytActiveTab = btn.getAttribute('data-yt-tab');
+          document.querySelectorAll('[data-yt-tab]').forEach(b => b.classList.toggle('active', b === btn));
+          renderVideos();
+        });
       });
 
-      document.getElementById('tGuest').addEventListener('click', () => setTier('guest'));
-      document.getElementById('tSilver').addEventListener('click', () => { refreshQrBox(45); setTier('silver'); });
-      document.getElementById('tGold').addEventListener('click', () => { refreshQrBox(99); setTier('gold'); });
+      document.querySelectorAll('[data-yt-chip]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          ytChipFilter = chip.getAttribute('data-yt-chip');
+          document.querySelectorAll('[data-yt-chip]').forEach(c => c.classList.toggle('active', c === chip));
+          renderVideos();
+        });
+      });
 
+      document.getElementById('planFreeBtn').addEventListener('click', () => {
+        delete creatorPlans[selected];
+        saveState();
+        syncJoinUi();
+        renderVideos();
+        document.getElementById('passesModal').classList.remove('show');
+      });
+
+      document.getElementById('buy45').addEventListener('click', () => openJoinModal('silver'));
+      document.getElementById('buy99').addEventListener('click', () => openJoinModal('gold'));
+
+      document.getElementById('confirmJoinPayBtn').addEventListener('click', () => {
+        creatorPlans[selected] = pendingPlanTier;
+        saveState();
+        syncJoinUi();
+        renderVideos();
+        document.getElementById('passesModal').classList.remove('show');
+      });
+
+      document.getElementById('leavePlanBtn').addEventListener('click', () => {
+        delete creatorPlans[selected];
+        saveState();
+        syncJoinUi();
+        renderVideos();
+        document.getElementById('passesModal').classList.remove('show');
+      });
+
+      document.getElementById('tGuest').addEventListener('click', () => {
+        ytChipFilter = 'all';
+        document.getElementById('tierFilt').value = 'free';
+        renderVideos();
+      });
+      document.getElementById('tSilver').addEventListener('click', () => openJoinModal('silver'));
+      document.getElementById('tGold').addEventListener('click', () => openJoinModal('gold'));
+
+      document.getElementById('scopeOne').addEventListener('click', () => {
+        scope = 'one';
+        document.getElementById('scopeOne').className = 'pill-btn active-red';
+        document.getElementById('scopeAll').className = 'pill-btn';
+        renderVideos();
+      });
       document.getElementById('scopeAll').addEventListener('click', () => {
         scope = 'all';
         document.getElementById('scopeAll').className = 'pill-btn active-red';
@@ -1207,38 +914,25 @@
         renderVideos();
       });
 
-      function setOnlySelected() {
-        scope = 'one';
-        document.getElementById('scopeOne').className = 'pill-btn active-red';
-        document.getElementById('scopeAll').className = 'pill-btn';
-        renderVideos();
-      }
-      document.getElementById('scopeOne').addEventListener('click', setOnlySelected);
-      document.getElementById('filterOneBtn').addEventListener('click', () => {
-        setOnlySelected();
-        document.getElementById('videosSection').scrollIntoView({ behavior: 'smooth' });
-      });
-
       document.getElementById('searchInp').addEventListener('input', renderVideos);
       document.getElementById('tierFilt').addEventListener('change', renderVideos);
 
-      document.getElementById('closeEdit').addEventListener('click', () => document.getElementById('editModal').classList.remove('show'));
-      document.getElementById('cancelEdit').addEventListener('click', () => document.getElementById('editModal').classList.remove('show'));
-      document.getElementById('closeUp').addEventListener('click', () => document.getElementById('uploadModal').classList.remove('show'));
-      document.getElementById('cancelUp').addEventListener('click', () => document.getElementById('uploadModal').classList.remove('show'));
-      document.getElementById('closePasses').addEventListener('click', () => document.getElementById('passesModal').classList.remove('show'));
+      document.getElementById('closePasses').addEventListener('click', () => {
+        document.getElementById('passesModal').classList.remove('show');
+      });
       document.getElementById('closePl').addEventListener('click', () => {
-        cleanupPlayerBlob();
+        if (activeBlobUrl) {
+          URL.revokeObjectURL(activeBlobUrl);
+          activeBlobUrl = '';
+        }
         document.getElementById('plStage').innerHTML = '';
         document.getElementById('playerModal').classList.remove('show');
       });
 
       renderGrid20();
-      renderBigCard();
-      setTier(userTier);
+      renderChannelHeader();
       renderVideos();
     })();
   </script>
 </body>
 </html>
-  
