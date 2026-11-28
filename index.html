@@ -80,7 +80,7 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px 6px;
     }
-        .slot-card {
+    .slot-card {
       background: transparent;
       border: 1.5px solid transparent;
       border-radius: 14px;
@@ -116,8 +116,7 @@
       text-align: center;
     }
     .slot-card.selected .slot-label { color: #ffb800; font-weight: 800; }
-
-    .big-profile-card {
+        .big-profile-card {
       background: linear-gradient(180deg, #1b1824 0%, #12121a 100%);
       border: 1.5px solid rgba(255, 184, 0, 0.45);
       border-radius: 22px;
@@ -150,6 +149,10 @@
     }
     .badge-handle { color: #a1a1aa; font-size: 12px; font-weight: 700; }
     .badge-1080 { color: #34d399; font-size: 11px; font-weight: 800; }
+    .badge-member {
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34d399; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
     .big-title { margin: 8px 0 6px; font-size: 24px; font-weight: 900; color: #fff; }
     .big-desc { margin: 0 auto 14px; max-width: 480px; font-size: 13px; color: #a1a1aa; }
     .big-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -178,9 +181,72 @@
       border-radius: 16px; overflow: hidden; cursor: pointer;
     }
     .vid-box.is-new { border-color: #ffb800; box-shadow: 0 0 0 2px rgba(255,184,0,0.2); }
-    .vid-thumb-box { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .vid-thumb-box { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
     .vid-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .locked-img { filter: blur(3px) brightness(0.72); }
+    .locked-img, .locked-vid-bg {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: blur(8px) brightness(0.55) saturate(1.3);
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+    .lock-badge-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(9,9,13,0.15) 0%, rgba(9,9,13,0.75) 100%);
+      overflow: hidden; pointer-events: none;
+    }
+    .spin-lock-ring {
+      position: relative; z-index: 2;
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 3px dashed #ffb800;
+      background: rgba(9,9,13,0.45);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: #ffb800;
+      animation: spinRing 3.8s linear infinite;
+      box-shadow: 0 0 22px rgba(255,184,0,0.5);
+    }
+    .lock-sub-txt {
+      position: relative; z-index: 2;
+      margin-top: 6px; font-size: 11px; font-weight: 900;
+      color: #ffd15c; letter-spacing: 0.6px; text-transform: uppercase;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+    }
+    .card-roaming-orb {
+      position: absolute; width: 95px; height: 95px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,46,84,0.7), transparent 70%);
+      filter: blur(8px);
+      animation: roamCard 4.5s ease-in-out infinite;
+    }
+    @keyframes roamCard {
+      0% { top: 8%; left: 10%; }
+      50% { top: 55%; left: 68%; }
+      100% { top: 8%; left: 10%; }
+    }
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -20px) scale(1.2); }
+    }
+    .anim-lock-screen {
+      position: relative; width: 100%; height: 100%; min-height: 280px;
+      background: #0b0b12; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px;
+    }
+    .moving-orb {
+      position: absolute; width: 155px; height: 155px; border-radius: 50%;
+      filter: blur(28px); opacity: 0.55;
+      animation: floatOrb 4s ease-in-out infinite;
+    }
+    .orb-red { background: #ff2e54; top: 12%; left: 10%; }
+    .orb-gold { background: #ffb800; bottom: 10%; right: 12%; animation-delay: -2s; }
+    .lock-hero-box {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
     .v-q {
       position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.82);
       color: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px;
@@ -271,14 +337,16 @@
         <span id="bigSlotBadge" class="badge-slot">CREATOR VAULT</span>
         <span id="bigHandle" class="badge-handle">@creator</span>
         <span class="badge-1080">• 1080p</span>
+        <span id="bigMemberBadge" class="badge-member" style="display:none;"></span>
       </div>
 
       <h2 id="bigName" class="big-title">Creator</h2>
       <p id="bigDesc" class="big-desc">
-        YouTuber Membership Premium Collection — Unlimited 1080p videos (max 500MB each) • Starting ₹45 / VIP ₹99.
+        Exclusive YouTube Members-Only 1080p Full HD Videos • Starting ₹45 / VIP ₹99.
       </p>
 
       <div class="big-btns">
+        <button id="joinCreatorBtn" class="pill-btn active-gold" type="button">Join Membership</button>
         <button id="editBtn3" class="pill-btn" type="button">Edit Name & Photo</button>
         <button id="openUp2" class="pill-btn active-red" type="button">+ Upload 1080p Video</button>
         <button id="filterOneBtn" class="pill-btn gold-outline" type="button">Show Creator Videos</button>
@@ -287,11 +355,11 @@
 
     <section id="videosSection" class="card-box">
       <h2 class="col-heading">YouTuber Membership Premium Collection</h2>
-      <p class="col-sub">1080p • Unlimited videos (max 500MB per file) • Permanent browser storage + links</p>
+      <p class="col-sub">1080p Full HD • Members-Only Videos & Early Access</p>
 
       <div class="filter-row">
-        <button id="scopeAll" class="pill-btn active-red" type="button">All 20 Creators Videos</button>
-        <button id="scopeOne" class="pill-btn" type="button">Only Selected Creator</button>
+        <button id="scopeOne" class="pill-btn active-red" type="button">Only Selected Creator</button>
+        <button id="scopeAll" class="pill-btn" type="button">All 20 Creators Videos</button>
       </div>
 
       <div class="search-grid">
@@ -340,7 +408,7 @@
   <div id="uploadModal" class="modal-overlay">
     <div class="modal-card">
       <div class="m-head">
-        <h3 class="m-title">Upload 1080p Video (Max 500MB)</h3>
+        <h3 class="m-title">Upload 1080p Video</h3>
         <button id="closeUp" class="m-x" type="button">✕</button>
       </div>
       <div class="m-field">
@@ -360,7 +428,7 @@
         <input id="upTitle" class="inp" type="text" placeholder="Enter video title" />
       </div>
       <div class="m-field">
-        <label>Select Video File(s) — Max 500MB each (1080p)</label>
+        <label>Select Video File(s) — 1080p HD</label>
         <input id="upFiles" type="file" accept="video/*" multiple style="font-size:12px; color:#a1a1aa; width:100%;" />
         <div id="upFileText" style="font-size:11px; color:#a1a1aa; margin-top:4px;">No file selected</div>
       </div>
@@ -415,10 +483,10 @@
       </div>
       <div id="plStage" style="aspect-ratio:16/9; background:#000; width:100%;"></div>
     </div>
-  </div>
-    <script>
+          </div>
+            <script>
     (function () {
-      const MAX_BYTES = 500 * 1024 * 1024;
+      const MAX_BYTES = 1024 * 1024 * 1024;
       const PALETTE = ['#3b82f6','#10b981','#f59e0b','#ec4899','#8b5cf6','#06b6d4','#ef4444','#14b8a6'];
       const DB_NAME = 'ympc_media_db_v1';
       const STORE_NAME = 'videos_store';
@@ -475,7 +543,7 @@
 
       function makeThumb(text) {
         const safeText = String(text || '1080p Video').replace(/[<>&"]/g, '');
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">${safeText}</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTuber Membership Premium Collection</text></svg>`;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">${safeText}</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>`;
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
@@ -537,25 +605,38 @@
         };
       }
 
+      function buildDefaultVideos() {
+        const list = [];
+        for (let cIdx = 0; cIdx < 20; cIdx++) {
+          for (let slot = 0; slot < 20; slot++) {
+            const isFree = slot < 3;
+            const tier = isFree ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
+            const num = slot + 1;
+            const label = isFree ? `Free Video ${num}` : `Members Lock ${num}`;
+            list.push({
+              id: `c${cIdx + 1}-v${num}`,
+              cIdx,
+              title: `Creator ${cIdx + 1} — ${label}`,
+              tier,
+              thumb: makeThumb(`${label} • 1080p`),
+              url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+              isLocal: false,
+              isNew: false
+            });
+          }
+        }
+        return list;
+      }
+
       let profiles = Array.from({ length: 20 }, (_, i) => ({
         name: `Creator ${i + 1}`,
         avatar: makeAvatar(i)
       }));
 
-      let videos = Array.from({ length: 20 }, (_, i) => ({
-        id: `vid-${i + 1}`,
-        cIdx: i,
-        title: `Creator ${i + 1} — 1080p Exclusive`,
-        tier: i % 3 === 0 ? 'free' : (i % 3 === 1 ? 'silver' : 'gold'),
-        thumb: makeThumb(`Creator ${i + 1} • 1080p`),
-        url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-        isLocal: false,
-        isNew: false
-      }));
-
+      let videos = buildDefaultVideos();
       let selected = 0;
       let userTier = 'guest';
-      let scope = 'all';
+      let scope = 'one';
       let stagedFiles = [];
       let tempAv = '';
       let customQrImg = '';
@@ -563,23 +644,28 @@
       let qrAmount = 99;
       let activeBlobUrl = '';
       let editingVideoId = null;
+      let joinedCreators = {};
+      let creatorMemberCounts = {};
 
       try {
         const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
         if (Array.isArray(sp) && sp.length === 20) profiles = sp;
         const sv = JSON.parse(localStorage.getItem('ympc_v4') || 'null');
-        if (Array.isArray(sv)) videos = sv;
+        if (Array.isArray(sv) && sv.length > 0) videos = sv;
         const st = localStorage.getItem('ympc_t4');
         if (st) userTier = st;
         const sq = localStorage.getItem('ympc_q4');
         if (sq) customQrImg = sq;
         const su = localStorage.getItem('ympc_u4');
         if (su) upiId = su;
+        const sj = JSON.parse(localStorage.getItem('ympc_joined_v1') || 'null');
+        if (sj && typeof sj === 'object') joinedCreators = sj;
+        const smc = JSON.parse(localStorage.getItem('ympc_member_counts_v1') || 'null');
+        if (smc && typeof smc === 'object') creatorMemberCounts = smc;
       } catch (e) {}
 
       document.getElementById('upiInp').value = upiId;
-
-      const vidEditModal = document.createElement('div');
+                    const vidEditModal = document.createElement('div');
       vidEditModal.className = 'modal-overlay';
       vidEditModal.innerHTML = `
         <div class="modal-card">
@@ -639,6 +725,8 @@
           }));
           localStorage.setItem('ympc_v4', JSON.stringify(lightVideos));
           localStorage.setItem('ympc_t4', userTier);
+          localStorage.setItem('ympc_joined_v1', JSON.stringify(joinedCreators));
+          localStorage.setItem('ympc_member_counts_v1', JSON.stringify(creatorMemberCounts));
         } catch (e) {}
       }
 
@@ -649,11 +737,45 @@
         }
       }
 
+      function isCreatorJoined(idx) {
+        return Boolean(joinedCreators[idx]) || userTier === 'gold';
+      }
+
+      function syncJoinButtonUi() {
+        const btn = document.getElementById('joinCreatorBtn');
+        if (!btn) return;
+        const p = profiles[selected];
+        if (isCreatorJoined(selected)) {
+          btn.textContent = `✓ Joined ${p.name}`;
+          btn.className = 'pill-btn active-red';
+        } else {
+          btn.textContent = `Join ${p.name} (₹45 / ₹99)`;
+          btn.className = 'pill-btn active-gold';
+        }
+      }
+
+      function syncMemberBadge() {
+        const badge = document.getElementById('bigMemberBadge');
+        if (!badge) return;
+        const joined = isCreatorJoined(selected);
+        const count = creatorMemberCounts[selected] || (joined ? 1 : 0);
+        if (joined || count > 0) {
+          badge.style.display = 'inline-block';
+          badge.textContent = `MEMBER • ${Math.max(1, count)} Active`;
+        } else {
+          badge.style.display = 'none';
+          badge.textContent = '';
+        }
+      }
+
       function selectSlot(idx) {
         selected = idx;
+        scope = 'one';
+        document.getElementById('scopeOne').className = 'pill-btn active-red';
+        document.getElementById('scopeAll').className = 'pill-btn';
         renderGrid20();
         renderBigCard();
-        if (scope === 'one') renderVideos();
+        renderVideos();
       }
 
       function renderGrid20() {
@@ -697,6 +819,8 @@
         document.getElementById('bigSlotBadge').textContent = 'CREATOR VAULT';
         document.getElementById('bigHandle').textContent = '@' + p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
         document.getElementById('bigName').textContent = p.name;
+        syncJoinButtonUi();
+        syncMemberBadge();
       }
 
       function setTier(t) {
@@ -705,14 +829,27 @@
         document.getElementById('tGuest').className = 'pill-btn' + (t === 'guest' ? ' active-red' : '');
         document.getElementById('tSilver').className = 'pill-btn' + (t === 'silver' ? ' active-red' : '');
         document.getElementById('tGold').className = 'pill-btn ' + (t === 'gold' ? 'active-gold' : 'gold-outline');
+        syncJoinButtonUi();
+        syncMemberBadge();
         renderVideos();
       }
 
-      function canWatch(vt) {
+      function canWatchForCreator(vt, cIdx) {
         if (vt === 'free') return true;
+        if (isCreatorJoined(cIdx)) return true;
         if (vt === 'silver') return userTier === 'silver' || userTier === 'gold';
         if (vt === 'gold') return userTier === 'gold';
         return false;
+      }
+
+      function completeCreatorJoin(tierName) {
+        joinedCreators[selected] = tierName || 'vip';
+        creatorMemberCounts[selected] = (creatorMemberCounts[selected] || 0) + 1;
+        setTier(tierName === 'silver' ? 'silver' : 'gold');
+        saveState();
+        syncJoinButtonUi();
+        syncMemberBadge();
+        renderVideos();
       }
 
       async function removeVideoById(id) {
@@ -735,9 +872,10 @@
       function renderVideos() {
         const q = document.getElementById('searchInp').value.trim().toLowerCase();
         const tf = document.getElementById('tierFilt').value;
+        const activeCreator = profiles[selected] || profiles[0];
         document.getElementById('listTitle').textContent = q
-          ? `YouTuber Membership Premium Collection — "${q}"`
-          : 'YouTuber Membership Premium Collection';
+          ? `${scope === 'one' ? activeCreator.name : 'All 20 Creators'} — "${q}"`
+          : (scope === 'one' ? `${activeCreator.name} — Collection` : 'YouTuber Membership Premium Collection');
 
         const list = videos.filter(v => {
           const c = profiles[v.cIdx] || profiles[0];
@@ -752,36 +890,58 @@
         grid.innerHTML = '';
 
         if (!list.length) {
-          grid.innerHTML = `<div class="card-box" style="grid-column:1/-1;text-align:center;color:#a1a1aa;">No videos here yet. Tap <b>+ Upload</b> to add a new video.</div>`;
+          grid.innerHTML = `<div class="card-box" style="grid-column:1/-1;text-align:center;color:#a1a1aa;">No videos here yet. Tap <b>+ Upload</b> to add a video.</div>`;
           return;
         }
 
-        list.forEach(v => {
+        list.forEach(async v => {
           const c = profiles[v.cIdx] || profiles[0];
-          const ok = canWatch(v.tier);
+          const ok = canWatchForCreator(v.tier, v.cIdx);
+          const isPremium = v.tier === 'silver' || v.tier === 'gold';
+          const showLock = isPremium && !ok;
           const box = document.createElement('div');
           box.className = 'vid-box' + (v.isNew ? ' is-new' : '');
           const pTag = v.tier === 'free' ? 'FREE' : (v.tier === 'silver' ? '₹45 SILVER' : '₹99 GOLD VIP');
 
+          let previewSrc = '';
+          if (showLock) {
+            if (v.isLocal) {
+              const b = await getVideoBlob(v.id);
+              if (b) previewSrc = URL.createObjectURL(b);
+            } else if (v.url && !/(youtube\.com|youtu\.be)/i.test(v.url)) {
+              previewSrc = v.url;
+            }
+          }
+
+          const mediaHtml = showLock && previewSrc
+            ? `<video src="${previewSrc}" class="locked-vid-bg" autoplay muted loop playsinline></video>`
+            : `<img src="${v.thumb}" alt="${v.title}" class="${showLock ? 'locked-img' : ''}" />`;
+
           box.innerHTML = `
             <div class="vid-thumb-box">
-              <img src="${v.thumb}" alt="${v.title}" class="${ok ? '' : 'locked-img'}" />
+              ${mediaHtml}
               <span class="v-q">1080p</span>
               ${v.isNew ? '<span class="v-new">SAVED</span>' : ''}
-              <span class="v-price">${pTag}</span>
+              <span class="v-price">${showLock ? '🔒 ' + pTag : pTag}</span>
+              ${showLock ? `
+                <div class="lock-badge-overlay">
+                  <div class="card-roaming-orb"></div>
+                  <div class="spin-lock-ring">🔒</div>
+                  <div class="lock-sub-txt">Members Only • Locked</div>
+                </div>
+              ` : ''}
             </div>
             <div class="vid-info">
               <img src="${c.avatar}" alt="${c.name}" />
               <div style="min-width:0; flex:1;">
                 <div class="vid-t">${v.title}</div>
-                <div class="vid-m">${c.name} • 1080p${v.isLocal ? ' • Saved File' : ''}</div>
+                <div class="vid-m">${c.name} • 1080p</div>
               </div>
               <button type="button" class="pill-btn edit-vid-btn" style="padding:5px 9px; font-size:11px;" title="Edit Video">✎</button>
               <button type="button" class="pill-btn active-red del-vid-btn" style="padding:5px 9px; font-size:11px;" title="Delete Video">🗑</button>
             </div>
           `;
-
-          box.querySelector('.edit-vid-btn').addEventListener('click', e => {
+                        box.querySelector('.edit-vid-btn').addEventListener('click', e => {
             e.stopPropagation();
             openVideoEditor(v);
           });
@@ -794,20 +954,50 @@
           });
 
           box.addEventListener('click', async () => {
-            if (!ok) {
-              refreshQrBox(v.tier === 'silver' ? 45 : 99);
-              document.getElementById('passesModal').classList.add('show');
-              return;
-            }
             cleanupPlayerBlob();
             document.getElementById('plTitle').textContent = v.title;
             document.getElementById('plSub').textContent = `${c.name} • 1080p`;
+
+            if (showLock) {
+              const reqAmt = v.tier === 'silver' ? 45 : 99;
+              const bgVid = previewSrc
+                ? `<video src="${previewSrc}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(0.45);transform:scale(1.08);"></video>`
+                : '';
+              document.getElementById('plStage').innerHTML = `
+                <div class="anim-lock-screen">
+                  ${bgVid}
+                  <div class="moving-orb orb-red"></div>
+                  <div class="moving-orb orb-gold"></div>
+                  <div class="lock-hero-box">
+                    <div class="spin-lock-ring">🔒</div>
+                    <div style="font-size:16px;font-weight:900;color:#fff;">${pTag} Video Locked</div>
+                    <div style="font-size:12px;color:#d4d4d8;max-width:300px;">
+                      Members-only video chal raha hai. Full HD me dekhne ke liye ₹${reqAmt} pass unlock karein.
+                    </div>
+                    <button id="openPassFromLock" class="pill-btn active-gold" style="margin-top:6px;padding:9px 16px;" type="button">
+                      Unlock ₹${reqAmt} Pass & QR
+                    </button>
+                  </div>
+                </div>
+              `;
+              document.getElementById('playerModal').classList.add('show');
+              const unlockBtn = document.getElementById('openPassFromLock');
+              if (unlockBtn) {
+                unlockBtn.addEventListener('click', ev => {
+                  ev.stopPropagation();
+                  document.getElementById('playerModal').classList.remove('show');
+                  refreshQrBox(reqAmt);
+                  document.getElementById('passesModal').classList.add('show');
+                });
+              }
+              return;
+            }
 
             let playUrl = v.url;
             if (v.isLocal) {
               const blob = await getVideoBlob(v.id);
               if (!blob) {
-                document.getElementById('plStage').innerHTML = `<div style="color:#ff6b86;padding:20px;text-align:center;">Saved video file not found in this browser. Please upload again.</div>`;
+                document.getElementById('plStage').innerHTML = `<div style="color:#ff6b86;padding:20px;text-align:center;">Video not found. Please upload again.</div>`;
                 document.getElementById('playerModal').classList.add('show');
                 return;
               }
@@ -825,7 +1015,21 @@
           grid.appendChild(box);
         });
       }
-            document.getElementById('closeVidEdit').addEventListener('click', () => vidEditModal.classList.remove('show'));
+
+      document.getElementById('joinCreatorBtn').addEventListener('click', () => {
+        if (isCreatorJoined(selected)) {
+          scope = 'one';
+          document.getElementById('scopeOne').className = 'pill-btn active-red';
+          document.getElementById('scopeAll').className = 'pill-btn';
+          renderVideos();
+          document.getElementById('videosSection').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        refreshQrBox(99);
+        document.getElementById('passesModal').classList.add('show');
+      });
+
+      document.getElementById('closeVidEdit').addEventListener('click', () => vidEditModal.classList.remove('show'));
       document.getElementById('cancelVidEdit').addEventListener('click', () => vidEditModal.classList.remove('show'));
       document.getElementById('saveVidEdit').addEventListener('click', () => {
         const idx = videos.findIndex(item => item.id === editingVideoId);
@@ -901,9 +1105,9 @@
       document.getElementById('upFiles').addEventListener('change', e => {
         const arr = Array.from(e.target.files || []);
         stagedFiles = arr.filter(f => f.size <= MAX_BYTES);
-        document.getElementById('upErr').textContent = arr.some(f => f.size > MAX_BYTES) ? 'Some file exceeded 500MB limit.' : '';
+        document.getElementById('upErr').textContent = arr.some(f => f.size > MAX_BYTES) ? 'File size limit exceeded.' : '';
         document.getElementById('upFileText').textContent = stagedFiles.length
-          ? stagedFiles.map(f => `${f.name} (${(f.size / 1048576).toFixed(1)}MB)`).join(', ')
+          ? stagedFiles.map(f => f.name).join(', ')
           : 'No file selected';
       });
       document.getElementById('pubUp').addEventListener('click', async () => {
@@ -913,7 +1117,7 @@
         const url = document.getElementById('upUrl').value.trim();
 
         if (!stagedFiles.length && !url) {
-          document.getElementById('upErr').textContent = 'Select a video file (max 500MB) or link.';
+          document.getElementById('upErr').textContent = 'Select a video file or paste a video link.';
           return;
         }
 
@@ -962,11 +1166,11 @@
       });
       document.getElementById('buy45').addEventListener('click', () => {
         refreshQrBox(45);
-        setTier('silver');
+        completeCreatorJoin('silver');
       });
       document.getElementById('buy99').addEventListener('click', () => {
         refreshQrBox(99);
-        setTier('gold');
+        completeCreatorJoin('gold');
       });
       document.getElementById('qrFile').addEventListener('change', e => {
         const f = e.target.files && e.target.files[0];
@@ -1037,3 +1241,4 @@
   </script>
 </body>
 </html>
+  
