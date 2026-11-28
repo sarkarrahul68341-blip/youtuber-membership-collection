@@ -155,8 +155,6 @@
       background: #14141d; border: 1px solid rgba(255,255,255,0.09);
       border-radius: 18px; padding: 15px; margin-bottom: 14px;
     }
-    .col-heading { margin: 0 0 4px; font-size: 17px; font-weight: 900; color: #fff; }
-    .col-sub { margin: 0 0 12px; font-size: 12px; color: #a1a1aa; }
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .search-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 640px) { .search-grid { grid-template-columns: 2fr 1fr; } }
@@ -269,7 +267,6 @@
     .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .m-title { margin: 0; font-size: 15px; font-weight: 800; }
     .m-x { background: none; border: none; color: #a1a1aa; font-size: 18px; cursor: pointer; }
-    .m-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .qr-area {
       background: #0c0c12; border: 1px solid rgba(255,255,255,0.12);
       border-radius: 14px; padding: 12px; text-align: center; margin-top: 10px;
@@ -281,7 +278,7 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
+    <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon">▶</div>
@@ -367,8 +364,7 @@
 
     <div id="videosGrid" class="yt-feed-list"></div>
   </div>
-
-  <div id="passesModal" class="modal-overlay">
+    <div id="passesModal" class="modal-overlay">
     <div class="modal-card">
       <div class="m-head">
         <h3 id="joinModalHeading" class="m-title">Join Creator Membership</h3>
@@ -424,7 +420,6 @@
   </div>
     <script>
     (function () {
-      const MAX_BYTES = 1024 * 1024 * 1024;
       const PALETTE = ['#3b82f6','#10b981','#f59e0b','#ec4899','#8b5cf6','#06b6d4','#ef4444','#14b8a6'];
       const DB_NAME = 'ympc_media_db_v1';
       const STORE_NAME = 'videos_store';
@@ -435,9 +430,7 @@
           const req = indexedDB.open(DB_NAME, 1);
           req.onupgradeneeded = () => {
             const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-            }
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
           };
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => resolve(null);
@@ -469,10 +462,7 @@
 
       function hashCode(str) {
         let h = 2166136261;
-        for (let i = 0; i < str.length; i++) {
-          h ^= str.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
+        for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
         return h >>> 0;
       }
 
@@ -480,49 +470,23 @@
         const cleanUpi = (upiId || 'creator@upi').trim();
         const amt = amount || 99;
         const upiUri = `upi://pay?pa=${encodeURIComponent(cleanUpi)}&pn=${encodeURIComponent('Creator Pass')}&am=${amt}&cu=INR`;
-        const size = 21;
-        const cell = 7;
-        const pad = 16;
-        const seed = hashCode(upiUri);
-
-        function isFinder(r, c) {
-          return (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
-        }
-        function finderBit(r, c) {
+        const size = 21, cell = 7, pad = 16, seed = hashCode(upiUri);
+        const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+        const finderBit = (r, c) => {
           const lr = r >= size - 7 ? r - (size - 7) : r;
           const lc = c >= size - 7 ? c - (size - 7) : c;
-          if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return 1;
-          if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return 1;
-          return 0;
-        }
-
+          return (lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4)) ? 1 : 0;
+        };
         let rects = '';
         for (let r = 0; r < size; r++) {
           for (let c = 0; c < size; c++) {
-            let dark = 0;
-            if (isFinder(r, c)) {
-              dark = finderBit(r, c);
-            } else if (r >= 9 && r <= 11 && c >= 9 && c <= 11) {
-              dark = 0;
-            } else {
-              const bitIdx = (r * size + c) % 32;
-              const mix = hashCode(`${seed}:${r}:${c}:${bitIdx}`);
-              dark = (mix & 1) === 1 ? 1 : 0;
-            }
-            if (dark) {
-              const x = pad + c * cell;
-              const y = pad + r * cell;
-              rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#09090d"/>`;
-            }
+            const dark = isFinder(r, c) ? finderBit(r, c) : ((r >= 9 && r <= 11 && c >= 9 && c <= 11) ? 0 : ((hashCode(`${seed}:${r}:${c}:${(r * size + c) % 32}`) & 1) === 1 ? 1 : 0));
+            if (dark) rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#09090d"/>`;
           }
         }
-
         const totalPx = pad * 2 + size * cell;
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalPx}" height="${totalPx + 24}"><rect width="${totalPx}" height="${totalPx + 24}" fill="#ffffff"/><rect x="${pad - 4}" y="${pad - 4}" width="${size * cell + 8}" height="${size * cell + 8}" rx="8" fill="#ffffff" stroke="#e4e4e7"/><rect x="${pad + 8 * cell}" y="${pad + 8 * cell}" width="${5 * cell}" height="${5 * cell}" rx="6" fill="#ff2e54"/>${rects}<text x="${totalPx / 2}" y="${totalPx + 15}" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#09090d">PAY ₹${amt} • ${cleanUpi.replace(/[<>&"]/g, '')}</text></svg>`;
-        return {
-          src: 'data:image/svg+xml;utf8,' + encodeURIComponent(svg),
-          uri: upiUri
-        };
+        return { src: 'data:image/svg+xml;utf8,' + encodeURIComponent(svg), uri: upiUri };
       }
 
       function buildDefaultVideos() {
@@ -534,10 +498,7 @@
             const num = slot + 1;
             const label = isFree ? `Free Video ${num}` : `Members Lock ${num}`;
             list.push({
-              id: `c${cIdx + 1}-v${num}`,
-              cIdx,
-              title: `Creator ${cIdx + 1} — ${label}`,
-              tier,
+              id: `c${cIdx + 1}-v${num}`, cIdx, title: `Creator ${cIdx + 1} — ${label}`, tier,
               thumb: makeThumb(`${label} • 1080p`),
               url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
               isLocal: false
@@ -547,22 +508,10 @@
         return list;
       }
 
-      let profiles = Array.from({ length: 20 }, (_, i) => ({
-        name: `Creator ${i + 1}`,
-        avatar: makeAvatar(i)
-      }));
-
-      let videos = buildDefaultVideos();
-      let selected = 0;
-      let scope = 'one';
-      let upiId = 'creator@upi';
-      let qrAmount = 99;
-      let pendingPlanTier = 'gold';
-      let activeBlobUrl = '';
-      let creatorPlans = {};
-      let ytSubState = {};
-      let ytActiveTab = 'Videos';
-      let ytChipFilter = 'all';
+      let profiles = Array.from({ length: 20 }, (_, i) => ({ name: `Creator ${i + 1}`, avatar: makeAvatar(i) }));
+      let videos = buildDefaultVideos(), selected = 0, scope = 'one', upiId = 'creator@upi', qrAmount = 99;
+      let pendingPlanTier = 'gold', activeBlobUrl = '', creatorPlans = {}, ytSubState = {};
+      let ytActiveTab = 'Videos', ytChipFilter = 'all', qr45Custom = '', qr99Custom = '';
 
       try {
         const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
@@ -575,6 +524,8 @@
         if (scp && typeof scp === 'object') creatorPlans = scp;
         const ssub = JSON.parse(localStorage.getItem('ympc_yt_sub_v1') || 'null');
         if (ssub && typeof ssub === 'object') ytSubState = ssub;
+        qr45Custom = localStorage.getItem('ympc_qr45_img_v1') || '';
+        qr99Custom = localStorage.getItem('ympc_qr99_img_v1') || '';
       } catch (e) {}
 
       function saveState() {
@@ -586,38 +537,28 @@
         } catch (e) {}
       }
 
-      function getCreatorPlan(cIdx) {
-        const p = creatorPlans[cIdx];
-        if (p === 'silver' || p === 'gold') return p;
-        return 'free';
-      }
-
-      function canWatchForCreator(vt, cIdx) {
-        if (vt === 'free') return true;
-        const plan = getCreatorPlan(cIdx);
-        if (vt === 'silver') return plan === 'silver' || plan === 'gold';
-        if (vt === 'gold') return plan === 'gold';
-        return false;
-      }
+      const getCreatorPlan = cIdx => (creatorPlans[cIdx] === 'silver' || creatorPlans[cIdx] === 'gold') ? creatorPlans[cIdx] : 'free';
+      const canWatchForCreator = (vt, cIdx) => vt === 'free' ? true : (vt === 'silver' ? ['silver', 'gold'].includes(getCreatorPlan(cIdx)) : (vt === 'gold' ? getCreatorPlan(cIdx) === 'gold' : false));
 
       function refreshQrBox(amt) {
         if (amt) qrAmount = amt;
         document.getElementById('qrAmtLabel').textContent = `Scan QR Code to Pay ₹${qrAmount} ${qrAmount === 99 ? 'VIP' : 'Silver'}`;
         document.getElementById('upiShow').textContent = `UPI ID: ${upiId}`;
-        const q = makeUpiQrSvg(upiId, qrAmount);
-        document.getElementById('qrImg').src = q.src;
-        document.getElementById('upiLinkText').textContent = q.uri;
+        const customImg = qrAmount === 45 ? qr45Custom : qr99Custom;
+        if (customImg) {
+          document.getElementById('qrImg').src = customImg;
+          document.getElementById('upiLinkText').textContent = `Custom QR • ₹${qrAmount} • ${upiId}`;
+        } else {
+          const q = makeUpiQrSvg(upiId, qrAmount);
+          document.getElementById('qrImg').src = q.src;
+          document.getElementById('upiLinkText').textContent = q.uri;
+        }
       }
-
-      refreshQrBox(99);
             function syncJoinUi() {
         const plan = getCreatorPlan(selected);
         const pill = document.getElementById('ytJoinPill');
-        const label = plan === 'gold'
-          ? '✓ Joined ₹99 VIP'
-          : (plan === 'silver' ? '✓ Joined ₹45' : '★ Join');
         if (pill) {
-          pill.textContent = label;
+          pill.textContent = plan === 'gold' ? '✓ Joined ₹99 VIP' : (plan === 'silver' ? '✓ Joined ₹45' : '★ Join');
           pill.classList.toggle('joined', plan !== 'free');
         }
       }
@@ -626,12 +567,10 @@
         const p = profiles[selected] || profiles[0];
         const currentPlan = getCreatorPlan(selected);
         pendingPlanTier = defaultTier || (currentPlan === 'silver' ? 'silver' : 'gold');
-
         document.getElementById('joinModalHeading').textContent = `Join ${p.name} — Choose Plan`;
         document.getElementById('planFreeBtn').className = 'pill-btn' + (pendingPlanTier === 'free' ? ' active-red' : '');
         document.getElementById('buy45').className = 'pill-btn' + (pendingPlanTier === 'silver' ? ' active-gold' : '');
         document.getElementById('buy99').className = 'pill-btn' + (pendingPlanTier === 'gold' ? ' active-gold' : '');
-
         const qrSec = document.getElementById('qrPaySection');
         if (pendingPlanTier === 'free') {
           qrSec.style.display = 'none';
@@ -639,10 +578,8 @@
           qrSec.style.display = 'block';
           const amt = pendingPlanTier === 'silver' ? 45 : 99;
           refreshQrBox(amt);
-          document.getElementById('confirmJoinPayBtn').textContent =
-            `✓ Pay ₹${amt} & Unlock ${pendingPlanTier === 'silver' ? 'Silver' : 'Gold VIP'} Videos`;
+          document.getElementById('confirmJoinPayBtn').textContent = `✓ Pay ₹${amt} & Unlock ${pendingPlanTier === 'silver' ? 'Silver' : 'Gold VIP'} Videos`;
         }
-
         document.getElementById('leavePlanWrap').style.display = currentPlan !== 'free' ? 'block' : 'none';
         document.getElementById('passesModal').classList.add('show');
       }
@@ -655,23 +592,7 @@
           const card = document.createElement('button');
           card.type = 'button';
           card.className = 'slot-card' + (i === selected ? ' selected' : '');
-
-          const avBox = document.createElement('div');
-          avBox.className = 'slot-av-box';
-
-          const img = document.createElement('img');
-          img.className = 'slot-av';
-          img.src = p.avatar;
-          img.alt = p.name;
-
-          const lbl = document.createElement('span');
-          lbl.className = 'slot-label';
-          lbl.textContent = p.name;
-
-          avBox.appendChild(img);
-          card.appendChild(avBox);
-          card.appendChild(lbl);
-
+          card.innerHTML = `<div class="slot-av-box"><img class="slot-av" src="${p.avatar}" alt="${p.name}" /></div><span class="slot-label">${p.name}</span>`;
           card.addEventListener('click', () => {
             selected = i;
             scope = 'one';
@@ -689,19 +610,14 @@
         const p = profiles[selected] || profiles[0];
         const handle = '@' + p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
         const cVids = videos.filter(v => v.cIdx === selected);
-        const subK = (80.2 + selected * 1.4).toFixed(1) + 'K';
-        const isSub = Boolean(ytSubState[selected]);
-
         document.getElementById('ytChAv').src = p.avatar;
         document.getElementById('ytChName').textContent = p.name;
-        document.getElementById('ytChMeta').textContent = `${handle} • ${subK} subscribers • ${cVids.length} videos`;
-        document.getElementById('ytTopStats').textContent =
-          `${cVids.filter(v => v.tier === 'free').length} Free • ${cVids.filter(v => v.tier !== 'free').length} Locked`;
-
+        document.getElementById('ytChMeta').textContent = `${handle} • ${(80.2 + selected * 1.4).toFixed(1)}K subscribers • ${cVids.length} videos`;
+        document.getElementById('ytTopStats').textContent = `${cVids.filter(v => v.tier === 'free').length} Free • ${cVids.filter(v => v.tier !== 'free').length} Locked`;
         const subBtn = document.getElementById('ytSubBtn');
+        const isSub = Boolean(ytSubState[selected]);
         subBtn.textContent = isSub ? 'Subscribed' : 'Subscribe';
         subBtn.classList.toggle('active', isSub);
-
         syncJoinUi();
       }
 
@@ -709,8 +625,7 @@
         const q = document.getElementById('searchInp').value.trim().toLowerCase();
         const tf = document.getElementById('tierFilt').value;
         const activeCreator = profiles[selected] || profiles[0];
-        document.getElementById('listTitle').textContent =
-          scope === 'one' ? `${activeCreator.name} • ${ytActiveTab}` : `All 20 Creators • ${ytActiveTab}`;
+        document.getElementById('listTitle').textContent = scope === 'one' ? `${activeCreator.name} • ${ytActiveTab}` : `All 20 Creators • ${ytActiveTab}`;
 
         const filtered = videos.filter(v => {
           const c = profiles[v.cIdx] || profiles[0];
@@ -728,9 +643,7 @@
 
         filtered.forEach(async (v, idx) => {
           const c = profiles[v.cIdx] || profiles[0];
-          const ok = canWatchForCreator(v.tier, v.cIdx);
-          const isPremium = v.tier === 'silver' || v.tier === 'gold';
-          const showLock = isPremium && !ok;
+          const showLock = (v.tier === 'silver' || v.tier === 'gold') && !canWatchForCreator(v.tier, v.cIdx);
           const pTag = v.tier === 'free' ? 'FREE' : (v.tier === 'silver' ? '₹45 SILVER' : '₹99 GOLD VIP');
 
           let previewSrc = '';
@@ -745,31 +658,16 @@
             ? `<video src="${previewSrc}" class="${showLock ? 'locked-vid-bg' : ''}" ${showLock ? 'autoplay muted loop playsinline' : 'preload="metadata"'}></video>`
             : `<img src="${v.thumb}" alt="${v.title}" class="${showLock ? 'locked-img' : ''}" />`;
 
-          const lockOverlay = showLock ? `
-            <div class="lock-badge-overlay">
-              <div class="card-roaming-orb"></div>
-              <div class="spin-lock-ring">🔒</div>
-              <div class="lock-sub-txt">${pTag} • Locked</div>
-            </div>
-          ` : '';
+          const lockOverlay = showLock
+            ? `<div class="lock-badge-overlay"><div class="card-roaming-orb"></div><div class="spin-lock-ring">🔒</div><div class="lock-sub-txt">${pTag} • Locked</div></div>`
+            : '';
 
           const mins = 12 + ((idx * 3) % 15);
           const secs = String((idx * 17 + 10) % 60).padStart(2, '0');
 
           const row = document.createElement('div');
           row.className = 'yt-row-card';
-          row.innerHTML = `
-            <div class="yt-row-thumb">
-              ${mediaHtml}
-              ${lockOverlay}
-              <span class="yt-dur-badge">${mins}:${secs}</span>
-            </div>
-            <div>
-              <div class="yt-row-title">${v.title}</div>
-              <div class="yt-row-sub">${c.name} • 1080p • ${ytActiveTab}</div>
-              <div class="yt-row-tag ${isPremium ? 'mem' : 'pub'}">${isPremium ? '◉ Members only' : '◎ Public'}</div>
-            </div>
-          `;
+          row.innerHTML = `<div class="yt-row-thumb">${mediaHtml}${lockOverlay}<span class="yt-dur-badge">${mins}:${secs}</span></div><div><div class="yt-row-title">${v.title}</div><div class="yt-row-sub">${c.name} • 1080p • ${ytActiveTab}</div><div class="yt-row-tag ${v.tier !== 'free' ? 'mem' : 'pub'}">${v.tier !== 'free' ? '◉ Members only' : '◎ Public'}</div></div>`;
 
           row.querySelectorAll('video').forEach(vid => {
             vid.muted = true;
@@ -779,44 +677,17 @@
           });
 
           row.addEventListener('click', async () => {
-            if (activeBlobUrl) {
-              URL.revokeObjectURL(activeBlobUrl);
-              activeBlobUrl = '';
-            }
+            if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = ''; }
             document.getElementById('plTitle').textContent = v.title;
             document.getElementById('plSub').textContent = `${c.name} • 1080p`;
 
             if (showLock) {
               const reqAmt = v.tier === 'silver' ? 45 : 99;
-              const bgVid = previewSrc
-                ? `<video src="${previewSrc}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(0.45);transform:scale(1.08);"></video>`
-                : '';
-              document.getElementById('plStage').innerHTML = `
-                <div class="anim-lock-screen">
-                  ${bgVid}
-                  <div class="moving-orb orb-red"></div>
-                  <div class="moving-orb orb-gold"></div>
-                  <div class="lock-hero-box">
-                    <div class="spin-lock-ring">🔒</div>
-                    <div style="font-size:16px;font-weight:900;color:#fff;">${pTag} Video Locked</div>
-                    <div style="font-size:12px;color:#d4d4d8;max-width:300px;">
-                      Join ₹${reqAmt} plan for ${c.name} to unlock this video.
-                    </div>
-                    <button id="openJoinFromLock" class="pill-btn active-gold" style="margin-top:6px;padding:9px 16px;" type="button">
-                      Choose Plan (Free / ₹45 / ₹99)
-                    </button>
-                  </div>
-                </div>
-              `;
+              const bgVid = previewSrc ? `<video src="${previewSrc}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(0.45);transform:scale(1.08);"></video>` : '';
+              document.getElementById('plStage').innerHTML = `<div class="anim-lock-screen">${bgVid}<div class="moving-orb orb-red"></div><div class="moving-orb orb-gold"></div><div class="lock-hero-box"><div class="spin-lock-ring">🔒</div><div style="font-size:16px;font-weight:900;color:#fff;">${pTag} Video Locked</div><div style="font-size:12px;color:#d4d4d8;max-width:300px;">Join ₹${reqAmt} plan for ${c.name} to unlock this video.</div><button id="openJoinFromLock" class="pill-btn active-gold" style="margin-top:6px;padding:9px 16px;" type="button">Choose Plan (Free / ₹45 / ₹99)</button></div></div>`;
               document.getElementById('playerModal').classList.add('show');
               const btn = document.getElementById('openJoinFromLock');
-              if (btn) {
-                btn.addEventListener('click', ev => {
-                  ev.stopPropagation();
-                  document.getElementById('playerModal').classList.remove('show');
-                  openJoinModal(reqAmt === 45 ? 'silver' : 'gold');
-                });
-              }
+              if (btn) btn.addEventListener('click', ev => { ev.stopPropagation(); document.getElementById('playerModal').classList.remove('show'); openJoinModal(reqAmt === 45 ? 'silver' : 'gold'); });
               return;
             }
 
@@ -833,102 +704,50 @@
               : `<video src="${playUrl}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;"></video>`;
             document.getElementById('playerModal').classList.add('show');
           });
-
           grid.appendChild(row);
         });
       }
 
-      document.getElementById('ytSubBtn').addEventListener('click', () => {
-        ytSubState[selected] = !ytSubState[selected];
-        saveState();
-        renderChannelHeader();
-      });
-
+      document.getElementById('ytSubBtn').addEventListener('click', () => { ytSubState[selected] = !ytSubState[selected]; saveState(); renderChannelHeader(); });
       document.getElementById('ytJoinPill').addEventListener('click', () => openJoinModal());
       document.getElementById('openPasses').addEventListener('click', () => openJoinModal());
-      document.getElementById('ytCommBtn').addEventListener('click', () => {
-        document.getElementById('videosSection').scrollIntoView({ behavior: 'smooth' });
-      });
+      document.getElementById('ytCommBtn').addEventListener('click', () => document.getElementById('videosSection').scrollIntoView({ behavior: 'smooth' }));
 
-      document.querySelectorAll('[data-yt-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          ytActiveTab = btn.getAttribute('data-yt-tab');
-          document.querySelectorAll('[data-yt-tab]').forEach(b => b.classList.toggle('active', b === btn));
-          renderVideos();
-        });
-      });
-
-      document.querySelectorAll('[data-yt-chip]').forEach(chip => {
-        chip.addEventListener('click', () => {
-          ytChipFilter = chip.getAttribute('data-yt-chip');
-          document.querySelectorAll('[data-yt-chip]').forEach(c => c.classList.toggle('active', c === chip));
-          renderVideos();
-        });
-      });
-
-      document.getElementById('planFreeBtn').addEventListener('click', () => {
-        delete creatorPlans[selected];
-        saveState();
-        syncJoinUi();
+      document.querySelectorAll('[data-yt-tab]').forEach(btn => btn.addEventListener('click', () => {
+        ytActiveTab = btn.getAttribute('data-yt-tab');
+        document.querySelectorAll('[data-yt-tab]').forEach(b => b.classList.toggle('active', b === btn));
         renderVideos();
-        document.getElementById('passesModal').classList.remove('show');
-      });
+      }));
 
+      document.querySelectorAll('[data-yt-chip]').forEach(chip => chip.addEventListener('click', () => {
+        ytChipFilter = chip.getAttribute('data-yt-chip');
+        document.querySelectorAll('[data-yt-chip]').forEach(c => c.classList.toggle('active', c === chip));
+        renderVideos();
+      }));
+
+      document.getElementById('planFreeBtn').addEventListener('click', () => { delete creatorPlans[selected]; saveState(); syncJoinUi(); renderVideos(); document.getElementById('passesModal').classList.remove('show'); });
       document.getElementById('buy45').addEventListener('click', () => openJoinModal('silver'));
       document.getElementById('buy99').addEventListener('click', () => openJoinModal('gold'));
+      document.getElementById('confirmJoinPayBtn').addEventListener('click', () => { creatorPlans[selected] = pendingPlanTier; saveState(); syncJoinUi(); renderVideos(); document.getElementById('passesModal').classList.remove('show'); });
+      document.getElementById('leavePlanBtn').addEventListener('click', () => { delete creatorPlans[selected]; saveState(); syncJoinUi(); renderVideos(); document.getElementById('passesModal').classList.remove('show'); });
 
-      document.getElementById('confirmJoinPayBtn').addEventListener('click', () => {
-        creatorPlans[selected] = pendingPlanTier;
-        saveState();
-        syncJoinUi();
-        renderVideos();
-        document.getElementById('passesModal').classList.remove('show');
-      });
-
-      document.getElementById('leavePlanBtn').addEventListener('click', () => {
-        delete creatorPlans[selected];
-        saveState();
-        syncJoinUi();
-        renderVideos();
-        document.getElementById('passesModal').classList.remove('show');
-      });
-
-      document.getElementById('tGuest').addEventListener('click', () => {
-        ytChipFilter = 'all';
-        document.getElementById('tierFilt').value = 'free';
-        renderVideos();
-      });
+      document.getElementById('tGuest').addEventListener('click', () => { ytChipFilter = 'all'; document.getElementById('tierFilt').value = 'free'; renderVideos(); });
       document.getElementById('tSilver').addEventListener('click', () => openJoinModal('silver'));
       document.getElementById('tGold').addEventListener('click', () => openJoinModal('gold'));
 
-      document.getElementById('scopeOne').addEventListener('click', () => {
-        scope = 'one';
-        document.getElementById('scopeOne').className = 'pill-btn active-red';
-        document.getElementById('scopeAll').className = 'pill-btn';
-        renderVideos();
-      });
-      document.getElementById('scopeAll').addEventListener('click', () => {
-        scope = 'all';
-        document.getElementById('scopeAll').className = 'pill-btn active-red';
-        document.getElementById('scopeOne').className = 'pill-btn';
-        renderVideos();
-      });
+      document.getElementById('scopeOne').addEventListener('click', () => { scope = 'one'; document.getElementById('scopeOne').className = 'pill-btn active-red'; document.getElementById('scopeAll').className = 'pill-btn'; renderVideos(); });
+      document.getElementById('scopeAll').addEventListener('click', () => { scope = 'all'; document.getElementById('scopeAll').className = 'pill-btn active-red'; document.getElementById('scopeOne').className = 'pill-btn'; renderVideos(); });
 
       document.getElementById('searchInp').addEventListener('input', renderVideos);
       document.getElementById('tierFilt').addEventListener('change', renderVideos);
-
-      document.getElementById('closePasses').addEventListener('click', () => {
-        document.getElementById('passesModal').classList.remove('show');
-      });
+      document.getElementById('closePasses').addEventListener('click', () => document.getElementById('passesModal').classList.remove('show'));
       document.getElementById('closePl').addEventListener('click', () => {
-        if (activeBlobUrl) {
-          URL.revokeObjectURL(activeBlobUrl);
-          activeBlobUrl = '';
-        }
+        if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = ''; }
         document.getElementById('plStage').innerHTML = '';
         document.getElementById('playerModal').classList.remove('show');
       });
 
+      refreshQrBox(99);
       renderGrid20();
       renderChannelHeader();
       renderVideos();
@@ -936,499 +755,3 @@
   </script>
 </body>
 </html>
-      function syncJoinUi() {
-        const plan = getCreatorPlan(selected);
-        const pill = document.getElementById('ytJoinPill');
-        const label = plan === 'gold'
-          ? '✓ Joined ₹99 VIP'
-          : (plan === 'silver' ? '✓ Joined ₹45' : '★ Join');
-        if (pill) {
-          pill.textContent = label;
-          pill.classList.toggle('joined', plan !== 'free');
-        }
-      }
-
-      function openJoinModal(defaultTier) {
-        const p = profiles[selected] || profiles[0];
-        const currentPlan = getCreatorPlan(selected);
-        pendingPlanTier = defaultTier || (currentPlan === 'silver' ? 'silver' : 'gold');
-
-        document.getElementById('joinModalHeading').textContent = `Join ${p.name} — Choose Plan`;
-        document.getElementById('planFreeBtn').className = 'pill-btn' + (pendingPlanTier === 'free' ? ' active-red' : '');
-        document.getElementById('buy45').className = 'pill-btn' + (pendingPlanTier === 'silver' ? ' active-gold' : '');
-        document.getElementById('buy99').className = 'pill-btn' + (pendingPlanTier === 'gold' ? ' active-gold' : '');
-
-        const qrSec = document.getElementById('qrPaySection');
-        if (pendingPlanTier === 'free') {
-          qrSec.style.display = 'none';
-        } else {
-          qrSec.style.display = 'block';
-          const amt = pendingPlanTier === 'silver' ? 45 : 99;
-          refreshQrBox(amt);
-          document.getElementById('confirmJoinPayBtn').textContent =
-            `✓ Pay ₹${amt} & Unlock ${pendingPlanTier === 'silver' ? 'Silver' : 'Gold VIP'} Videos`;
-        }
-
-        document.getElementById('leavePlanWrap').style.display = currentPlan !== 'free' ? 'block' : 'none';
-        document.getElementById('passesModal').classList.add('show');
-      }
-
-      function renderGrid20() {
-        const box = document.getElementById('grid20');
-        box.innerHTML = '';
-        for (let i = 0; i < 20; i++) {
-          const p = profiles[i];
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'slot-card' + (i === selected ? ' selected' : '');
-
-          const avBox = document.createElement('div');
-          avBox.className = 'slot-av-box';
-
-          const img = document.createElement('img');
-          img.className = 'slot-av';
-          img.src = p.avatar;
-          img.alt = p.name;
-
-          const lbl = document.createElement('span');
-          lbl.className = 'slot-label';
-          lbl.textContent = p.name;
-
-          avBox.appendChild(img);
-          card.appendChild(avBox);
-          card.appendChild(lbl);
-
-          card.addEventListener('click', () => {
-            selected = i;
-            scope = 'one';
-            document.getElementById('scopeOne').className = 'pill-btn active-red';
-            document.getElementById('scopeAll').className = 'pill-btn';
-            renderGrid20();
-            renderChannelHeader();
-            renderVideos();
-          });
-          box.appendChild(card);
-        }
-      }
-
-      function renderChannelHeader() {
-        const p = profiles[selected] || profiles[0];
-        const handle = '@' + p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-        const cVids = videos.filter(v => v.cIdx === selected);
-        const subK = (80.2 + selected * 1.4).toFixed(1) + 'K';
-        const isSub = Boolean(ytSubState[selected]);
-
-        document.getElementById('ytChAv').src = p.avatar;
-        document.getElementById('ytChName').textContent = p.name;
-        document.getElementById('ytChMeta').textContent = `${handle} • ${subK} subscribers • ${cVids.length} videos`;
-        document.getElementById('ytTopStats').textContent =
-          `${cVids.filter(v => v.tier === 'free').length} Free • ${cVids.filter(v => v.tier !== 'free').length} Locked`;
-
-        const subBtn = document.getElementById('ytSubBtn');
-        subBtn.textContent = isSub ? 'Subscribed' : 'Subscribe';
-        subBtn.classList.toggle('active', isSub);
-
-        syncJoinUi();
-      }
-
-      function renderVideos() {
-        const q = document.getElementById('searchInp').value.trim().toLowerCase();
-        const tf = document.getElementById('tierFilt').value;
-        const activeCreator = profiles[selected] || profiles[0];
-        document.getElementById('listTitle').textContent =
-          scope === 'one' ? `${activeCreator.name} • ${ytActiveTab}` : `All 20 Creators • ${ytActiveTab}`;
-
-        const filtered = videos.filter(v => {
-          const c = profiles[v.cIdx] || profiles[0];
-          if (scope === 'one' && v.cIdx !== selected) return false;
-          if (tf !== 'all' && v.tier !== tf) return false;
-          if (ytChipFilter === 'members' && v.tier === 'free') return false;
-          if (ytChipFilter === 'public' && v.tier !== 'free') return false;
-          if (q && !(v.title + ' ' + c.name + ' 1080p').toLowerCase().includes(q)) return false;
-          return true;
-        });
-
-        document.getElementById('listCount').textContent = `${filtered.length} videos`;
-        const grid = document.getElementById('videosGrid');
-        grid.innerHTML = '';
-
-        filtered.forEach(async (v, idx) => {
-          const c = profiles[v.cIdx] || profiles[0];
-          const ok = canWatchForCreator(v.tier, v.cIdx);
-          const isPremium = v.tier === 'silver' || v.tier === 'gold';
-          const showLock = isPremium && !ok;
-          const pTag = v.tier === 'free' ? 'FREE' : (v.tier === 'silver' ? '₹45 SILVER' : '₹99 GOLD VIP');
-
-          let previewSrc = '';
-          if (v.isLocal) {
-            const b = await getVideoBlob(v.id);
-            if (b) previewSrc = URL.createObjectURL(b);
-          } else if (v.url && !/(youtube\.com|youtu\.be)/i.test(v.url)) {
-            previewSrc = v.url;
-          }
-
-          const mediaHtml = previewSrc
-            ? `<video src="${previewSrc}" class="${showLock ? 'locked-vid-bg' : ''}" ${showLock ? 'autoplay muted loop playsinline' : 'preload="metadata"'}></video>`
-            : `<img src="${v.thumb}" alt="${v.title}" class="${showLock ? 'locked-img' : ''}" />`;
-
-          const lockOverlay = showLock ? `
-            <div class="lock-badge-overlay">
-              <div class="card-roaming-orb"></div>
-              <div class="spin-lock-ring">🔒</div>
-              <div class="lock-sub-txt">${pTag} • Locked</div>
-            </div>
-          ` : '';
-
-          const mins = 12 + ((idx * 3) % 15);
-          const secs = String((idx * 17 + 10) % 60).padStart(2, '0');
-
-          const row = document.createElement('div');
-          row.className = 'yt-row-card';
-          row.innerHTML = `
-            <div class="yt-row-thumb">
-              ${mediaHtml}
-              ${lockOverlay}
-              <span class="yt-dur-badge">${mins}:${secs}</span>
-            </div>
-            <div>
-              <div class="yt-row-title">${v.title}</div>
-              <div class="yt-row-sub">${c.name} • 1080p • ${ytActiveTab}</div>
-              <div class="yt-row-tag ${isPremium ? 'mem' : 'pub'}">${isPremium ? '◉ Members only' : '◎ Public'}</div>
-            </div>
-          `;
-
-          row.querySelectorAll('video').forEach(vid => {
-            vid.muted = true;
-            vid.loop = true;
-            vid.playsInline = true;
-            vid.play().catch(() => {});
-          });
-
-          row.addEventListener('click', async () => {
-            if (activeBlobUrl) {
-              URL.revokeObjectURL(activeBlobUrl);
-              activeBlobUrl = '';
-            }
-            document.getElementById('plTitle').textContent = v.title;
-            document.getElementById('plSub').textContent = `${c.name} • 1080p`;
-
-            if (showLock) {
-              const reqAmt = v.tier === 'silver' ? 45 : 99;
-              const bgVid = previewSrc
-                ? `<video src="${previewSrc}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(0.45);transform:scale(1.08);"></video>`
-                : '';
-              document.getElementById('plStage').innerHTML = `
-                <div class="anim-lock-screen">
-                  ${bgVid}
-                  <div class="moving-orb orb-red"></div>
-                  <div class="moving-orb orb-gold"></div>
-                  <div class="lock-hero-box">
-                    <div class="spin-lock-ring">🔒</div>
-                    <div style="font-size:16px;font-weight:900;color:#fff;">${pTag} Video Locked</div>
-                    <div style="font-size:12px;color:#d4d4d8;max-width:300px;">
-                      Join ₹${reqAmt} plan for ${c.name} to unlock this video.
-                    </div>
-                    <button id="openJoinFromLock" class="pill-btn active-gold" style="margin-top:6px;padding:9px 16px;" type="button">
-                      Choose Plan (Free / ₹45 / ₹99)
-                    </button>
-                  </div>
-                </div>
-              `;
-              document.getElementById('playerModal').classList.add('show');
-              const btn = document.getElementById('openJoinFromLock');
-              if (btn) {
-                btn.addEventListener('click', ev => {
-                  ev.stopPropagation();
-                  document.getElementById('playerModal').classList.remove('show');
-                  openJoinModal(reqAmt === 45 ? 'silver' : 'gold');
-                });
-              }
-              return;
-            }
-
-            let playUrl = v.url;
-            if (v.isLocal) {
-              const blob = await getVideoBlob(v.id);
-              if (!blob) return;
-              activeBlobUrl = URL.createObjectURL(blob);
-              playUrl = activeBlobUrl;
-            }
-            const yt = playUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-            document.getElementById('plStage').innerHTML = yt
-              ? `<iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" style="width:100%;height:100%;border:0;" allowfullscreen></iframe>`
-              : `<video src="${playUrl}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;"></video>`;
-            document.getElementById('playerModal').classList.add('show');
-          });
-
-          grid.appendChild(row);
-        });
-      }
-                function ensureOperatorTrigger() {
-        const topActions = document.querySelector('.topbar .top-actions');
-        if (topActions && !document.getElementById('opSecretBtn')) {
-          const btn = document.createElement('button');
-          btn.id = 'opSecretBtn';
-          btn.type = 'button';
-          btn.textContent = '⚙';
-          btn.title = 'Operator';
-          btn.style.cssText = 'background:transparent;border:none;color:#52525b;font-size:14px;padding:4px 6px;cursor:pointer;opacity:0.45;';
-          topActions.appendChild(btn);
-
-          btn.addEventListener('click', () => {
-            const passInput = document.getElementById('opPassInput');
-            passInput.value = '';
-            document.getElementById('opPassModal').classList.add('show');
-            setTimeout(() => passInput.focus(), 50);
-          });
-        }
-      }
-
-      async function verifyOpPass() {
-        const passInput = document.getElementById('opPassInput');
-        const val = passInput.value;
-        if (!val) return;
-        const h = await sha256Hex(val.trim());
-        passInput.value = '';
-        if (h === OPERATOR_PIN_HASH) {
-          isOperatorUnlocked = true;
-          document.getElementById('opPassModal').classList.remove('show');
-          openOperatorPanel();
-        } else {
-          alert('Wrong password');
-        }
-      }
-
-      function loadSlotFormValues() {
-        const cIdx = parseInt(document.getElementById('opCreatorSel').value, 10) || 0;
-        const slotIdx = parseInt(document.getElementById('opSlotSel').value, 10) || 0;
-        const targetId = `c${cIdx + 1}-v${slotIdx + 1}`;
-        const found = videos.find(v => v.id === targetId);
-        document.getElementById('opVidTitle').value = found ? found.title : `Creator ${cIdx + 1} — Video ${slotIdx + 1}`;
-        document.getElementById('opVidUrl').value = found && !found.isLocal ? (found.url || '') : '';
-        document.getElementById('opVidFile').value = '';
-        opStagedFile = null;
-        document.getElementById('opVidStatus').textContent = found && found.isLocal
-          ? 'Current: Local Video Saved (1GB IndexedDB)'
-          : 'Current: URL / Default Video';
-      }
-
-      function openOperatorPanel() {
-        if (!isOperatorUnlocked) return;
-        const cSel = document.getElementById('opCreatorSel');
-        cSel.innerHTML = profiles.map((p, i) => `<option value="${i}">${i + 1}. ${p.name}</option>`).join('');
-        cSel.value = String(selected);
-
-        const sSel = document.getElementById('opSlotSel');
-        sSel.innerHTML = Array.from({ length: 20 }, (_, idx) => {
-          const typeLbl = idx < 3 ? 'Free' : (idx % 2 === 0 ? '₹45 Silver' : '₹99 VIP');
-          return `<option value="${idx}">Slot ${idx + 1} (${typeLbl})</option>`;
-        }).join('');
-        sSel.value = '0';
-
-        document.getElementById('opUpiInput').value = upiId;
-        loadSlotFormValues();
-        document.getElementById('operatorModal').classList.add('show');
-      }
-
-      document.getElementById('opCreatorSel').addEventListener('change', loadSlotFormValues);
-      document.getElementById('opSlotSel').addEventListener('change', loadSlotFormValues);
-
-      document.getElementById('opVidFile').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) {
-          opStagedFile = null;
-          return;
-        }
-        if (f.size > MAX_BYTES) {
-          alert('1GB limit exceed ho gayi.');
-          e.target.value = '';
-          opStagedFile = null;
-          return;
-        }
-        opStagedFile = f;
-        document.getElementById('opVidStatus').textContent = `Selected: ${f.name}`;
-      });
-
-      document.getElementById('opSaveVideoBtn').addEventListener('click', async () => {
-        if (!isOperatorUnlocked) return;
-        const cIdx = parseInt(document.getElementById('opCreatorSel').value, 10) || 0;
-        const slotIdx = parseInt(document.getElementById('opSlotSel').value, 10) || 0;
-        const targetId = `c${cIdx + 1}-v${slotIdx + 1}`;
-        const title = document.getElementById('opVidTitle').value.trim() || `Creator ${cIdx + 1} — Video ${slotIdx + 1}`;
-        const url = document.getElementById('opVidUrl').value.trim();
-
-        let isLocal = false;
-        let finalUrl = url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
-
-        if (opStagedFile) {
-          await saveOpBlob(targetId, opStagedFile);
-          isLocal = true;
-          finalUrl = '';
-        }
-
-        const idx = videos.findIndex(v => v.id === targetId);
-        const tier = slotIdx < 3 ? 'free' : (slotIdx % 2 === 0 ? 'silver' : 'gold');
-        const updatedItem = {
-          id: targetId,
-          cIdx,
-          title,
-          tier,
-          thumb: makeThumb(title.slice(0, 22)),
-          url: finalUrl,
-          isLocal
-        };
-
-        if (idx !== -1) videos[idx] = updatedItem;
-        else videos.push(updatedItem);
-
-        saveState();
-        selected = cIdx;
-        renderGrid20();
-        renderChannelHeader();
-        renderVideos();
-        document.getElementById('opVidStatus').textContent = `Saved Slot ${slotIdx + 1} for ${profiles[cIdx].name}!`;
-      });
-
-      document.getElementById('opQr45File').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => { qr45Custom = r.result; };
-        r.readAsDataURL(f);
-      });
-
-      document.getElementById('opQr99File').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => { qr99Custom = r.result; };
-        r.readAsDataURL(f);
-      });
-
-      document.getElementById('opSaveQrBtn').addEventListener('click', () => {
-        if (!isOperatorUnlocked) return;
-        const newUpi = document.getElementById('opUpiInput').value.trim();
-        if (newUpi) {
-          upiId = newUpi;
-          try { localStorage.setItem('ympc_u4', upiId); } catch (e) {}
-        }
-        try {
-          if (qr45Custom) localStorage.setItem('ympc_qr45_img_v1', qr45Custom);
-          if (qr99Custom) localStorage.setItem('ympc_qr99_img_v1', qr99Custom);
-        } catch (e) {}
-        refreshQrBox(qrAmount);
-        alert('UPI & QR settings saved!');
-      });
-
-      document.getElementById('submitOpPass').addEventListener('click', verifyOpPass);
-      document.getElementById('opPassInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') verifyOpPass();
-      });
-      document.getElementById('closeOpPass').addEventListener('click', () => {
-        document.getElementById('opPassModal').classList.remove('show');
-        document.getElementById('opPassInput').value = '';
-      });
-      document.getElementById('closeOperator').addEventListener('click', () => {
-        document.getElementById('operatorModal').classList.remove('show');
-      });
-
-      document.getElementById('ytSubBtn').addEventListener('click', () => {
-        ytSubState[selected] = !ytSubState[selected];
-        saveState();
-        renderChannelHeader();
-      });
-
-      document.getElementById('ytJoinPill').addEventListener('click', () => openJoinModal());
-      document.getElementById('openPasses').addEventListener('click', () => openJoinModal());
-      document.getElementById('ytCommBtn').addEventListener('click', () => {
-        document.getElementById('videosSection').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      document.querySelectorAll('[data-yt-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          ytActiveTab = btn.getAttribute('data-yt-tab');
-          document.querySelectorAll('[data-yt-tab]').forEach(b => b.classList.toggle('active', b === btn));
-          renderVideos();
-        });
-      });
-
-      document.querySelectorAll('[data-yt-chip]').forEach(chip => {
-        chip.addEventListener('click', () => {
-          ytChipFilter = chip.getAttribute('data-yt-chip');
-          document.querySelectorAll('[data-yt-chip]').forEach(c => c.classList.toggle('active', c === chip));
-          renderVideos();
-        });
-      });
-
-      document.getElementById('planFreeBtn').addEventListener('click', () => {
-        delete creatorPlans[selected];
-        saveState();
-        syncJoinUi();
-        renderVideos();
-        document.getElementById('passesModal').classList.remove('show');
-      });
-
-      document.getElementById('buy45').addEventListener('click', () => openJoinModal('silver'));
-      document.getElementById('buy99').addEventListener('click', () => openJoinModal('gold'));
-
-      document.getElementById('confirmJoinPayBtn').addEventListener('click', () => {
-        creatorPlans[selected] = pendingPlanTier;
-        saveState();
-        syncJoinUi();
-        renderVideos();
-        document.getElementById('passesModal').classList.remove('show');
-      });
-
-      document.getElementById('leavePlanBtn').addEventListener('click', () => {
-        delete creatorPlans[selected];
-        saveState();
-        syncJoinUi();
-        renderVideos();
-        document.getElementById('passesModal').classList.remove('show');
-      });
-
-      document.getElementById('tGuest').addEventListener('click', () => {
-        ytChipFilter = 'all';
-        document.getElementById('tierFilt').value = 'free';
-        renderVideos();
-      });
-      document.getElementById('tSilver').addEventListener('click', () => openJoinModal('silver'));
-      document.getElementById('tGold').addEventListener('click', () => openJoinModal('gold'));
-
-      document.getElementById('scopeOne').addEventListener('click', () => {
-        scope = 'one';
-        document.getElementById('scopeOne').className = 'pill-btn active-red';
-        document.getElementById('scopeAll').className = 'pill-btn';
-        renderVideos();
-      });
-      document.getElementById('scopeAll').addEventListener('click', () => {
-        scope = 'all';
-        document.getElementById('scopeAll').className = 'pill-btn active-red';
-        document.getElementById('scopeOne').className = 'pill-btn';
-        renderVideos();
-      });
-
-      document.getElementById('searchInp').addEventListener('input', renderVideos);
-      document.getElementById('tierFilt').addEventListener('change', renderVideos);
-
-      document.getElementById('closePasses').addEventListener('click', () => {
-        document.getElementById('passesModal').classList.remove('show');
-      });
-      document.getElementById('closePl').addEventListener('click', () => {
-        if (activeBlobUrl) {
-          URL.revokeObjectURL(activeBlobUrl);
-          activeBlobUrl = '';
-        }
-        document.getElementById('plStage').innerHTML = '';
-        document.getElementById('playerModal').classList.remove('show');
-      });
-
-      ensureOperatorTrigger();
-      renderGrid20();
-      renderChannelHeader();
-      renderVideos();
-    })();
-  </script>
-</body>
-          </html>
-          
