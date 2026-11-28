@@ -1,1 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTuber Membership Premium Collection | 1080p Creator Vault</title>
+  <meta name="description" content="YouTuber Membership Premium Collection — Stream 1080p exclusive videos across 20 creator profiles starting at ₹45 up to ₹99." />
+  <meta property="og:title" content="YouTuber Membership Premium Collection" />
+  <meta property="og:description" content="YouTuber Membership Premium Collection — 20 customizable creator profiles, 1080p videos up to 500MB, and ₹45 / ₹99 membership passes." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090d',
+            charcoal: '#12121a',
+            surface: '#181822',
+            accent: '#ff2e54',
+            gold: '#ffb800',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #09090d;
+      color: #f4f4f8;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(9, 9, 13, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 46, 84, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(255, 184, 0, 0.13), transparent 45%),
+        linear-gradient(180deg, #13131d 0%, #09090d 100%);
+    }
+    .profile-slot-btn {
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .profile-slot-btn:active {
+      transform: scale(0.95);
+    }
+    .profile-slot-active {
+      border-color: #ffb800 !important;
+      background: rgba(255, 184, 0, 0.12) !important;
+      box-shadow: 0 0 0 2px rgba(255, 184, 0, 0.25);
+    }
+    .video-card {
+      background: #14141e;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .newly-added-box {
+      border-color: rgba(255, 184, 0, 0.65) !important;
+      box-shadow: 0 0 0 2px rgba(255, 184, 0, 0.22), 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-accent selection:text-white">
 
+  <!-- Top Navigation -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-gold flex items-center justify-center text-black font-extrabold shrink-0">
+          ▶
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">
+            YouTuber Membership Premium Collection
+          </div>
+          <div class="text-[11px] text-zinc-400 truncate">
+            1080p Vault • 20 Profiles • ₹45 / ₹99
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier Switcher + Upload Button -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="tierGuestBtn" type="button" onclick="setActiveTier('guest')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 cursor-pointer">
+          Guest
+        </button>
+        <button id="tierSilverBtn" type="button" onclick="setActiveTier('silver')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 cursor-pointer">
+          ₹45
+        </button>
+        <button id="tierGoldBtn" type="button" onclick="setActiveTier('gold')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-gold/40 bg-gold/15 text-gold hover:bg-gold/25 cursor-pointer">
+          ₹99 VIP
+        </button>
+        <button type="button" onclick="openUploadModal()" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-accent hover:bg-accent/90 text-white cursor-pointer">
+          + Upload
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-glow border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+      <!-- Collection Banner -->
+      <div class="rounded-2xl bg-surface/90 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-gold text-[11px] font-bold uppercase tracking-wider">
+            1080p • Premium Collection
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white mt-1.5">
+            YouTuber Membership Premium Collection
+          </h1>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
+            Unlimited 1080p videos (up to 500MB per file) • Starting pass ₹45 • Gold VIP pass ₹99
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openUploadModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-accent hover:bg-accent/90 text-white cursor-pointer">
+            Upload 1080p Video (Max 500MB)
+          </button>
+          <button type="button" onclick="openCheckoutModal('silver')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold hover:bg-gold/90 text-black cursor-pointer">
+            Passes ₹45 / ₹99
+          </button>
+        </div>
+      </div>
+
+      <!-- 20 Creator Profiles Grid -->
+      <div class="rounded-2xl bg-surface/95 border border-white/10 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold text-white">20 Creator Profiles</h2>
+            <span id="selectedSlotBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold/15 text-gold border border-gold/30">
+              Selected: #1
+            </span>
+          </div>
+          <button type="button" onclick="openEditProfileModal(activeProfileIndex)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-amber-300 border border-amber-400/25 cursor-pointer">
+            ✎ Edit Selected Name & Photo
+          </button>
+        </div>
+
+        <div id="miniProfilesGrid" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2.5"></div>
+      </div>
+
+      <!-- Large Active Creator Profile Spotlight Card -->
+      <div id="largeProfileCard" class="rounded-2xl bg-gradient-to-r from-[#191926] to-[#13131c] border border-gold/30 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+          <div class="relative shrink-0">
+            <img
+              id="spotlightAvatar"
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop"
+              alt="Creator Profile"
+              onclick="openPhotoZoom(activeProfileIndex)"
+              class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-gold cursor-pointer"
+            />
+            <button
+              type="button"
+              onclick="openEditProfileModal(activeProfileIndex)"
+              title="Change Name & Photo"
+              class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-gold text-black font-extrabold text-xs flex items-center justify-center shadow cursor-pointer"
+            >
+              ✎
+            </button>
+          </div>
+
+          <div class="flex-1 text-center sm:text-left min-w-0">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-gold">
+              <span id="spotlightSlotTag">PROFILE #1</span>
+              <span>•</span>
+              <span class="text-emerald-400">1080p</span>
+            </div>
+            <h3 id="spotlightName" class="text-xl sm:text-2xl font-extrabold text-white mt-1.5 truncate">
+              Creator 1
+            </h3>
+            <p id="spotlightBio" class="text-xs sm:text-sm text-zinc-400 mt-1">
+              Exclusive 1080p membership videos — Starting ₹45 / VIP ₹99.
+            </p>
+
+            <div class="mt-3.5 flex flex-wrap justify-center sm:justify-start gap-2">
+              <button type="button" onclick="openEditProfileModal(activeProfileIndex)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-white cursor-pointer">
+                Change Name & Photo
+              </button>
+              <button type="button" onclick="openUploadModal(activeProfileIndex)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-accent hover:bg-accent/90 text-white cursor-pointer">
+                + Upload 1080p Video
+              </button>
+              <button type="button" onclick="filterByActiveCreator()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gold/15 hover:bg-gold/25 text-gold border border-gold/30 cursor-pointer">
+                Filter This Creator
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Collection & Video List -->
+  <main id="videosSection" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-4">
+
+    <!-- Filter & Search Controls -->
+    <div class="rounded-2xl bg-surface border border-white/10 p-3.5 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="scopeAllBtn" type="button" onclick="setCreatorScope('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-accent text-white cursor-pointer">
+          All 20 Creators Videos
+        </button>
+        <button id="scopeSingleBtn" type="button" onclick="setCreatorScope('selected')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 cursor-pointer">
+          Only Creator 1
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="sm:col-span-2">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="renderVideos()"
+            placeholder="Search YouTuber Membership Premium Collection..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold"
+          />
+        </div>
+        <select id="tierFilterSelect" onchange="renderVideos()" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold">
+          <option value="all">All Access Tiers</option>
+          <option value="free">Free Preview</option>
+          <option value="silver">Silver Pass (₹45)</option>
+          <option value="gold">Gold VIP (₹99)</option>
+        </select>
+      </div>
+
+      <!-- Categories + View Mode Toggle -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <button type="button" data-cat="All" onclick="setCategory('All')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-black shrink-0 cursor-pointer">All</button>
+          <button type="button" data-cat="Masterclass" onclick="setCategory('Masterclass')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 shrink-0 cursor-pointer">Masterclass</button>
+          <button type="button" data-cat="Behind The Scenes" onclick="setCategory('Behind The Scenes')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 shrink-0 cursor-pointer">Behind The Scenes</button>
+          <button type="button" data-cat="VIP Q&A" onclick="setCategory('VIP Q&A')" class="cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white/5 text-zinc-300 hover:bg-white/10 shrink-0 cursor-pointer">VIP Q&A</button>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0 bg-obsidian p-1 rounded-xl border border-white/10">
+          <button id="gridViewBtn" type="button" onclick="setViewMode('grid')" title="Grid View" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/15 text-white cursor-pointer">
+            ▦
+          </button>
+          <button id="listViewBtn" type="button" onclick="setViewMode('list')" title="List View" class="px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-400 hover:text-white cursor-pointer">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Search / Collection Heading -->
+    <div class="flex items-center justify-between gap-2 px-1">
+      <div id="collectionHeading" class="text-sm sm:text-base font-extrabold text-white">
+        YouTuber Membership Premium Collection
+      </div>
+      <div id="videoCountLabel" class="text-xs text-zinc-400 font-semibold"></div>
+    </div>
+
+    <!-- Video Box List Container -->
+    <div id="videosContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-surface border border-white/15 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="editProfileTitle" class="text-base font-extrabold text-white">Edit Creator Profile</h3>
+        <button type="button" onclick="closeModal('editProfileModal')" class="text-zinc-400 hover:text-white text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex items-center gap-3.5">
+        <img id="editAvatarPreview" src="" alt="Preview" class="w-16 h-16 rounded-full object-cover border-2 border-gold shrink-0" />
+        <div class="flex-1 space-y-1.5">
+          <label class="block text-xs font-bold text-zinc-300">Upload Photo from Device</label>
+          <input type="file" accept="image/*" onchange="handlePhotoFileSelect(event)" class="block w-full text-xs text-zinc-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold file:text-black cursor-pointer" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-zinc-300 mb-1">Creator Name</label>
+        <input id="editProfileNameInput" type="text" maxlength="40" placeholder="Enter creator name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-zinc-300 mb-1">Photo URL (Optional)</label>
+        <input id="editProfilePhotoUrlInput" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-zinc-300 mb-1">Short Bio</label>
+        <input id="editProfileBioInput" type="text" maxlength="110" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold" />
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeModal('editProfileModal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-zinc-200 cursor-pointer">Cancel</button>
+        <button type="button" onclick="saveProfileChanges()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gold text-black font-extrabold cursor-pointer">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload 1080p Video Modal (Max 500MB per file, Unlimited Videos) -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-2xl bg-surface border border-white/15 p-5 space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">Upload 1080p Video (Max 500MB)</h3>
+          <p class="text-xs text-zinc-400">Unlimited videos supported • Auto-creates a Video Box on upload</p>
+        </div>
+        <button type="button" onclick="closeModal('uploadModal')" class="text-zinc-400 hover:text-white text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1">Assign Creator Profile</label>
+          <select id="uploadCreatorSelect" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1">Membership Tier</label>
+          <select id="uploadTierSelect" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+            <option value="free">Free Preview</option>
+            <option value="silver" selected>Silver Pass — ₹45</option>
+            <option value="gold">Gold VIP — ₹99</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1">Video Title</label>
+          <input id="uploadTitleInput" type="text" placeholder="e.g. Secret Strategy 1080p" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1">Category</label>
+          <select id="uploadCategorySelect" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+            <option value="Masterclass">Masterclass</option>
+            <option value="Behind The Scenes">Behind The Scenes</option>
+            <option value="VIP Q&A">VIP Q&A</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-dashed border-white/20 bg-obsidian/70 p-3.5 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-zinc-200">Select Video File(s) — Max 500MB each</span>
+          <span class="text-gold font-bold">1080p</span>
+        </div>
+        <input id="uploadFilesInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" multiple onchange="handleVideoFilesChange(event)" class="block w-full text-xs text-zinc-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-accent file:text-white cursor-pointer" />
+        <div id="selectedFilesSummary" class="text-xs text-zinc-400">No video file selected yet (or paste a YouTube / MP4 link below).</div>
+      </div>
+
+      <div>
+        <label class="block text
