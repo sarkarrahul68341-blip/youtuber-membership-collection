@@ -275,8 +275,7 @@
         stagedFile = null;
         document.getElementById('vidStatus').textContent = item && item.isLocal ? 'Saved: Local video in IndexedDB' : 'Saved: URL / Default';
       }
-
-      function handleLogin() {
+          function handleLogin() {
         const inp = document.getElementById('passInp');
         const msg = document.getElementById('authMsg');
         const raw = (inp.value || '').trim();
@@ -409,4 +408,32 @@
         document.getElementById('vidUrl').value = '';
         document.getElementById('vidFile').value = '';
         stagedFile = null;
-        document.getElementById('vidStatus').textContent 
+        document.getElementById('vidStatus').textContent = 'Deleted custom video & reset Slot ' + (slotIdx + 1) + ' for ' + profiles[cIdx].name + '!';
+      });
+
+      document.getElementById('qr45Inp').addEventListener('change', function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = function () { qr45Custom = r.result; };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('qr99Inp').addEventListener('change', function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = function () { qr99Custom = r.result; };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById('saveQrBtn').addEventListener('click', function () {
+        const u = document.getElementById('upiInp').value.trim();
+        if (u) upiId = u;
+        persistAllState();
+        document.getElementById('qrStatus').textContent = 'UPI & ₹45 / ₹99 QR codes saved!';
+      });
+    })();
+  </script>
+</body>
+</html>
