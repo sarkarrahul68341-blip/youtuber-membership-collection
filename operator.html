@@ -81,7 +81,7 @@
       const MAX_BYTES = 1024 * 1024 * 1024;
       const DB_NAME = 'ympc_media_db_v1';
       const STORE_NAME = 'videos_store';
-      const OPERATOR_PIN_HASH = '45a3fd5c30350c4c2f7b139a6cd65913c21c628258360e557511a34500b50463';
+      const OPERATOR_PIN = '524678';
 
       let profiles = Array.from({ length: 20 }, (_, i) => ({ name: `Creator ${i + 1}`, avatar: '' }));
       let videos = [];
@@ -166,11 +166,6 @@
         } catch (e) {}
       }
 
-      async function sha256Hex(text) {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-
       function populateSelectors() {
         const cSel = document.getElementById('creatorSel');
         cSel.innerHTML = profiles.map((p, i) => `<option value="${i}">${i + 1}. ${p.name}</option>`).join('');
@@ -191,7 +186,7 @@
         document.getElementById('vidStatus').textContent = item && item.isLocal ? 'Saved: Local video in IndexedDB' : 'Saved: URL / Default';
       }
 
-      async function handleLogin() {
+      function handleLogin() {
         const inp = document.getElementById('passInp');
         const msg = document.getElementById('authMsg');
         const raw = inp.value.trim();
@@ -199,8 +194,7 @@
           msg.textContent = 'Please enter password 524678';
           return;
         }
-        const h = await sha256Hex(raw);
-        if (h === OPERATOR_PIN_HASH) {
+        if (raw === OPERATOR_PIN) {
           inp.value = '';
           msg.textContent = '';
           loadAllState();
