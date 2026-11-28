@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operator Panel — Videos, Plans & ₹45 / ₹99 QR</title>
+  <title>All Operator Panel</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -13,86 +13,67 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 14px;
     }
-    .wrap {
-      max-width: 640px;
+    .panel {
+      max-width: 560px;
       margin: 8px auto;
       background: #14141d;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 22px;
-      padding: 18px;
+      padding: 20px;
     }
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    h1 { margin: 0; font-size: 20px; font-weight: 900; color: #fbbf24; }
-    .pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-    .sub { margin: 0 0 16px; font-size: 12px; color: #a1a1aa; line-height: 1.5; }
-    .card {
-      background: #1b1c28;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .card-title { font-size: 14px; font-weight: 900; margin: 0 0 10px; color: #f4f4f6; }
-    label { display: block; font-size: 12px; font-weight: 800; color: #e4e4e7; margin: 8px 0 5px; }
-    input[type="text"], input[type="url"], select, input[type="file"] {
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 900; color: #f4f4f6; }
+    .sub { margin: 0 0 18px; font-size: 12px; color: #a1a1aa; line-height: 1.45; }
+    label { display: block; font-size: 12px; font-weight: 800; color: #e4e4e7; margin: 12px 0 6px; }
+    select, input[type="text"], input[type="file"] {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #0b0b11;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1c1d28;
       color: #ffffff;
       font-size: 13px;
     }
-    .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
-    .qr-box { background: #ffffff; color: #111318; border-radius: 14px; padding: 10px; text-align: center; }
-    .qr-holder { width: 146px; height: 146px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .qr-holder canvas, .qr-holder img { width: 146px; height: 146px; object-fit: contain; display: block; }
-    .tag45 { display: inline-block; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; }
-    .tag99 { display: inline-block; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: #fef3c7; color: #92400e; }
-    .uri-txt { margin-top: 6px; font-size: 10px; color: #4b5563; word-break: break-all; }
     .btn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border: none;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
       cursor: pointer;
       margin-top: 10px;
     }
-    .btn-green { background: #10b981; color: #052e16; }
-    .btn-gold { background: #fbbf24; color: #111318; }
-    .btn-dark { background: #27272f; color: #e4e4e7; font-size: 12px; padding: 10px; }
-    .btn-del { background: #ef4444; color: #fff; padding: 6px 10px; border: none; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .vid-item {
+    .btn-save-vid { background: #f43f5e; color: #ffffff; }
+    .btn-del-vid { background: #26161d; color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .btn-save-qr { background: #fbbf24; color: #111318; }
+    .status-vid { margin-top: 8px; font-size: 12px; font-weight: 700; color: #34d399; }
+    .sec-3 {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sec-3-title { font-size: 14px; font-weight: 900; color: #fbbf24; margin: 0 0 8px; }
+    .qr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .qr-card {
+      background: #ffffff;
+      color: #111318;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .qr-box {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 6px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #111219;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 8px;
+      justify-content: center;
+      overflow: hidden;
     }
-    .vid-title { font-size: 13px; font-weight: 800; }
-    .vid-meta { font-size: 11px; color: #a1a1aa; margin-top: 2px; word-break: break-all; }
-    .msg {
+    .qr-box canvas, .qr-box img { width: 136px; height: 136px; object-fit: contain; display: block; }
+    .qr-lbl { font-size: 11px; font-weight: 900; }
+    .qr-uri { font-size: 9px; color: #4b5563; word-break: break-all; margin-top: 4px; }
+    .save-ok {
       display: none;
       margin-top: 10px;
       padding: 10px 12px;
@@ -104,237 +85,244 @@
       font-weight: 700;
       text-align: center;
     }
-    .foot { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; gap: 10px; flex-wrap: wrap; }
-    .foot a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+    .back-link { display: inline-block; margin-top: 18px; font-size: 13px; color: #e4e4e7; text-decoration: none; font-weight: 700; }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <h1>Operator Control Panel</h1>
-      <span class="pill">Videos + ₹45 &amp; ₹99 Fixed QR</span>
+  <div class="panel">
+    <h1>All Operator Panel</h1>
+    <p class="sub">Set or delete videos (Slots 1–20 across 20 profiles) &amp; ₹45 / ₹99 QR codes</p>
+
+    <label for="profileSelect">1. Select Creator Profile (1–20)</label>
+    <select id="profileSelect"></select>
+
+    <label for="slotSelect">2. Select Video Slot (1–20 • Slots 1–3 Free, 4–20 Locked)</label>
+    <select id="slotSelect"></select>
+
+    <label for="videoTitle">Video Title</label>
+    <input id="videoTitle" type="text" value="Creator 1 — Free Video 1" placeholder="Enter video title" />
+
+    <label for="videoLink">Video Link (.mp4 / YouTube) OR Local File (Up to 1GB)</label>
+    <input id="videoLink" type="text" value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" placeholder="https://..." />
+    <div style="margin-top: 8px;">
+      <input id="videoFile" type="file" accept="video/*,image/*" />
     </div>
-    <p class="sub">
-      Payee: <strong>Subrata Sarkar</strong> • UPI: <strong>puja6489@ptyes</strong><br />
-      Yahan se aap UPI ID, ₹45 aur ₹99 fixed QR codes, aur videos/content manage kar sakte hain.
-    </p>
 
-    <div class="card">
-      <div class="card-title">1. UPI ID &amp; Fixed Price QR Codes</div>
-      <label for="upiInput">UPI ID</label>
-      <input id="upiInput" type="text" value="puja6489@ptyes" placeholder="puja6489@ptyes" />
+    <button id="saveVideoBtn" class="btn btn-save-vid" type="button">Save Video For Selected Slot</button>
+    <button id="deleteVideoBtn" class="btn btn-del-vid" type="button">Delete Video For Selected Slot</button>
+    <div id="videoStatus" class="status-vid">Saved: URL / Default</div>
 
-      <div class="qr-grid">
-        <div class="qr-box">
-          <div id="holder45" class="qr-holder"></div>
-          <span class="tag45">₹45 Silver Fixed</span>
-          <div id="uri45" class="uri-txt"></div>
+    <div class="sec-3">
+      <div class="sec-3-title">3. QR Code &amp; UPI Settings (₹45 &amp; ₹99)</div>
+
+      <label for="upiIdInput">UPI ID (Both ₹45 &amp; ₹99 — Subrata Sarkar)</label>
+      <input id="upiIdInput" type="text" value="puja6489@ptyes" placeholder="puja6489@ptyes" />
+
+      <div class="qr-row">
+        <div class="qr-card">
+          <div id="qr45Holder" class="qr-box"></div>
+          <div class="qr-lbl">₹45 Silver Fixed QR</div>
+          <div id="qr45Uri" class="qr-uri"></div>
         </div>
-        <div class="qr-box">
-          <div id="holder99" class="qr-holder"></div>
-          <span class="tag99">₹99 VIP Fixed</span>
-          <div id="uri99" class="uri-txt"></div>
+        <div class="qr-card">
+          <div id="qr99Holder" class="qr-box"></div>
+          <div class="qr-lbl">₹99 VIP Fixed QR</div>
+          <div id="qr99Uri" class="qr-uri"></div>
         </div>
       </div>
 
-      <label for="upload45">Custom ₹45 QR Upload (Optional)</label>
-      <input id="upload45" type="file" accept="image/*" />
+      <div class="qr-row">
+        <div>
+          <label for="qr45File">₹45 Custom QR (Optional)</label>
+          <input id="qr45File" type="file" accept="image/*" />
+        </div>
+        <div>
+          <label for="qr99File">₹99 VIP Custom QR (Optional)</label>
+          <input id="qr99File" type="file" accept="image/*" />
+        </div>
+      </div>
 
-      <label for="upload99">Custom ₹99 VIP QR Upload (Optional)</label>
-      <input id="upload99" type="file" accept="image/*" />
-
-      <button id="savePaymentBtn" class="btn btn-green" type="button">Save UPI &amp; Both Fixed QR Codes</button>
-      <button id="resetQrBtn" class="btn btn-dark" type="button">Reset to Auto ₹45 &amp; ₹99 Fixed QRs</button>
+      <button id="saveQrBtn" class="btn btn-save-qr" type="button">Save UPI &amp; Both QR Codes</button>
+      <div id="qrSaveMsg" class="save-ok">Saved! UPI (puja6489@ptyes) aur ₹45 &amp; ₹99 fixed QR codes save ho gaye.</div>
     </div>
 
-    <div class="card">
-      <div class="card-title">2. Add / Upload Video Entry</div>
-      <label for="vidProfile">Creator / Profile Name</label>
-      <input id="vidProfile" type="text" value="Puja bhabhi" placeholder="Profile name" />
-
-      <label for="vidTitle">Video Title</label>
-      <input id="vidTitle" type="text" placeholder="Enter video title" />
-
-      <label for="vidTier">Membership Plan Tier</label>
-      <select id="vidTier">
-        <option value="Free">Free Plan (₹0)</option>
-        <option value="₹45 Silver">Silver Plan (₹45 Fixed)</option>
-        <option value="₹99 VIP" selected>Gold VIP Plan (₹99 Fixed)</option>
-      </select>
-
-      <label for="vidUrl">Video Link / Stream URL</label>
-      <input id="vidUrl" type="url" placeholder="https://..." />
-
-      <button id="addVidBtn" class="btn btn-gold" type="button">+ Add Video to List</button>
-
-      <div id="vidList"></div>
-    </div>
-
-    <div id="opMsg" class="msg"></div>
-
-    <div class="foot">
-      <a href="./index.html">← Main Storefront</a>
-      <a href="./pay.html">Direct Pay Page →</a>
-    </div>
+    <a class="back-link" href="./index.html">← Open Main User Site</a>
   </div>
     <script>
     (function () {
       const DEFAULT_UPI = 'puja6489@ptyes';
       const PAYEE_NAME = 'Subrata Sarkar';
-      const VID_KEY = 'ympc_operator_videos_v1';
+      const SLOT_STORE_KEY = 'ympc_slot_videos_v1';
 
-      const upiInput = document.getElementById('upiInput');
-      const holder45 = document.getElementById('holder45');
-      const holder99 = document.getElementById('holder99');
-      const uri45El = document.getElementById('uri45');
-      const uri99El = document.getElementById('uri99');
-      const opMsg = document.getElementById('opMsg');
-      const vidListEl = document.getElementById('vidList');
+      const profiles = [
+        '1. Baby yadav', '2. Puja bhabhi', '3. Priya Verma', '4. Anjali Sharma',
+        '5. Neha Gupta', '6. Riya Roy', '7. Sneha Das', '8. Kavita Nair',
+        '9. Simran Kaur', '10. Tanvi Joshi', '11. Divya Patel', '12. Meera Iyer',
+        '13. Nisha Tiwari', '14. Payal Sen', '15. Komal Yadav', '16. Kriti Malhotra',
+        '17. Shreya Chatterjee', '18. Ananya Mishra', '19. Rashmi Jain', '20. Disha Kulkarni'
+      ];
 
-      function showMessage(text) {
-        opMsg.style.display = 'block';
-        opMsg.textContent = text;
+      const profileSelect = document.getElementById('profileSelect');
+      const slotSelect = document.getElementById('slotSelect');
+      const videoTitle = document.getElementById('videoTitle');
+      const videoLink = document.getElementById('videoLink');
+      const videoFile = document.getElementById('videoFile');
+      const videoStatus = document.getElementById('videoStatus');
+      const upiIdInput = document.getElementById('upiIdInput');
+      const qr45Holder = document.getElementById('qr45Holder');
+      const qr99Holder = document.getElementById('qr99Holder');
+      const qr45Uri = document.getElementById('qr45Uri');
+      const qr99Uri = document.getElementById('qr99Uri');
+      const qrSaveMsg = document.getElementById('qrSaveMsg');
+
+      profiles.forEach(function (name, idx) {
+        const opt = document.createElement('option');
+        opt.value = String(idx + 1);
+        opt.textContent = name;
+        profileSelect.appendChild(opt);
+      });
+
+      for (let s = 1; s <= 20; s++) {
+        const opt = document.createElement('option');
+        opt.value = String(s);
+        opt.textContent = s <= 3 ? 'Slot ' + s + ' (Free)' : 'Slot ' + s + ' (Locked)';
+        slotSelect.appendChild(opt);
       }
 
-      function buildUri(upi, amount) {
+      function readSlotData() {
+        try {
+          return JSON.parse(localStorage.getItem(SLOT_STORE_KEY) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function writeSlotData(data) {
+        localStorage.setItem(SLOT_STORE_KEY, JSON.stringify(data));
+      }
+
+      function currentSlotKey() {
+        return 'p' + profileSelect.value + '_s' + slotSelect.value;
+      }
+
+      function loadSlotFields() {
+        const data = readSlotData();
+        const item = data[currentSlotKey()];
+        const pNum = profileSelect.value;
+        const sNum = slotSelect.value;
+        if (item) {
+          videoTitle.value = item.title || ('Creator ' + pNum + ' — Video ' + sNum);
+          videoLink.value = item.url || '';
+          videoStatus.textContent = 'Saved: ' + (item.sourceType || 'Custom');
+        } else {
+          videoTitle.value = 'Creator ' + pNum + ' — ' + (Number(sNum) <= 3 ? 'Free Video ' + sNum : 'Member Video ' + sNum);
+          videoLink.value = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+          videoStatus.textContent = 'Saved: URL / Default';
+        }
+      }
+
+      profileSelect.addEventListener('change', loadSlotFields);
+      slotSelect.addEventListener('change', loadSlotFields);
+
+      document.getElementById('saveVideoBtn').addEventListener('click', function () {
+        const data = readSlotData();
+        const file = videoFile.files && videoFile.files[0];
+        const title = videoTitle.value.trim() || ('Creator ' + profileSelect.value + ' — Slot ' + slotSelect.value);
+        const url = videoLink.value.trim();
+
+        data[currentSlotKey()] = {
+          title: title,
+          url: file ? file.name : url,
+          sourceType: file ? ('File (' + file.name + ')') : 'URL / Default'
+        };
+        writeSlotData(data);
+        videoStatus.textContent = 'Saved: ' + data[currentSlotKey()].sourceType;
+      });
+
+      document.getElementById('deleteVideoBtn').addEventListener('click', function () {
+        const data = readSlotData();
+        delete data[currentSlotKey()];
+        writeSlotData(data);
+        videoFile.value = '';
+        loadSlotFields();
+        videoStatus.textContent = 'Deleted: Slot reset to default';
+      });
+
+      function buildFixedUpiUri(upi, amount) {
         return 'upi://pay?pa=' + encodeURIComponent(upi) +
           '&pn=' + encodeURIComponent(PAYEE_NAME) +
           '&am=' + amount + '.00&cu=INR&tn=' + encodeURIComponent('Plan_' + amount);
       }
 
-      function drawQr(holderEl, uri, customImg) {
+      function renderQrBox(holder, uri, customImg) {
         if (customImg) {
-          holderEl.innerHTML = '<img alt="Custom QR" src="' + customImg + '" />';
+          holder.innerHTML = '<img alt="Custom QR" src="' + customImg + '" />';
           return;
         }
-        holderEl.innerHTML = '<canvas width="146" height="146"></canvas>';
-        const canvas = holderEl.querySelector('canvas');
-        const fallback = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=' + encodeURIComponent(uri);
+        holder.innerHTML = '<canvas width="136" height="136"></canvas>';
+        const canvas = holder.querySelector('canvas');
+        const fallbackUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=' + encodeURIComponent(uri);
 
         if (window.QRCode && typeof window.QRCode.toCanvas === 'function') {
-          window.QRCode.toCanvas(canvas, uri, { width: 146, margin: 1 }, function (err) {
-            if (err) holderEl.innerHTML = '<img alt="UPI QR" src="' + fallback + '" />';
+          window.QRCode.toCanvas(canvas, uri, { width: 136, margin: 1 }, function (err) {
+            if (err) holder.innerHTML = '<img alt="UPI QR" src="' + fallbackUrl + '" />';
           });
         } else {
-          holderEl.innerHTML = '<img alt="UPI QR" src="' + fallback + '" />';
+          holder.innerHTML = '<img alt="UPI QR" src="' + fallbackUrl + '" />';
         }
       }
 
-      function renderQrs() {
-        const upi = (upiInput.value || DEFAULT_UPI).trim();
-        const u45 = buildUri(upi, 45);
-        const u99 = buildUri(upi, 99);
+      function updateFixedQrs() {
+        const upi = (upiIdInput.value || DEFAULT_UPI).trim();
+        const u45 = buildFixedUpiUri(upi, 45);
+        const u99 = buildFixedUpiUri(upi, 99);
         const c45 = localStorage.getItem('ympc_qr45_img_v1');
         const c99 = localStorage.getItem('ympc_qr99_img_v1');
 
-        uri45El.textContent = u45;
-        uri99El.textContent = u99;
+        qr45Uri.textContent = u45;
+        qr99Uri.textContent = u99;
 
-        drawQr(holder45, u45, c45);
-        drawQr(holder99, u99, c99);
+        renderQrBox(qr45Holder, u45, c45);
+        renderQrBox(qr99Holder, u99, c99);
       }
 
-      function bindQrUpload(inputId, storageKey) {
-        document.getElementById(inputId).addEventListener('change', function (e) {
-          const file = e.target.files && e.target.files[0];
+      function attachCustomQr(inputEl, key) {
+        inputEl.addEventListener('change', function () {
+          const file = inputEl.files && inputEl.files[0];
           if (!file) return;
           const reader = new FileReader();
           reader.onload = function (ev) {
-            localStorage.setItem(storageKey, ev.target.result);
-            renderQrs();
-            showMessage('Custom QR image updated.');
+            localStorage.setItem(key, ev.target.result);
+            updateFixedQrs();
           };
           reader.readAsDataURL(file);
         });
       }
 
-      function getVideos() {
-        try {
-          return JSON.parse(localStorage.getItem(VID_KEY) || '[]');
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveVideos(list) {
-        localStorage.setItem(VID_KEY, JSON.stringify(list));
-      }
-
-      function renderVideos() {
-        const list = getVideos();
-        if (!list.length) {
-          vidListEl.innerHTML = '<div class="vid-meta" style="margin-top:10px;">Abhi koi video list mein add nahi hai.</div>';
-          return;
-        }
-        vidListEl.innerHTML = list.map(function (item, idx) {
-          return '<div class="vid-item">' +
-            '<div>' +
-              '<div class="vid-title">' + item.title + ' <span style="color:#fbbf24;">(' + item.tier + ')</span></div>' +
-              '<div class="vid-meta">' + item.profile + ' • ' + item.url + '</div>' +
-            '</div>' +
-            '<button class="btn-del" type="button" data-idx="' + idx + '">Delete</button>' +
-          '</div>';
-        }).join('');
-
-        vidListEl.querySelectorAll('.btn-del').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const index = Number(btn.getAttribute('data-idx'));
-            const updated = getVideos().filter(function (_, i) { return i !== index; });
-            saveVideos(updated);
-            renderVideos();
-            showMessage('Video deleted.');
-          });
-        });
-      }
-
       const savedUpi = localStorage.getItem('ympc_u4');
-      upiInput.value = savedUpi ? savedUpi.trim() : DEFAULT_UPI;
-      localStorage.setItem('ympc_u4', upiInput.value.trim());
+      if (savedUpi && savedUpi.trim() !== 'creator@upi') {
+        upiIdInput.value = savedUpi.trim();
+      } else {
+        upiIdInput.value = DEFAULT_UPI;
+        localStorage.setItem('ympc_u4', DEFAULT_UPI);
+      }
 
-      upiInput.addEventListener('input', renderQrs);
-      bindQrUpload('upload45', 'ympc_qr45_img_v1');
-      bindQrUpload('upload99', 'ympc_qr99_img_v1');
+      upiIdInput.addEventListener('input', updateFixedQrs);
+      attachCustomQr(document.getElementById('qr45File'), 'ympc_qr45_img_v1');
+      attachCustomQr(document.getElementById('qr99File'), 'ympc_qr99_img_v1');
 
-      document.getElementById('savePaymentBtn').addEventListener('click', function () {
-        const clean = (upiInput.value || DEFAULT_UPI).trim();
-        upiInput.value = clean;
-        localStorage.setItem('ympc_u4', clean);
-        renderQrs();
-        showMessage('Saved! UPI (' + clean + ') aur ₹45 / ₹99 fixed QRs save ho gaye hain.');
+      document.getElementById('saveQrBtn').addEventListener('click', function () {
+        const cleanUpi = (upiIdInput.value || DEFAULT_UPI).trim();
+        upiIdInput.value = cleanUpi;
+        localStorage.setItem('ympc_u4', cleanUpi);
+        updateFixedQrs();
+        qrSaveMsg.style.display = 'block';
+        qrSaveMsg.textContent = 'Saved! UPI (' + cleanUpi + ') aur ₹45 & ₹99 fixed QR codes save ho gaye.';
       });
 
-      document.getElementById('resetQrBtn').addEventListener('click', function () {
-        localStorage.removeItem('ympc_qr45_img_v1');
-        localStorage.removeItem('ympc_qr99_img_v1');
-        document.getElementById('upload45').value = '';
-        document.getElementById('upload99').value = '';
-        renderQrs();
-        showMessage('Custom QR images clear ho gayi hain. Auto ₹45 & ₹99 fixed QRs active hain.');
-      });
-
-      document.getElementById('addVidBtn').addEventListener('click', function () {
-        const profile = (document.getElementById('vidProfile').value || 'Puja bhabhi').trim();
-        const title = document.getElementById('vidTitle').value.trim();
-        const tier = document.getElementById('vidTier').value;
-        const url = document.getElementById('vidUrl').value.trim();
-
-        if (!title || !url) {
-          showMessage('Kripya Video Title aur Link dono bharein.');
-          return;
-        }
-
-        const list = getVideos();
-        list.unshift({ profile: profile, title: title, tier: tier, url: url });
-        saveVideos(list);
-        document.getElementById('vidTitle').value = '';
-        document.getElementById('vidUrl').value = '';
-        renderVideos();
-        showMessage('Video add ho gaya (' + tier + ').');
-      });
-
-      renderQrs();
-      renderVideos();
+      loadSlotFields();
+      updateFixedQrs();
     })();
   </script>
 </body>
