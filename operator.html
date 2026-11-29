@@ -12,8 +12,6 @@
     .sub { margin: 0 0 14px; font-size: 12px; color: #a1a1aa; }
     label { display: block; font-size: 12px; font-weight: 700; color: #d4d4d8; margin: 10px 0 5px; }
     .inp, .sel { width: 100%; padding: 10px 12px; border-radius: 12px; background: #0b0b11; border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 13px; }
-    .pass-row { display: flex; gap: 8px; align-items: center; }
-    .eye-btn { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: #1e1e2b; color: #f4f4f6; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
     .btn-red { background: #ff2e54; color: #fff; }
     .btn-del { background: #27151c; color: #ff6b86; border: 1px solid rgba(255,46,84,0.45); }
@@ -31,10 +29,7 @@
   <div id="authCard" class="box" style="max-width:380px;">
     <h1>Operator Login</h1>
     <p class="sub">Enter secret password to open console</p>
-    <div class="pass-row">
-      <input id="passInp" class="inp" type="password" autocomplete="off" placeholder="Enter PIN (524678)" />
-      <button id="togglePassBtn" class="eye-btn" type="button">Show</button>
-    </div>
+    <input id="passInp" class="inp" type="password" autocomplete="off" placeholder="Enter password" />
     <button id="loginBtn" class="btn btn-gold" type="button">Unlock</button>
     <div id="authMsg" style="font-size:12px;color:#ff6b86;margin-top:8px;"></div>
   </div>
@@ -64,13 +59,13 @@
     </div>
 
     <div class="sec-box">
-      <label>2. Select Video Slot (1–20 • Slots 1–3 Free, 4–20 Locked)</label>
+      <label>2. Select Video Slot (1–20 • Slots 1–3 Play, 4–20 Locked)</label>
       <select id="slotSel" class="sel"></select>
 
       <label>Video Title</label>
       <input id="vidTitle" class="inp" type="text" placeholder="Enter video title..." />
 
-      <label>Video Link (.mp4 / YouTube) OR Local File (Up to 1GB)</label>
+      <label>Video Link (.mp4 / YouTube) OR Local File</label>
       <input id="vidUrl" class="inp" type="text" placeholder="https://.../video.mp4 or https://youtu.be/..." />
       <input id="vidFile" type="file" accept="video/*" style="margin-top:8px;font-size:12px;color:#a1a1aa;width:100%;" />
 
@@ -99,7 +94,7 @@
 
     <a class="top-link" href="./index.html">← Open Main User Site</a>
     </div>
-    <script>
+      <script>
     (function () {
       const MAX_BYTES = 1024 * 1024 * 1024;
       const DB_NAME = 'ympc_media_db_v1';
@@ -121,6 +116,8 @@
       let qr99Custom = '';
       let stagedFile = null;
       let stagedAvatar = null;
+      let stagedQr45 = '';
+      let stagedQr99 = '';
 
       function defaultAvatarSvg(name) {
         const ch = String(name || 'C').trim().charAt(0).toUpperCase() || 'C';
@@ -128,13 +125,13 @@
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
-      function compressAvatar(file) {
+      function compressImage(file, maxSize) {
         return new Promise(function (resolve, reject) {
           const reader = new FileReader();
           reader.onload = function () {
             const img = new Image();
             img.onload = function () {
-              const size = 240;
+              const size = maxSize || 240;
               const canvas = document.createElement('canvas');
               canvas.width = size;
               canvas.height = size;
@@ -148,6 +145,15 @@
             img.onerror = reject;
             img.src = reader.result;
           };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function readFileDataUrl(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(reader.result); };
           reader.onerror = reject;
           reader.readAsDataURL(file);
         });
@@ -188,23 +194,17 @@
         });
       }
 
-      function makeThumb(text) {
-        const safe = String(text || '1080p Video').replace(/[<>&"]/g, '');
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">' + safe + '</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>';
-        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-      }
-
       function createDefaultSlotVideo(cIdx, slot) {
-        const isFree = slot < 3;
-        const tier = isFree ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
+        const isPlay = slot < 3;
+        const tier = isPlay ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
         const num = slot + 1;
-        const label = isFree ? ('Free Video ' + num) : ('Members Lock ' + num);
+        const label = isPlay ? ('Play ' + num) : ('Member Episode ' + num);
         return {
           id: 'c' + (cIdx + 1) + '-v' + num,
           cIdx: cIdx,
           title: 'Creator ' + (cIdx + 1) + ' — ' + label,
           tier: tier,
-          thumb: makeThumb(label + ' • 1080p'),
+          thumb: '',
           url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
           isLocal: false
         };
@@ -248,8 +248,7 @@
           if (qr99Custom) localStorage.setItem('ympc_qr99_img_v1', qr99Custom);
         } catch (e) {}
       }
-
-      function populateSelectors(keepIdx) {
+              function populateSelectors(keepIdx) {
         const cSel = document.getElementById('creatorSel');
         const prev = typeof keepIdx === 'number' ? keepIdx : (parseInt(cSel.value, 10) || 0);
         cSel.innerHTML = profiles.map(function (p, i) {
@@ -259,7 +258,7 @@
         const sSel = document.getElementById('slotSel');
         if (!sSel.options.length) {
           sSel.innerHTML = Array.from({ length: 20 }, function (_, i) {
-            return '<option value="' + i + '">Slot ' + (i + 1) + ' (' + (i < 3 ? 'Free' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP')) + ')</option>';
+            return '<option value="' + i + '">Slot ' + (i + 1) + ' (' + (i < 3 ? 'Play' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP')) + ')</option>';
           }).join('');
         }
         document.getElementById('upiInp').value = upiId || DEFAULT_UPI;
@@ -286,16 +285,18 @@
         stagedFile = null;
         document.getElementById('vidStatus').textContent = item && item.isLocal ? 'Saved: Local video in IndexedDB' : 'Saved: URL / Default';
       }
-            function handleLogin() {
+
+      function handleLogin() {
         const inp = document.getElementById('passInp');
         const msg = document.getElementById('authMsg');
         const raw = (inp.value || '').trim();
+        inp.value = '';
+        inp.type = 'password';
         if (!raw) {
-          msg.textContent = 'Please enter password 524678';
+          msg.textContent = 'Please enter password';
           return;
         }
         if (raw === OPERATOR_PIN) {
-          inp.value = '';
           msg.textContent = '';
           loadAllState();
           populateSelectors(0);
@@ -307,14 +308,6 @@
           msg.textContent = 'Invalid password';
         }
       }
-
-      document.getElementById('togglePassBtn').addEventListener('click', function () {
-        const inp = document.getElementById('passInp');
-        const btn = document.getElementById('togglePassBtn');
-        const isHidden = inp.type === 'password';
-        inp.type = isHidden ? 'text' : 'password';
-        btn.textContent = isHidden ? 'Hide' : 'Show';
-      });
 
       document.getElementById('loginBtn').addEventListener('click', handleLogin);
       document.getElementById('passInp').addEventListener('keydown', function (e) {
@@ -331,7 +324,7 @@
         const f = e.target.files && e.target.files[0];
         if (!f) { stagedAvatar = null; return; }
         try {
-          stagedAvatar = await compressAvatar(f);
+          stagedAvatar = await compressImage(f, 240);
           document.getElementById('avatarPreview').src = stagedAvatar;
           document.getElementById('profStatus').textContent = 'Photo ready — tap "Save Name & Photo"';
         } catch (err) {
@@ -369,7 +362,7 @@
         const f = e.target.files && e.target.files[0];
         if (!f) { stagedFile = null; return; }
         if (f.size > MAX_BYTES) {
-          alert('1GB limit exceed ho gayi.');
+          alert('Size limit exceed ho gayi.');
           e.target.value = '';
           stagedFile = null;
           return;
@@ -394,7 +387,16 @@
         }
 
         const tier = slotIdx < 3 ? 'free' : (slotIdx % 2 === 0 ? 'silver' : 'gold');
-        const nextItem = { id: id, cIdx: cIdx, title: title, tier: tier, thumb: makeThumb(title.slice(0, 22)), url: finalUrl, isLocal: isLocal };
+        const existing = videos.find(function (v) { return v.id === id; });
+        const nextItem = {
+          id: id,
+          cIdx: cIdx,
+          title: title,
+          tier: tier,
+          thumb: existing && existing.thumb ? existing.thumb : '',
+          url: finalUrl,
+          isLocal: isLocal
+        };
         const idx = videos.findIndex(function (v) { return v.id === id; });
         if (idx !== -1) videos[idx] = nextItem;
         else videos.push(nextItem);
@@ -409,50 +411,42 @@
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
         const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
         const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
-
         await deleteBlob(id);
-        const defaultItem = createDefaultSlotVideo(cIdx, slotIdx);
+        const fresh = createDefaultSlotVideo(cIdx, slotIdx);
         const idx = videos.findIndex(function (v) { return v.id === id; });
-        if (idx !== -1) videos[idx] = defaultItem;
-        else videos.push(defaultItem);
-
+        if (idx !== -1) videos[idx] = fresh;
         persistAllState();
-        document.getElementById('vidTitle').value = defaultItem.title;
-        document.getElementById('vidUrl').value = '';
-        document.getElementById('vidFile').value = '';
-        stagedFile = null;
-        document.getElementById('vidStatus').textContent = 'Deleted Slot ' + (slotIdx + 1) + ' (reset to default)!';
+        loadSlotDetails();
+        document.getElementById('vidStatus').textContent = 'Deleted video for Slot ' + (slotIdx + 1) + '!';
+      });
+
+      document.getElementById('qr45Inp').addEventListener('change', async function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) { stagedQr45 = ''; return; }
+        stagedQr45 = await readFileDataUrl(f);
+        document.getElementById('qrStatus').textContent = '₹45 QR ready — tap Save';
+      });
+
+      document.getElementById('qr99Inp').addEventListener('change', async function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) { stagedQr99 = ''; return; }
+        stagedQr99 = await readFileDataUrl(f);
+        document.getElementById('qrStatus').textContent = '₹99 QR ready — tap Save';
       });
 
       document.getElementById('saveQrBtn').addEventListener('click', function () {
-        const nextUpi = document.getElementById('upiInp').value.trim();
+        const nextUpi = (document.getElementById('upiInp').value || '').trim();
         upiId = nextUpi || DEFAULT_UPI;
+        if (stagedQr45) {
+          qr45Custom = stagedQr45;
+          stagedQr45 = '';
+        }
+        if (stagedQr99) {
+          qr99Custom = stagedQr99;
+          stagedQr99 = '';
+        }
         persistAllState();
-        document.getElementById('qrStatus').textContent = 'Saved UPI (' + upiId + ') & QR settings!';
-      });
-
-      document.getElementById('qr45Inp').addEventListener('change', function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = function () {
-          qr45Custom = String(r.result || '');
-          persistAllState();
-          document.getElementById('qrStatus').textContent = '₹45 Custom QR saved!';
-        };
-        r.readAsDataURL(f);
-      });
-
-      document.getElementById('qr99Inp').addEventListener('change', function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = function () {
-          qr99Custom = String(r.result || '');
-          persistAllState();
-          document.getElementById('qrStatus').textContent = '₹99 VIP Custom QR saved!';
-        };
-        r.readAsDataURL(f);
+        document.getElementById('qrStatus').textContent = 'Saved UPI (' + upiId + ') & QR codes!';
       });
     })();
   </script>
