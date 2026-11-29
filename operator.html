@@ -38,16 +38,15 @@
     <button id="loginBtn" class="btn btn-gold" type="button">Unlock</button>
     <div id="authMsg" style="font-size:12px;color:#ff6b86;margin-top:8px;"></div>
   </div>
-
-  <div id="panelCard" class="box" style="display:none;">
+    <div id="panelCard" class="box" style="display:none;">
     <h1>All Operator Panel</h1>
-    <p class="sub">Edit profiles, videos (Slots 1–20) & ₹45 / ₹99 QR codes</p>
+    <p class="sub">Edit profiles, videos (Slots 1–20) &amp; ₹45 / ₹99 QR codes</p>
 
     <label>1. Select Creator Profile (1–20)</label>
     <select id="creatorSel" class="sel"></select>
 
     <div class="sec-box">
-      <div style="font-size:13px;font-weight:800;color:#60a5fa;">Profile Name & Photo Settings</div>
+      <div style="font-size:13px;font-weight:800;color:#60a5fa;">Profile Name &amp; Photo Settings</div>
       <label>Creator Name</label>
       <input id="profNameInp" class="inp" type="text" placeholder="Enter creator name..." />
       <div class="prof-row">
@@ -58,7 +57,7 @@
         </div>
       </div>
       <div class="grid-2">
-        <button id="saveProfBtn" class="btn btn-blue" type="button">Save Name & Photo</button>
+        <button id="saveProfBtn" class="btn btn-blue" type="button">Save Name &amp; Photo</button>
         <button id="removePhotoBtn" class="btn btn-del" type="button">Remove Photo</button>
       </div>
       <div id="profStatus" class="status"></div>
@@ -81,9 +80,9 @@
     </div>
 
     <div class="sec-box">
-      <div style="font-size:13px;font-weight:800;color:#ffb800;">3. QR Code & UPI Settings (₹45 & ₹99)</div>
-      <label>UPI ID (Both ₹45 & ₹99)</label>
-      <input id="upiInp" class="inp" type="text" placeholder="yourname@upi" />
+      <div style="font-size:13px;font-weight:800;color:#ffb800;">3. QR Code &amp; UPI Settings (₹45 &amp; ₹99)</div>
+      <label>UPI ID (Both ₹45 &amp; ₹99)</label>
+      <input id="upiInp" class="inp" type="text" placeholder="puja6489@ptyes" />
       <div class="grid-2">
         <div>
           <label>₹45 Custom QR (Optional)</label>
@@ -94,23 +93,30 @@
           <input id="qr99Inp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
         </div>
       </div>
-      <button id="saveQrBtn" class="btn btn-gold" type="button">Save UPI & Both QR Codes</button>
+      <button id="saveQrBtn" class="btn btn-gold" type="button">Save UPI &amp; Both QR Codes</button>
       <div id="qrStatus" class="status"></div>
     </div>
 
     <a class="top-link" href="./index.html">← Open Main User Site</a>
-  </div>
-
-  <script>
+    </div>
+    <script>
     (function () {
       const MAX_BYTES = 1024 * 1024 * 1024;
       const DB_NAME = 'ympc_media_db_v1';
       const STORE_NAME = 'videos_store';
       const OPERATOR_PIN = '524678';
+      const DEFAULT_UPI = 'puja6489@ptyes';
 
-      let profiles = Array.from({ length: 20 }, (_, i) => ({ name: 'Creator ' + (i + 1), avatar: '' }));
+      const DEFAULT_NAMES = [
+        'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
+        'Creator 6', 'Creator 7', 'Creator 8', 'Creator 9', 'Creator 10',
+        'Creator 11', 'Creator 12', 'Creator 13', 'Creator 14', 'Creator 15',
+        'Creator 16', 'Creator 17', 'Creator 18', 'Creator 19', 'Creator 20'
+      ];
+
+      let profiles = DEFAULT_NAMES.map((name, i) => ({ name: name || ('Creator ' + (i + 1)), avatar: '' }));
       let videos = [];
-      let upiId = 'creator@upi';
+      let upiId = DEFAULT_UPI;
       let qr45Custom = '';
       let qr99Custom = '';
       let stagedFile = null;
@@ -218,11 +224,16 @@
         videos = buildDefaultVideos();
         try {
           const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
-          if (Array.isArray(sp) && sp.length === 20) profiles = sp;
+          if (Array.isArray(sp) && sp.length === 20) {
+            profiles = sp.map((p, i) => ({
+              name: (p && p.name) ? p.name : DEFAULT_NAMES[i],
+              avatar: (p && p.avatar) ? p.avatar : ''
+            }));
+          }
           const sv = JSON.parse(localStorage.getItem('ympc_v6') || 'null');
           if (Array.isArray(sv) && sv.length > 0) videos = sv;
-          const su = localStorage.getItem('ympc_u4');
-          if (su) upiId = su;
+          const su = (localStorage.getItem('ympc_u4') || '').trim();
+          upiId = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
           qr45Custom = localStorage.getItem('ympc_qr45_img_v1') || '';
           qr99Custom = localStorage.getItem('ympc_qr99_img_v1') || '';
         } catch (e) {}
@@ -232,7 +243,7 @@
         try {
           localStorage.setItem('ympc_p4', JSON.stringify(profiles));
           localStorage.setItem('ympc_v6', JSON.stringify(videos));
-          localStorage.setItem('ympc_u4', upiId);
+          localStorage.setItem('ympc_u4', upiId || DEFAULT_UPI);
           if (qr45Custom) localStorage.setItem('ympc_qr45_img_v1', qr45Custom);
           if (qr99Custom) localStorage.setItem('ympc_qr99_img_v1', qr99Custom);
         } catch (e) {}
@@ -251,13 +262,13 @@
             return '<option value="' + i + '">Slot ' + (i + 1) + ' (' + (i < 3 ? 'Free' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP')) + ')</option>';
           }).join('');
         }
-        document.getElementById('upiInp').value = upiId;
+        document.getElementById('upiInp').value = upiId || DEFAULT_UPI;
       }
 
       function loadProfileDetails() {
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const prof = profiles[cIdx] || { name: 'Creator ' + (cIdx + 1), avatar: '' };
-        document.getElementById('profNameInp').value = prof.name || ('Creator ' + (cIdx + 1));
+        const prof = profiles[cIdx] || { name: DEFAULT_NAMES[cIdx], avatar: '' };
+        document.getElementById('profNameInp').value = prof.name || DEFAULT_NAMES[cIdx];
         document.getElementById('avatarPreview').src = prof.avatar || defaultAvatarSvg(prof.name);
         document.getElementById('profPhotoInp').value = '';
         stagedAvatar = null;
@@ -275,7 +286,7 @@
         stagedFile = null;
         document.getElementById('vidStatus').textContent = item && item.isLocal ? 'Saved: Local video in IndexedDB' : 'Saved: URL / Default';
       }
-          function handleLogin() {
+            function handleLogin() {
         const inp = document.getElementById('passInp');
         const msg = document.getElementById('authMsg');
         const raw = (inp.value || '').trim();
@@ -330,7 +341,7 @@
 
       document.getElementById('saveProfBtn').addEventListener('click', function () {
         const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const newName = document.getElementById('profNameInp').value.trim() || ('Creator ' + (cIdx + 1));
+        const newName = document.getElementById('profNameInp').value.trim() || (DEFAULT_NAMES[cIdx] || ('Creator ' + (cIdx + 1)));
         profiles[cIdx].name = newName;
         if (stagedAvatar) {
           profiles[cIdx].avatar = stagedAvatar;
@@ -389,7 +400,9 @@
         else videos.push(nextItem);
 
         persistAllState();
-        document.getElementById('vidStatus').textContent = 'Saved Slot ' + (slotIdx + 1) + ' for ' + profiles[cIdx].name + '!';
+        document.getElementById('vidStatus').textContent = isLocal
+          ? ('Saved: Local video in IndexedDB (Slot ' + (slotIdx + 1) + ')')
+          : ('Saved Slot ' + (slotIdx + 1) + ' for ' + profiles[cIdx].name + '!');
       });
 
       document.getElementById('delVidBtn').addEventListener('click', async function () {
@@ -408,14 +421,25 @@
         document.getElementById('vidUrl').value = '';
         document.getElementById('vidFile').value = '';
         stagedFile = null;
-        document.getElementById('vidStatus').textContent = 'Deleted custom video & reset Slot ' + (slotIdx + 1) + ' for ' + profiles[cIdx].name + '!';
+        document.getElementById('vidStatus').textContent = 'Deleted Slot ' + (slotIdx + 1) + ' (reset to default)!';
+      });
+
+      document.getElementById('saveQrBtn').addEventListener('click', function () {
+        const nextUpi = document.getElementById('upiInp').value.trim();
+        upiId = nextUpi || DEFAULT_UPI;
+        persistAllState();
+        document.getElementById('qrStatus').textContent = 'Saved UPI (' + upiId + ') & QR settings!';
       });
 
       document.getElementById('qr45Inp').addEventListener('change', function (e) {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const r = new FileReader();
-        r.onload = function () { qr45Custom = r.result; };
+        r.onload = function () {
+          qr45Custom = String(r.result || '');
+          persistAllState();
+          document.getElementById('qrStatus').textContent = '₹45 Custom QR saved!';
+        };
         r.readAsDataURL(f);
       });
 
@@ -423,15 +447,12 @@
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const r = new FileReader();
-        r.onload = function () { qr99Custom = r.result; };
+        r.onload = function () {
+          qr99Custom = String(r.result || '');
+          persistAllState();
+          document.getElementById('qrStatus').textContent = '₹99 VIP Custom QR saved!';
+        };
         r.readAsDataURL(f);
-      });
-
-      document.getElementById('saveQrBtn').addEventListener('click', function () {
-        const u = document.getElementById('upiInp').value.trim();
-        if (u) upiId = u;
-        persistAllState();
-        document.getElementById('qrStatus').textContent = 'UPI & ₹45 / ₹99 QR codes saved!';
       });
     })();
   </script>
