@@ -168,48 +168,73 @@
       color: #fff; font-size: 13px;
     }
 
-    .yt-feed-list { display: flex; flex-direction: column; gap: 14px; }
+    /* YouTube jaisa card: upar photo/video thumbnail, neeche video details */
+    .yt-feed-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .yt-feed-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .yt-feed-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
     .yt-row-card {
-      display: grid; grid-template-columns: 156px 1fr; gap: 10px; align-items: start;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #101017;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 8px;
       cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    @media (max-width: 440px) {
-      .yt-row-card { grid-template-columns: 136px 1fr; }
+    .yt-row-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.2);
     }
+
     .yt-row-thumb {
-      position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px;
-      overflow: hidden; background: #000;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
     }
     .yt-row-thumb img, .yt-row-thumb video {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .locked-img, .locked-vid-bg {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      filter: blur(8px) brightness(0.55) saturate(1.3);
-      transform: scale(1.08);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: blur(5px) brightness(0.62) saturate(1.25);
+      transform: scale(1.06);
       pointer-events: none;
     }
     .lock-badge-overlay {
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle, rgba(9,9,13,0.15) 0%, rgba(9,9,13,0.75) 100%);
+      background: radial-gradient(circle, rgba(9,9,13,0.12) 0%, rgba(9,9,13,0.58) 100%);
       overflow: hidden; pointer-events: none;
     }
     .spin-lock-ring {
       position: relative; z-index: 2;
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 2.5px dashed #ffb800;
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 3px dashed #ffb800;
       background: rgba(9,9,13,0.45);
       display: flex; align-items: center; justify-content: center;
       font-size: 18px; color: #ffb800;
-      animation: spinRing 3.8s linear infinite;
-      box-shadow: 0 0 18px rgba(255,184,0,0.5);
-    }
-    .lock-sub-txt {
-      position: relative; z-index: 2;
-      margin-top: 4px; font-size: 10px; font-weight: 900;
-      color: #ffd15c; letter-spacing: 0.5px; text-transform: uppercase;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+      animation: spinRing 2.6s linear infinite;
+      box-shadow: 0 0 18px rgba(255,184,0,0.55);
     }
     .card-roaming-orb {
       position: absolute; width: 85px; height: 85px; border-radius: 50%;
@@ -231,7 +256,8 @@
       background: rgba(0,0,0,0.85); color: #fff; font-size: 11px; font-weight: 800;
       padding: 2px 6px; border-radius: 5px;
     }
-    .yt-row-title { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.3; }
+    .yt-row-meta { padding: 2px 4px 4px; }
+    .yt-row-title { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.32; }
     .yt-row-sub { font-size: 12px; color: #a1a1aa; margin-top: 3px; }
     .yt-row-tag { font-size: 12px; font-weight: 700; margin-top: 4px; display: inline-flex; align-items: center; gap: 5px; }
     .yt-row-tag.mem { color: #34d399; }
@@ -267,12 +293,12 @@
         <div class="brand-icon">▶</div>
         <div>
           <div class="brand-t1">YouTuber Membership Premium Collection</div>
-          <div class="brand-t2">1080p • 20 Profiles • Free / ₹45 / ₹99</div>
+          <div class="brand-t2">1080p • 20 Profiles • ₹45 / ₹99</div>
         </div>
       </div>
       <div class="top-actions">
         <button id="tierAllBtn" class="pill-btn active-red" type="button">All</button>
-        <button id="tierFreeBtn" class="pill-btn" type="button">Free</button>
+        <button id="tierFreeBtn" class="pill-btn" type="button">Standard</button>
         <button id="tierSilverBtn" class="pill-btn" type="button">🔒 ₹45</button>
         <button id="tierGoldBtn" class="pill-btn gold-outline" type="button">🔒 ₹99 VIP</button>
         <a class="pill-btn" href="./operator.html" style="text-decoration:none;color:#ffd15c;border-color:rgba(255,184,0,0.45);">⚙ Operator</a>
@@ -287,7 +313,7 @@
           <span>👥</span>
           <h1 class="panel-title">20 Creator Profiles</h1>
         </div>
-        <button id="openPlansBtn" class="pill-btn active-gold" type="button">Plans ₹0 / ₹45 / ₹99</button>
+        <button id="openPlansBtn" class="pill-btn active-gold" type="button">Plans ₹45 / ₹99</button>
       </div>
       <div id="grid20" class="grid-5x4"></div>
     </section>
@@ -295,7 +321,7 @@
     <section class="yt-channel-card">
       <div class="yt-top-banner">
         <span style="font-size:11px;font-weight:800;color:#ffd15c;letter-spacing:0.5px;">MEMBERSHIP CHANNEL</span>
-        <span id="ytSlotSummary" style="font-size:11px;font-weight:700;color:#e4e4e7;">3 Free • 17 Locked</span>
+        <span id="ytSlotSummary" style="font-size:11px;font-weight:700;color:#e4e4e7;">3 Standard • 17 Locked</span>
       </div>
       <div class="yt-ch-body">
         <div class="yt-ch-head">
@@ -323,17 +349,17 @@
 
         <div class="yt-chips-bar">
           <button class="yt-chip active" data-yt-chip="all" type="button">All (20)</button>
-          <button class="yt-chip" data-yt-chip="free" type="button">Free (3)</button>
+          <button class="yt-chip" data-yt-chip="free" type="button">Standard (3)</button>
           <button class="yt-chip" data-yt-chip="locked" type="button">Members Only (17)</button>
         </div>
       </div>
-            </section>
-                <section class="card-box">
+    </section>
+         <section class="card-box">
       <div class="search-grid">
         <input id="searchInp" class="inp" type="search" placeholder="Search 20 creators or 400 videos..." />
         <select id="slotFilterSel" class="sel">
-          <option value="all">All 20 Slots (3 Free + 17 Locked)</option>
-          <option value="free">Slots 1–3: Free Only</option>
+          <option value="all">All 20 Slots (3 Standard + 17 Locked)</option>
+          <option value="free">Slots 1–3: Standard Only</option>
           <option value="locked">Slots 4–20: Members Only</option>
           <option value="silver">₹45 Silver Slots</option>
           <option value="gold">₹99 VIP Slots</option>
@@ -425,16 +451,16 @@
       }
 
       function makeThumb(text) {
-        const safe = String(text || '1080p Video').replace(/[<>&"]/g, '');
+        const safe = String(text || '1080p Stream').replace(/[<>&"]/g, '');
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">' + safe + '</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>';
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
       function createDefaultSlotVideo(cIdx, slot) {
-        const isFree = slot < 3;
-        const tier = isFree ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
+        const isStandard = slot < 3;
+        const tier = isStandard ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
         const num = slot + 1;
-        const label = isFree ? ('Free Video ' + num) : ('Members Lock ' + num);
+        const label = isStandard ? ('Episode ' + num) : ('Member Episode ' + num);
         return {
           id: 'c' + (cIdx + 1) + '-v' + num,
           cIdx: cIdx,
@@ -513,7 +539,19 @@
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><rect width="220" height="220" fill="#ffffff"/><rect x="14" y="14" width="52" height="52" fill="#09090d"/><rect x="22" y="22" width="36" height="36" fill="#ffffff"/><rect x="28" y="28" width="24" height="24" fill="#09090d"/><rect x="154" y="14" width="52" height="52" fill="#09090d"/><rect x="162" y="22" width="36" height="36" fill="#ffffff"/><rect x="168" y="28" width="24" height="24" fill="#09090d"/><rect x="14" y="154" width="52" height="52" fill="#09090d"/><rect x="22" y="162" width="36" height="36" fill="#ffffff"/><rect x="28" y="168" width="24" height="24" fill="#09090d"/><rect x="86" y="86" width="48" height="48" rx="8" fill="#ff2e54"/><text x="110" y="114" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="bold" fill="#fff">₹' + amt + '</text><text x="110" y="208" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#09090d">' + label + ' • ' + (upiId || DEFAULT_UPI) + '</text></svg>';
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '#url=' + encodeURIComponent(upiUrl);
       }
-            function isItemUnlocked(item) {
+            function cleanLabel(txt) {
+        return String(txt || '')
+          .replace(/\b1\s*GB\s*HD\b/gi, '1080p')
+          .replace(/\b1\s*GB\b/gi, '')
+          .replace(/\bFree\s*Access\b/gi, '✓ Standard Access')
+          .replace(/\bFree\s*Video\b/gi, 'Episode')
+          .replace(/\bFREE\b/g, '1080p')
+          .replace(/\bfree\b/g, 'standard')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+
+      function isItemUnlocked(item) {
         if (!item || item.tier === 'free') return true;
         if (item.tier === 'silver') return unlockedSilver || unlockedGold;
         if (item.tier === 'gold') return unlockedGold;
@@ -524,13 +562,14 @@
         const grid = document.getElementById('grid20');
         grid.innerHTML = profiles.map((p, idx) => {
           const isSel = idx === activeCreatorIdx;
-          const avSrc = p.avatar || defaultAvatarSvg(p.name, idx);
+          const safeName = cleanLabel(p.name || DEFAULT_NAMES[idx]);
+          const avSrc = p.avatar || defaultAvatarSvg(safeName, idx);
           return `
             <button class="slot-card ${isSel ? 'selected' : ''}" data-cidx="${idx}" type="button">
               <div class="slot-av-box">
-                <img class="slot-av" src="${avSrc}" alt="${p.name}" />
+                <img class="slot-av" src="${avSrc}" alt="${safeName}" />
               </div>
-              <div class="slot-label">${p.name}</div>
+              <div class="slot-label">${safeName}</div>
             </button>
           `;
         }).join('');
@@ -547,18 +586,38 @@
 
       function renderChannelHeader() {
         const prof = profiles[activeCreatorIdx] || { name: DEFAULT_NAMES[activeCreatorIdx], avatar: '' };
-        const handle = '@' + String(prof.name || 'creator').toLowerCase().replace(/[^a-z0-9]/g, '') + (activeCreatorIdx + 1);
-        document.getElementById('ytChAv').src = prof.avatar || defaultAvatarSvg(prof.name, activeCreatorIdx);
-        document.getElementById('ytChName').textContent = prof.name || DEFAULT_NAMES[activeCreatorIdx];
+        const cleanName = cleanLabel(prof.name || DEFAULT_NAMES[activeCreatorIdx]);
+        const handle = '@' + String(cleanName || 'creator').toLowerCase().replace(/[^a-z0-9]/g, '') + (activeCreatorIdx + 1);
+        document.getElementById('ytChAv').src = prof.avatar || defaultAvatarSvg(cleanName, activeCreatorIdx);
+        document.getElementById('ytChName').textContent = cleanName;
         document.getElementById('ytChSubmeta').textContent = `${handle} • 75.3K subscribers • 20 videos`;
         document.getElementById('ytSlotSummary').textContent = (unlockedSilver || unlockedGold)
-          ? 'Unlocked • All 20 Slots Ready'
-          : '3 Free • 17 Locked';
+          ? 'Unlocked • All 20 Ready'
+          : '3 Standard • 17 Locked';
+      }
+
+      async function hydrateLockedVideoPreviews(list) {
+        for (const v of list) {
+          if (isItemUnlocked(v)) continue;
+          const bgVid = document.querySelector(`#videosGrid .yt-row-card[data-vid="${v.id}"] video.locked-vid-bg`);
+          if (!bgVid) continue;
+
+          const dbRec = await getBlobFromDb(v.id);
+          const src = (dbRec && dbRec.blob)
+            ? URL.createObjectURL(dbRec.blob)
+            : (v.url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4');
+
+          if (bgVid.src !== src) {
+            bgVid.src = src;
+            bgVid.play().catch(() => {});
+          }
+        }
       }
 
       function renderVideosFeed() {
         const feed = document.getElementById('videosGrid');
         const prof = profiles[activeCreatorIdx] || { name: DEFAULT_NAMES[activeCreatorIdx], avatar: '' };
+        const cleanProfName = cleanLabel(prof.name || DEFAULT_NAMES[activeCreatorIdx]);
         const q = (searchQuery || '').trim().toLowerCase();
 
         const list = videos.filter(v => {
@@ -573,7 +632,7 @@
           if (slotFilter === 'gold' && v.tier !== 'gold') return false;
 
           if (q) {
-            const hay = `${v.title} ${prof.name} ${v.tier}`.toLowerCase();
+            const hay = `${v.title} ${cleanProfName} ${v.tier}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -586,33 +645,35 @@
 
         feed.innerHTML = list.map((v, idx) => {
           const unlocked = isItemUnlocked(v);
-          const thumbSrc = prof.avatar || v.thumb || makeThumb(v.title);
-          const durTxt = v.isLocal ? '1GB HD' : (v.tier === 'free' ? 'FREE' : '1080p');
-          const lockLabel = v.tier === 'gold' ? '₹99 VIP LOCK' : '₹45 LOCK';
+          const safeTitle = cleanLabel(v.title);
+          const thumbSrc = v.thumb || prof.avatar || makeThumb(safeTitle);
+          const durTxt = '1080p';
 
           return `
             <div class="yt-row-card" data-vid="${v.id}" data-tier="${v.tier}">
               <div class="yt-row-thumb">
-                <img class="${unlocked ? '' : 'locked-img'}" src="${thumbSrc}" alt="${v.title}" />
-                ${unlocked ? '' : `
-                  <div class="lock-badge-overlay">
-                    <div class="card-roaming-orb"></div>
-                    <div class="spin-lock-ring">🔒</div>
-                    <div class="lock-sub-txt">${lockLabel}</div>
-                  </div>
-                `}
+                ${unlocked
+                  ? `<img src="${thumbSrc}" alt="${safeTitle}" />`
+                  : `<video class="locked-vid-bg" muted autoplay loop playsinline src="${v.url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'}"></video>
+                     <div class="lock-badge-overlay">
+                       <div class="card-roaming-orb"></div>
+                       <div class="spin-lock-ring">🔒</div>
+                     </div>`
+                }
                 <span class="yt-dur-badge">${durTxt}</span>
               </div>
-              <div>
-                <div class="yt-row-title">${v.title}</div>
-                <div class="yt-row-sub">${prof.name} • ${v.isLocal ? 'Local IndexedDB Video' : 'HD Stream'} • #${idx + 1}</div>
+              <div class="yt-row-meta">
+                <div class="yt-row-title">${safeTitle}</div>
+                <div class="yt-row-sub">${cleanProfName} • HD Stream • #${idx + 1}</div>
                 <div class="yt-row-tag ${unlocked ? 'mem' : 'pub'}">
-                  ${v.tier === 'free' ? '✓ Free Access' : (unlocked ? '✓ Unlocked Member Video' : '🔒 Members Only • Tap to Unlock')}
+                  ${v.tier === 'free' ? '✓ Standard Access' : (unlocked ? '✓ Unlocked Member Video' : '🔒 Members Only • Tap to Unlock')}
                 </div>
               </div>
             </div>
           `;
         }).join('');
+
+        hydrateLockedVideoPreviews(list);
 
         feed.querySelectorAll('.yt-row-card').forEach(card => {
           card.addEventListener('click', async () => {
@@ -633,7 +694,7 @@
         const modal = document.getElementById('playerModal');
         const stage = document.getElementById('plStage');
         const titleEl = document.getElementById('plTitle');
-        titleEl.textContent = item.title || 'Video Player';
+        titleEl.textContent = cleanLabel(item.title || 'Video Player');
         stage.innerHTML = '<div style="color:#a1a1aa;display:flex;align-items:center;justify-content:center;height:100%;font-size:13px;">Loading video...</div>';
         modal.classList.add('show');
 
