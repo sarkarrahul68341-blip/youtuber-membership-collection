@@ -298,7 +298,7 @@
       </div>
       <div class="top-actions">
         <button id="tierAllBtn" class="pill-btn active-red" type="button">All</button>
-        <button id="tierFreeBtn" class="pill-btn" type="button">Standard</button>
+        <button id="tierFreeBtn" class="pill-btn" type="button">Play</button>
         <button id="tierSilverBtn" class="pill-btn" type="button">🔒 ₹45</button>
         <button id="tierGoldBtn" class="pill-btn gold-outline" type="button">🔒 ₹99 VIP</button>
         <a class="pill-btn" href="./operator.html" style="text-decoration:none;color:#ffd15c;border-color:rgba(255,184,0,0.45);">⚙ Operator</a>
@@ -321,7 +321,7 @@
     <section class="yt-channel-card">
       <div class="yt-top-banner">
         <span style="font-size:11px;font-weight:800;color:#ffd15c;letter-spacing:0.5px;">MEMBERSHIP CHANNEL</span>
-        <span id="ytSlotSummary" style="font-size:11px;font-weight:700;color:#e4e4e7;">3 Standard • 17 Locked</span>
+        <span id="ytSlotSummary" style="font-size:11px;font-weight:700;color:#e4e4e7;">3 Play • 17 Locked</span>
       </div>
       <div class="yt-ch-body">
         <div class="yt-ch-head">
@@ -337,7 +337,7 @@
         <div class="yt-act-row">
           <button id="ytSubBtn" class="yt-sub-btn" type="button">Subscribe</button>
           <button id="ytJoinBtn" class="yt-join-btn" type="button">★ Join</button>
-          <button id="ytVideosQuickBtn" class="yt-join-btn" type="button">Videos</button>
+          <button id="ytVideosQuickBtn" class="yt-join-btn" type="button">Play</button>
         </div>
 
         <div class="yt-tabs-bar">
@@ -349,17 +349,17 @@
 
         <div class="yt-chips-bar">
           <button class="yt-chip active" data-yt-chip="all" type="button">All (20)</button>
-          <button class="yt-chip" data-yt-chip="free" type="button">Standard (3)</button>
+          <button class="yt-chip" data-yt-chip="free" type="button">Play (3)</button>
           <button class="yt-chip" data-yt-chip="locked" type="button">Members Only (17)</button>
         </div>
       </div>
     </section>
-         <section class="card-box">
+        <section class="card-box">
       <div class="search-grid">
         <input id="searchInp" class="inp" type="search" placeholder="Search 20 creators or 400 videos..." />
         <select id="slotFilterSel" class="sel">
-          <option value="all">All 20 Slots (3 Standard + 17 Locked)</option>
-          <option value="free">Slots 1–3: Standard Only</option>
+          <option value="all">All 20 Slots (3 Play + 17 Locked)</option>
+          <option value="free">Slots 1–3: Play Only</option>
           <option value="locked">Slots 4–20: Members Only</option>
           <option value="silver">₹45 Silver Slots</option>
           <option value="gold">₹99 VIP Slots</option>
@@ -451,22 +451,22 @@
       }
 
       function makeThumb(text) {
-        const safe = String(text || '1080p Stream').replace(/[<>&"]/g, '');
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">' + safe + '</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>';
+        const safe = String(text || 'Play').replace(/[<>&"]/g, '');
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">' + safe + '</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">Play • YouTube Memberships</text></svg>';
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
       function createDefaultSlotVideo(cIdx, slot) {
-        const isStandard = slot < 3;
-        const tier = isStandard ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
+        const isPlaySlot = slot < 3;
+        const tier = isPlaySlot ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
         const num = slot + 1;
-        const label = isStandard ? ('Episode ' + num) : ('Member Episode ' + num);
+        const label = isPlaySlot ? ('Play ' + num) : ('Member Episode ' + num);
         return {
           id: 'c' + (cIdx + 1) + '-v' + num,
           cIdx: cIdx,
           title: 'Creator ' + (cIdx + 1) + ' — ' + label,
           tier: tier,
-          thumb: makeThumb(label + ' • 1080p'),
+          thumb: makeThumb(label),
           url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
           isLocal: false
         };
@@ -539,14 +539,16 @@
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><rect width="220" height="220" fill="#ffffff"/><rect x="14" y="14" width="52" height="52" fill="#09090d"/><rect x="22" y="22" width="36" height="36" fill="#ffffff"/><rect x="28" y="28" width="24" height="24" fill="#09090d"/><rect x="154" y="14" width="52" height="52" fill="#09090d"/><rect x="162" y="22" width="36" height="36" fill="#ffffff"/><rect x="168" y="28" width="24" height="24" fill="#09090d"/><rect x="14" y="154" width="52" height="52" fill="#09090d"/><rect x="22" y="162" width="36" height="36" fill="#ffffff"/><rect x="28" y="168" width="24" height="24" fill="#09090d"/><rect x="86" y="86" width="48" height="48" rx="8" fill="#ff2e54"/><text x="110" y="114" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="bold" fill="#fff">₹' + amt + '</text><text x="110" y="208" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#09090d">' + label + ' • ' + (upiId || DEFAULT_UPI) + '</text></svg>';
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '#url=' + encodeURIComponent(upiUrl);
       }
-            function cleanLabel(txt) {
+            const GHOLA_DURATION_MS = 15000;
+
+      function cleanLabel(txt) {
         return String(txt || '')
-          .replace(/\b1\s*GB\s*HD\b/gi, '1080p')
-          .replace(/\b1\s*GB\b/gi, '')
-          .replace(/\bFree\s*Access\b/gi, '✓ Standard Access')
-          .replace(/\bFree\s*Video\b/gi, 'Episode')
-          .replace(/\bFREE\b/g, '1080p')
-          .replace(/\bfree\b/g, 'standard')
+          .replace(/\b1\s*GB\s*HD\b/gi, 'Play')
+          .replace(/\b1\s*GB\b/gi, 'Play')
+          .replace(/\bFree\s*Access\b/gi, '✓ Play')
+          .replace(/\bFree\s*Video\b/gi, 'Play')
+          .replace(/\bFREE\b/g, 'Play')
+          .replace(/\bfree\b/g, 'Play')
           .replace(/\s{2,}/g, ' ')
           .trim();
       }
@@ -556,6 +558,31 @@
         if (item.tier === 'silver') return unlockedSilver || unlockedGold;
         if (item.tier === 'gold') return unlockedGold;
         return false;
+      }
+
+      function start15SecGhola(card) {
+        if (!card) return;
+        const ring = card.querySelector('.spin-lock-ring');
+        const orb = card.querySelector('.card-roaming-orb');
+
+        if (ring) {
+          ring.style.display = 'flex';
+          ring.style.animation = 'spinRing 2.6s linear infinite';
+        }
+        if (orb) {
+          orb.style.display = 'block';
+          orb.style.animation = 'roamCard 4.5s ease-in-out infinite';
+        }
+
+        if (card._gholaTimer) clearTimeout(card._gholaTimer);
+        card._gholaTimer = setTimeout(() => {
+          if (ring) {
+            ring.style.animation = 'none';
+          }
+          if (orb) {
+            orb.style.display = 'none';
+          }
+        }, GHOLA_DURATION_MS);
       }
 
       function renderProfilesGrid() {
@@ -593,7 +620,7 @@
         document.getElementById('ytChSubmeta').textContent = `${handle} • 75.3K subscribers • 20 videos`;
         document.getElementById('ytSlotSummary').textContent = (unlockedSilver || unlockedGold)
           ? 'Unlocked • All 20 Ready'
-          : '3 Standard • 17 Locked';
+          : '3 Play • 17 Locked';
       }
 
       async function hydrateLockedVideoPreviews(list) {
@@ -647,7 +674,7 @@
           const unlocked = isItemUnlocked(v);
           const safeTitle = cleanLabel(v.title);
           const thumbSrc = v.thumb || prof.avatar || makeThumb(safeTitle);
-          const durTxt = '1080p';
+          const durTxt = 'Play';
 
           return `
             <div class="yt-row-card" data-vid="${v.id}" data-tier="${v.tier}">
@@ -664,9 +691,9 @@
               </div>
               <div class="yt-row-meta">
                 <div class="yt-row-title">${safeTitle}</div>
-                <div class="yt-row-sub">${cleanProfName} • HD Stream • #${idx + 1}</div>
+                <div class="yt-row-sub">${cleanProfName} • Play • #${idx + 1}</div>
                 <div class="yt-row-tag ${unlocked ? 'mem' : 'pub'}">
-                  ${v.tier === 'free' ? '✓ Standard Access' : (unlocked ? '✓ Unlocked Member Video' : '🔒 Members Only • Tap to Unlock')}
+                  ${v.tier === 'free' ? '✓ Play' : (unlocked ? '✓ Unlocked • Play' : '🔒 Members Only • Tap to Unlock')}
                 </div>
               </div>
             </div>
@@ -676,12 +703,18 @@
         hydrateLockedVideoPreviews(list);
 
         feed.querySelectorAll('.yt-row-card').forEach(card => {
+          const tier = card.getAttribute('data-tier');
+          if (tier === 'silver' || tier === 'gold') {
+            start15SecGhola(card);
+          }
+
           card.addEventListener('click', async () => {
             const vidId = card.getAttribute('data-vid');
             const item = videos.find(x => x.id === vidId);
             if (!item) return;
 
             if (!isItemUnlocked(item)) {
+              start15SecGhola(card);
               openPlanModal(item.tier === 'gold' ? 'gold' : 'silver');
               return;
             }
