@@ -211,6 +211,13 @@
       object-fit: cover;
       display: block;
     }
+    .card-live-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
     .locked-img, .locked-vid-bg {
       width: 100%;
       height: 100%;
@@ -444,6 +451,18 @@
       let unlockedSilver = false;
       let unlockedGold = false;
 
+      function stripForbiddenWords(txt) {
+        return String(txt || '')
+          .replace(/\b1\s*GB\s*HD\b/gi, 'Play')
+          .replace(/\b1\s*GB\b/gi, 'Play')
+          .replace(/\bFree\s*Video\b/gi, 'Play')
+          .replace(/\bFree\s*Access\b/gi, '✓ Play')
+          .replace(/\bFREE\b/g, 'Play')
+          .replace(/\bfree\b/g, 'Play')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+
       function defaultAvatarSvg(name, idx) {
         const bg = AVATAR_COLORS[idx % AVATAR_COLORS.length];
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#1b1c26"/><circle cx="60" cy="46" r="18" fill="' + bg + '"/><path d="M24 104c4-22 20-34 36-34s32 12 36 34" fill="' + bg + '"/></svg>';
@@ -451,7 +470,7 @@
       }
 
       function makeThumb(text) {
-        const safe = String(text || 'Play').replace(/[<>&"]/g, '');
+        const safe = stripForbiddenWords(text || 'Play').replace(/[<>&"]/g, '');
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">' + safe + '</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">Play • YouTube Memberships</text></svg>';
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
@@ -466,7 +485,7 @@
           cIdx: cIdx,
           title: 'Creator ' + (cIdx + 1) + ' — ' + label,
           tier: tier,
-          thumb: makeThumb(label),
+          thumb: '',
           url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
           isLocal: false
         };
@@ -512,12 +531,23 @@
           const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
           if (Array.isArray(sp) && sp.length === 20) {
             profiles = sp.map((p, i) => ({
-              name: (p && p.name) ? p.name : DEFAULT_NAMES[i],
+              name: (p && p.name) ? stripForbiddenWords(p.name) : DEFAULT_NAMES[i],
               avatar: (p && p.avatar) ? p.avatar : ''
             }));
           }
           const sv = JSON.parse(localStorage.getItem('ympc_v6') || 'null');
-          if (Array.isArray(sv) && sv.length > 0) videos = sv;
+          if (Array.isArray(sv) && sv.length > 0) {
+            videos = sv.map(item => {
+              const cleanedTitle = stripForbiddenWords(item.title || '');
+              const rawThumb = item.thumb || '';
+              const isOldFreeSvg = /Free%20Video|Free%20Access|Free%202/i.test(rawThumb);
+              return {
+                ...item,
+                title: cleanedTitle,
+                thumb: isOldFreeSvg ? '' : rawThumb
+              };
+            });
+          }
 
           const su = (localStorage.getItem('ympc_u4') || '').trim();
           upiId = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
@@ -540,17 +570,10 @@
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '#url=' + encodeURIComponent(upiUrl);
       }
             const GHOLA_DURATION_MS = 15000;
+      const FALLBACK_VIDEO_URL = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
 
       function cleanLabel(txt) {
-        return String(txt || '')
-          .replace(/\b1\s*GB\s*HD\b/gi, 'Play')
-          .replace(/\b1\s*GB\b/gi, 'Play')
-          .replace(/\bFree\s*Access\b/gi, '✓ Play')
-          .replace(/\bFree\s*Video\b/gi, 'Play')
-          .replace(/\bFREE\b/g, 'Play')
-          .replace(/\bfree\b/g, 'Play')
-          .replace(/\s{2,}/g, ' ')
-          .trim();
+        return stripForbiddenWords(txt);
       }
 
       function isItemUnlocked(item) {
@@ -623,20 +646,32 @@
           : '3 Play • 17 Locked';
       }
 
-      async function hydrateLockedVideoPreviews(list) {
+      async function hydrateVideoMedia(list) {
         for (const v of list) {
-          if (isItemUnlocked(v)) continue;
-          const bgVid = document.querySelector(`#videosGrid .yt-row-card[data-vid="${v.id}"] video.locked-vid-bg`);
-          if (!bgVid) continue;
+          const card = document.querySelector(`#videosGrid .yt-row-card[data-vid="${v.id}"]`);
+          if (!card) continue;
 
+          const unlocked = isItemUnlocked(v);
           const dbRec = await getBlobFromDb(v.id);
-          const src = (dbRec && dbRec.blob)
+          const videoSrc = (dbRec && dbRec.blob)
             ? URL.createObjectURL(dbRec.blob)
-            : (v.url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4');
+            : (v.url || FALLBACK_VIDEO_URL);
 
-          if (bgVid.src !== src) {
-            bgVid.src = src;
-            bgVid.play().catch(() => {});
+          if (!unlocked) {
+            const bgVid = card.querySelector('video.locked-vid-bg');
+            if (bgVid && bgVid.src !== videoSrc) {
+              bgVid.src = videoSrc;
+              bgVid.play().catch(() => {});
+            }
+          } else {
+            const hasCustomPhoto = typeof v.thumb === 'string' && v.thumb.trim() !== '' && !/Free%20Video|Free%20Access|Free%202/i.test(v.thumb);
+            const liveVid = card.querySelector('video.card-live-thumb');
+            if (!hasCustomPhoto && liveVid) {
+              if (liveVid.src !== videoSrc) {
+                liveVid.src = videoSrc;
+              }
+              liveVid.play().catch(() => {});
+            }
           }
         }
       }
@@ -673,21 +708,23 @@
         feed.innerHTML = list.map((v, idx) => {
           const unlocked = isItemUnlocked(v);
           const safeTitle = cleanLabel(v.title);
-          const thumbSrc = v.thumb || prof.avatar || makeThumb(safeTitle);
-          const durTxt = 'Play';
+          const hasCustomPhoto = typeof v.thumb === 'string' && v.thumb.trim() !== '' && !/Free%20Video|Free%20Access|Free%202/i.test(v.thumb);
+          const vidUrl = v.url || FALLBACK_VIDEO_URL;
 
           return `
             <div class="yt-row-card" data-vid="${v.id}" data-tier="${v.tier}">
               <div class="yt-row-thumb">
                 ${unlocked
-                  ? `<img src="${thumbSrc}" alt="${safeTitle}" />`
-                  : `<video class="locked-vid-bg" muted autoplay loop playsinline src="${v.url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'}"></video>
+                  ? (hasCustomPhoto
+                      ? `<img src="${v.thumb}" alt="${safeTitle}" />`
+                      : `<video class="card-live-thumb" muted autoplay loop playsinline src="${vidUrl}"></video>`)
+                  : `<video class="locked-vid-bg" muted autoplay loop playsinline src="${vidUrl}"></video>
                      <div class="lock-badge-overlay">
                        <div class="card-roaming-orb"></div>
                        <div class="spin-lock-ring">🔒</div>
                      </div>`
                 }
-                <span class="yt-dur-badge">${durTxt}</span>
+                <span class="yt-dur-badge">Play</span>
               </div>
               <div class="yt-row-meta">
                 <div class="yt-row-title">${safeTitle}</div>
@@ -700,7 +737,7 @@
           `;
         }).join('');
 
-        hydrateLockedVideoPreviews(list);
+        hydrateVideoMedia(list);
 
         feed.querySelectorAll('.yt-row-card').forEach(card => {
           const tier = card.getAttribute('data-tier');
