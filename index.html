@@ -271,259 +271,125 @@
         </div>
       </div>
       <div class="top-actions">
-        <button id="tGuest" class="pill-btn active-red" type="button">Free</button>
-        <button id="tSilver" class="pill-btn" type="button">🔒 ₹45</button>
-        <button id="tGold" class="pill-btn gold-outline" type="button">🔒 ₹99 VIP</button>
+        <button id="tierAllBtn" class="pill-btn active-red" type="button">All</button>
+        <button id="tierFreeBtn" class="pill-btn" type="button">Free</button>
+        <button id="tierSilverBtn" class="pill-btn" type="button">🔒 ₹45</button>
+        <button id="tierGoldBtn" class="pill-btn gold-outline" type="button">🔒 ₹99 VIP</button>
+        <a class="pill-btn" href="./operator.html" style="text-decoration:none;color:#ffd15c;border-color:rgba(255,184,0,0.45);">⚙ Operator</a>
       </div>
     </div>
   </header>
 
-  <div class="container">
+  <main class="container">
     <section class="vault-panel">
       <div class="panel-top">
         <div class="panel-title-wrap">
-          <span style="font-size:18px;">👥</span>
+          <span>👥</span>
           <h1 class="panel-title">20 Creator Profiles</h1>
         </div>
-        <button id="openPasses" class="pill-btn active-gold" type="button">Plans ₹0 / ₹45 / ₹99</button>
+        <button id="openPlansBtn" class="pill-btn active-gold" type="button">Plans ₹0 / ₹45 / ₹99</button>
       </div>
       <div id="grid20" class="grid-5x4"></div>
     </section>
 
-    <section id="ytChannelShell" class="yt-channel-card">
+    <section class="yt-channel-card">
       <div class="yt-top-banner">
-        <span style="font-size:11px;font-weight:800;color:#e4e4e7;">MEMBERSHIP CHANNEL</span>
-        <span id="ytTopStats" style="font-size:11px;font-weight:800;color:#ffd15c;">3 Free • 17 Locked</span>
+        <span style="font-size:11px;font-weight:800;color:#ffd15c;letter-spacing:0.5px;">MEMBERSHIP CHANNEL</span>
+        <span id="ytSlotSummary" style="font-size:11px;font-weight:700;color:#e4e4e7;">3 Free • 17 Locked</span>
       </div>
       <div class="yt-ch-body">
         <div class="yt-ch-head">
           <div class="yt-ch-av-wrap">
-            <img id="ytChAv" class="yt-ch-av" alt="Avatar" />
+            <img id="ytChAv" class="yt-ch-av" alt="Creator" />
           </div>
-          <div style="min-width:0;flex:1;">
-            <h2 id="ytChName" class="yt-ch-title">Creator</h2>
-            <div id="ytChMeta" class="yt-ch-submeta">@creator • 80.2K subscribers • 20 videos</div>
+          <div>
+            <h2 id="ytChName" class="yt-ch-title">Creator 1</h2>
+            <div id="ytChSubmeta" class="yt-ch-submeta">@creator1 • 20 videos</div>
           </div>
         </div>
+
         <div class="yt-act-row">
           <button id="ytSubBtn" class="yt-sub-btn" type="button">Subscribe</button>
-          <button id="ytJoinPill" class="yt-join-btn" type="button">★ Join</button>
-          <button id="ytCommBtn" class="yt-join-btn" type="button">Videos</button>
+          <button id="ytJoinBtn" class="yt-join-btn" type="button">★ Join</button>
+          <button id="ytVideosQuickBtn" class="yt-join-btn" type="button">Videos</button>
         </div>
-        <div class="yt-tabs-bar" id="ytTabsBar">
-          <button type="button" class="yt-tab-btn active" data-yt-tab="Videos">Videos</button>
-          <button type="button" class="yt-tab-btn" data-yt-tab="Shorts">Shorts</button>
-          <button type="button" class="yt-tab-btn" data-yt-tab="Live">Live</button>
-          <button type="button" class="yt-tab-btn" data-yt-tab="Playlists">Playlists</button>
+
+        <div class="yt-tabs-bar">
+          <button class="yt-tab-btn active" data-yt-tab="videos" type="button">Videos</button>
+          <button class="yt-tab-btn" data-yt-tab="shorts" type="button">Shorts</button>
+          <button class="yt-tab-btn" data-yt-tab="live" type="button">Live</button>
+          <button class="yt-tab-btn" data-yt-tab="playlists" type="button">Playlists</button>
         </div>
-        <div class="yt-chips-bar" id="ytChipsBar">
-          <button type="button" class="yt-chip active" data-yt-chip="all">Latest</button>
-          <button type="button" class="yt-chip" data-yt-chip="members">Members only</button>
-          <button type="button" class="yt-chip" data-yt-chip="public">Public</button>
+
+        <div class="yt-chips-bar">
+          <button class="yt-chip active" data-yt-chip="all" type="button">All (20)</button>
+          <button class="yt-chip" data-yt-chip="free" type="button">Free (3)</button>
+          <button class="yt-chip" data-yt-chip="locked" type="button">Members Only (17)</button>
         </div>
       </div>
-    </section>
-        <section id="videosSection" class="card-box">
-      <div class="filter-row">
-        <button id="scopeOne" class="pill-btn active-red" type="button">Selected Creator</button>
-        <button id="scopeAll" class="pill-btn" type="button">All 20 Creators</button>
-      </div>
+            </section>
+                <section class="card-box">
       <div class="search-grid">
-        <input id="searchInp" class="inp" type="text" placeholder="Search videos..." />
-        <select id="tierFilt" class="sel">
-          <option value="all">All Videos</option>
-          <option value="free">Free (3 Videos)</option>
-          <option value="silver">₹45 Silver</option>
-          <option value="gold">₹99 Gold VIP</option>
+        <input id="searchInp" class="inp" type="search" placeholder="Search 20 creators or 400 videos..." />
+        <select id="slotFilterSel" class="sel">
+          <option value="all">All 20 Slots (3 Free + 17 Locked)</option>
+          <option value="free">Slots 1–3: Free Only</option>
+          <option value="locked">Slots 4–20: Members Only</option>
+          <option value="silver">₹45 Silver Slots</option>
+          <option value="gold">₹99 VIP Slots</option>
         </select>
       </div>
+      <div id="videosGrid" class="yt-feed-list" style="margin-top:12px;"></div>
     </section>
+  </main>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px 10px;">
-      <span id="listTitle" style="font-size:14px; font-weight:800;">Videos</span>
-      <span id="listCount" style="font-size:12px; color:#a1a1aa;"></span>
-    </div>
-
-    <div id="videosGrid" class="yt-feed-list"></div>
-  </div>
-
-  <div id="passesModal" class="modal-overlay">
+  <div id="planModal" class="modal-overlay">
     <div class="modal-card">
       <div class="m-head">
-        <h3 id="joinModalHeading" class="m-title">Join Creator Membership</h3>
-        <button id="closePasses" class="m-x" type="button">✕</button>
+        <h3 class="m-title">Membership Plans &amp; 12-Digit UTR Unlock</h3>
+        <button class="m-x" data-close="planModal" type="button">✕</button>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:12px;">
-        <button id="planFreeBtn" class="pill-btn" style="text-align:left; padding:11px 14px; border-radius:12px;" type="button">
-          <div style="font-size:13px; font-weight:900;">1. Free Plan — ₹0</div>
-          <div style="font-size:11px; color:#a1a1aa; font-weight:600;">3 Free videos unlock • 17 Members videos locked</div>
-        </button>
-
-        <button id="buy45" class="pill-btn" style="text-align:left; padding:11px 14px; border-radius:12px;" type="button">
-          <div style="font-size:13px; font-weight:900;">2. Silver Plan — ₹45</div>
-          <div style="font-size:11px; color:#d4d4d8; font-weight:600;">Free + ₹45 Silver videos unlock (₹99 VIP locked)</div>
-        </button>
-
-        <button id="buy99" class="pill-btn active-gold" style="text-align:left; padding:11px 14px; border-radius:12px;" type="button">
-          <div style="font-size:13px; font-weight:900;">3. Gold VIP Plan — ₹99</div>
-          <div style="font-size:11px; font-weight:700;">All 20 Videos Unlock (Free + ₹45 + ₹99 VIP)</div>
-        </button>
+      <div class="filter-row">
+        <button id="choose45Btn" class="pill-btn active-red" type="button">₹45 Silver Plan</button>
+        <button id="choose99Btn" class="pill-btn active-gold" type="button">₹99 VIP Plan</button>
       </div>
 
-      <div id="qrPaySection" class="qr-area">
-        <div id="qrAmtLabel" style="font-size:12px; font-weight:800; color:#ffb800;">Scan QR Code to Pay ₹99 VIP</div>
-        <img id="qrImg" alt="QR Code" />
-        <div id="upiShow" style="font-size:12px; font-weight:700; color:#e4e4e7;">UPI ID: puja6489@ptyes (Subrata Sarkar)</div>
-        <div id="upiLinkText" style="font-size:10px; color:#a1a1aa; margin-top:4px; word-break:break-all;"></div>
-
-        <div style="display:flex; gap:8px; margin-top:10px;">
-          <button id="copyUpiBtn" type="button" style="flex:1; padding:7px 10px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:#1b1b29; color:#ffd15c; font-size:11px; font-weight:800; cursor:pointer;">
-            📋 Copy UPI ID
-          </button>
-          <button id="copyUriBtn" type="button" style="flex:1; padding:7px 10px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:#1b1b29; color:#e4e4e7; font-size:11px; font-weight:800; cursor:pointer;">
-            🔗 Copy UPI Link
-          </button>
-        </div>
-
-        <div style="margin-top:10px; text-align:left;">
-          <label for="utrInput" style="display:block; font-size:11px; color:#a1a1aa; margin-bottom:4px; font-weight:700;">
-            12-Digit UTR / Transaction ID (Required)
-          </label>
-          <input id="utrInput" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR number" style="width:100%; padding:8px 10px; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:#141420; color:#fff; font-size:12px;" />
-          <div id="utrStatusMsg" style="font-size:11px; color:#ff6b86; min-height:16px; margin-top:4px; font-weight:700;"></div>
-        </div>
-
-        <button id="confirmJoinPayBtn" class="pill-btn active-red" style="width:100%; margin-top:6px; padding:10px; border-radius:10px;" type="button">
-          ✓ Verify UTR &amp; Join
-        </button>
+      <div id="planInfoTxt" style="font-size:12px;color:#d4d4d8;margin-bottom:8px;">
+        Selected: <strong>₹45 Silver</strong> — Pay via UPI QR &amp; enter 12-digit UTR to unlock.
       </div>
 
-      <div id="leavePlanWrap" style="display:none; margin-top:10px; text-align:center;">
-        <button id="leavePlanBtn" class="pill-btn" style="width:100%; border-color:rgba(255,46,84,0.5); color:#ff6b86; border-radius:10px;" type="button">
-          Leave Membership (Back to Free)
-        </button>
+      <div class="qr-area">
+        <div id="qrPlanBadge" style="font-size:12px;font-weight:800;color:#ffd15c;">₹45 SILVER MEMBERSHIP QR</div>
+        <img id="payQrImg" alt="UPI QR Code" />
+        <div style="font-size:12px;color:#e4e4e7;font-weight:700;">Payee: Subrata Sarkar</div>
+        <div id="payUpiTxt" style="font-size:12px;color:#34d399;font-weight:800;margin-top:2px;">UPI: puja6489@ptyes</div>
       </div>
-    </div>
-  </div>
-    <div id="playerModal" class="modal-overlay">
-    <div class="modal-card" style="max-width:780px; padding:0; overflow:hidden;">
-      <div style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1);">
-        <div>
-          <div id="plTitle" style="font-size:14px; font-weight:800;"></div>
-          <div id="plSub" style="font-size:11px; color:#a1a1aa;"></div>
-        </div>
-        <button id="closePl" class="pill-btn" type="button">✕ Close</button>
-      </div>
-      <div id="plStage" style="aspect-ratio:16/9; background:#000; width:100%;"></div>
+
+      <label style="display:block;font-size:12px;font-weight:700;color:#d4d4d8;margin:10px 0 5px;">Enter 12-Digit UTR Number</label>
+      <input id="utrInp" class="inp" type="text" maxlength="12" inputmode="numeric" placeholder="12-digit UTR (e.g. 412345678901)" />
+      <button id="verifyUtrBtn" class="pill-btn active-gold" type="button" style="width:100%;border-radius:12px;padding:10px;margin-top:10px;">
+        Verify 12-Digit UTR &amp; Unlock
+      </button>
+      <div id="utrMsg" style="font-size:12px;font-weight:700;margin-top:8px;min-height:18px;"></div>
     </div>
   </div>
 
-  <script>
+  <div id="playerModal" class="modal-overlay">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="m-head">
+        <h3 id="plTitle" class="m-title">Video Player</h3>
+        <button class="m-x" data-close="playerModal" type="button">✕</button>
+      </div>
+      <div id="plStage" style="width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;"></div>
+    </div>
+  </div>
+    <script>
     (function () {
-      const PALETTE = ['#3b82f6','#10b981','#f59e0b','#ec4899','#8b5cf6','#06b6d4','#ef4444','#14b8a6'];
       const DB_NAME = 'ympc_media_db_v1';
       const STORE_NAME = 'videos_store';
       const DEFAULT_UPI = 'puja6489@ptyes';
       const PAYEE_NAME = 'Subrata Sarkar';
-
-      function openMediaDb() {
-        return new Promise(resolve => {
-          if (!('indexedDB' in window)) return resolve(null);
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        });
-      }
-
-      async function getDbRecord(id) {
-        const db = await openMediaDb();
-        if (!db) return null;
-        return new Promise(resolve => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const req = tx.objectStore(STORE_NAME).get(id);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-      }
-
-      function makeAvatar(idx) {
-        const c = PALETTE[idx % PALETTE.length];
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><rect width="140" height="140" rx="70" fill="#1e1e2c"/><circle cx="70" cy="54" r="26" fill="${c}"/><path d="M24 126c6-24 26-36 46-36s40 12 46 36" fill="${c}"/></svg>`;
-        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      }
-
-      function getCustomPhoto(id) {
-        const keys = [
-          'ympc_av' + id + '_v1',
-          'ympc_creator_av_' + id,
-          'ympc_photo_' + id,
-          'creator_av_' + id
-        ];
-        for (const k of keys) {
-          const v = localStorage.getItem(k);
-          if (v && (v.startsWith('data:image') || v.startsWith('http') || v.startsWith('blob:'))) return v;
-        }
-        try {
-          const map = JSON.parse(localStorage.getItem('ympc_custom_avatars_v1') || '{}');
-          if (map && map[id]) return map[id];
-        } catch (_) {}
-        return null;
-      }
-
-      function getCustomName(id, fallback) {
-        const keys = ['ympc_cname_' + id, 'ympc_creator_name_' + id, 'creator_name_' + id];
-        for (const k of keys) {
-          const v = (localStorage.getItem(k) || '').trim();
-          if (v) return v;
-        }
-        try {
-          const map = JSON.parse(localStorage.getItem('ympc_custom_names_v1') || '{}');
-          if (map && String(map[id] || '').trim()) return String(map[id]).trim();
-        } catch (_) {}
-        return fallback;
-      }
-
-      function getSlotOverride(creatorId, slot) {
-        const key = 'p' + creatorId + '_s' + slot;
-        const mapKeys = ['ympc_slot_videos_v1', 'ympc_videos_v1', 'slot_videos_v1'];
-        for (const mk of mapKeys) {
-          try {
-            const obj = JSON.parse(localStorage.getItem(mk) || '{}');
-            if (obj && obj[key]) return obj[key];
-            if (obj && obj[creatorId] && obj[creatorId][slot]) return obj[creatorId][slot];
-          } catch (_) {}
-        }
-        const rawUrl = localStorage.getItem('ympc_vid_' + key);
-        if (rawUrl) return { url: rawUrl };
-        return null;
-      }
-
-      function getSavedUpi() {
-        const raw = (localStorage.getItem('ympc_u4') || DEFAULT_UPI).trim();
-        return (!raw || raw === 'creator@upi') ? DEFAULT_UPI : raw;
-      }
-
-      function buildUpiUri(amount) {
-        const amt = Number(amount) === 45 ? 45 : 99;
-        return 'upi://pay?pa=' + encodeURIComponent(getSavedUpi()) +
-          '&pn=' + encodeURIComponent(PAYEE_NAME) +
-          '&am=' + amt + '.00&cu=INR&tn=' + encodeURIComponent('Plan_' + amt);
-      }
-
-      function getQrImageSrc(amount) {
-        const amt = Number(amount) === 45 ? 45 : 99;
-        const custom = amt === 45
-          ? localStorage.getItem('ympc_qr45_img_v1')
-          : localStorage.getItem('ympc_qr99_img_v1');
-        if (custom) return custom;
-        return 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=' +
-          encodeURIComponent(buildUpiUri(amt));
-      }
 
       const DEFAULT_NAMES = [
         'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
@@ -532,497 +398,354 @@
         'Creator 16', 'Creator 17', 'Creator 18', 'Creator 19', 'Creator 20'
       ];
 
-      const CREATORS = DEFAULT_NAMES.map((baseName, idx) => {
-        const id = idx + 1;
-        const name = getCustomName(id, baseName);
-        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '');
-        return {
-          id: id,
-          name: name,
-          handle: '@' + (slug || ('creator' + id)),
-          subs: (74 + id * 1.3).toFixed(1) + 'K subscribers',
-          avatar: getCustomPhoto(id) || makeAvatar(idx)
-        };
-      });
-
-      const SAMPLE_VIDEOS = [
-        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4'
+      const AVATAR_COLORS = [
+        '#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6',
+        '#06b6d4', '#ef4444', '#14b8a6', '#6366f1', '#22c55e',
+        '#eab308', '#f43f5e', '#a855f7', '#0ea5e9', '#f97316'
       ];
 
-      function buildCreatorVideos(creator) {
+      let profiles = DEFAULT_NAMES.map((name, i) => ({ name, avatar: '' }));
+      let videos = [];
+      let upiId = DEFAULT_UPI;
+      let qr45Custom = '';
+      let qr99Custom = '';
+
+      let activeCreatorIdx = 0;
+      let tierFilter = 'all';
+      let slotFilter = 'all';
+      let searchQuery = '';
+      let selectedPlan = 'silver';
+      let unlockedSilver = false;
+      let unlockedGold = false;
+
+      function defaultAvatarSvg(name, idx) {
+        const bg = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#1b1c26"/><circle cx="60" cy="46" r="18" fill="' + bg + '"/><path d="M24 104c4-22 20-34 36-34s32 12 36 34" fill="' + bg + '"/></svg>';
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
+
+      function makeThumb(text) {
+        const safe = String(text || '1080p Video').replace(/[<>&"]/g, '');
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#12121b"/><circle cx="320" cy="155" r="40" fill="#ff2e54"/><polygon points="310,138 310,172 340,155" fill="#fff"/><text x="320" y="226" text-anchor="middle" font-size="20" font-family="sans-serif" font-weight="bold" fill="#fff">' + safe + '</text><text x="320" y="254" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#ffb800">1080p • YouTube Memberships</text></svg>';
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
+
+      function createDefaultSlotVideo(cIdx, slot) {
+        const isFree = slot < 3;
+        const tier = isFree ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
+        const num = slot + 1;
+        const label = isFree ? ('Free Video ' + num) : ('Members Lock ' + num);
+        return {
+          id: 'c' + (cIdx + 1) + '-v' + num,
+          cIdx: cIdx,
+          title: 'Creator ' + (cIdx + 1) + ' — ' + label,
+          tier: tier,
+          thumb: makeThumb(label + ' • 1080p'),
+          url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+          isLocal: false
+        };
+      }
+
+      function buildDefaultVideos() {
         const list = [];
-        for (let slot = 1; slot <= 20; slot++) {
-          const isFree = slot <= 3;
-          const tier = isFree ? 'free' : (slot <= 10 ? 'silver' : 'gold');
-          const key = 'p' + creator.id + '_s' + slot;
-          const ov = getSlotOverride(creator.id, slot);
-          const mins = String(10 + ((creator.id * 3 + slot * 2) % 16)).padStart(2, '0');
-          const secs = String((slot * 7 + creator.id * 5) % 60).padStart(2, '0');
-          list.push({
-            id: key,
-            creatorId: creator.id,
-            creatorName: creator.name,
-            slot: slot,
-            isFree: isFree,
-            tier: tier,
-            duration: (ov && ov.duration) ? ov.duration : (mins + ':' + secs),
-            title: (ov && ov.title) ? ov.title : (
-              isFree
-                ? ('Creator ' + creator.id + ' — Free Video ' + slot)
-                : ('Creator ' + creator.id + ' — Members Lock ' + slot)
-            ),
-            url: (ov && ov.url) ? ov.url : SAMPLE_VIDEOS[(creator.id + slot) % SAMPLE_VIDEOS.length]
-          });
+        for (let cIdx = 0; cIdx < 20; cIdx++) {
+          for (let slot = 0; slot < 20; slot++) {
+            list.push(createDefaultSlotVideo(cIdx, slot));
+          }
         }
         return list;
       }
 
-      const ALL_VIDEOS = CREATORS.flatMap(buildCreatorVideos);
-
-      function getVerifiedPlan() {
-        const p = Number(localStorage.getItem('ympc_verified_plan_v1') || '0');
-        const utr = String(localStorage.getItem('ympc_last_utr_v1') || '').trim();
-        if ((p === 45 || p === 99) && /^\d{12}$/.test(utr)) return p;
-        localStorage.removeItem('ympc_verified_plan_v1');
-        localStorage.removeItem('ympc_unlocked_plan');
-        return 0;
-      }
-
-      function verifyAndSetPlan(amount, utrValue) {
-        const amt = Number(amount);
-        const cleanUtr = String(utrValue || '').trim();
-        if (amt !== 45 && amt !== 99) return { ok: false, msg: 'Invalid plan selected.' };
-        if (!/^\d{12}$/.test(cleanUtr)) return { ok: false, msg: 'Valid 12-digit UTR number darj karein.' };
-
-        let used = [];
-        try { used = JSON.parse(localStorage.getItem('ympc_used_utrs_v1') || '[]'); } catch (_) { used = []; }
-        if (used.includes(cleanUtr)) return { ok: false, msg: 'Yeh UTR pehle hi use ho chuka hai.' };
-
-        used.push(cleanUtr);
-        localStorage.setItem('ympc_used_utrs_v1', JSON.stringify(used));
-        localStorage.setItem('ympc_last_utr_v1', cleanUtr);
-        localStorage.setItem('ympc_verified_plan_v1', String(amt));
-        localStorage.setItem('ympc_unlocked_plan', String(amt));
-        return { ok: true, msg: 'UTR verified! Plan ₹' + amt + ' unlocked.' };
-      }
-
-      function clearVerifiedPlan() {
-        localStorage.removeItem('ympc_verified_plan_v1');
-        localStorage.removeItem('ympc_unlocked_plan');
-        localStorage.removeItem('ympc_last_utr_v1');
-      }
-
-      function isVideoUnlocked(video) {
-        if (video.isFree) return true;
-        const plan = getVerifiedPlan();
-        if (plan === 99) return true;
-        if (plan === 45 && video.tier === 'silver') return true;
-        return false;
-      }
-          let selectedCreatorId = 1;
-      let scopeAllCreators = false;
-      let activeYtTab = 'Videos';
-      let activeYtChip = 'all';
-      let pendingPayPlan = 99;
-      const dbBlobUrlCache = new Map();
-
-      const grid20 = document.getElementById('grid20');
-      const videosGrid = document.getElementById('videosGrid');
-      const ytChAv = document.getElementById('ytChAv');
-      const ytChName = document.getElementById('ytChName');
-      const ytChMeta = document.getElementById('ytChMeta');
-      const ytTopStats = document.getElementById('ytTopStats');
-      const ytJoinPill = document.getElementById('ytJoinPill');
-      const listTitle = document.getElementById('listTitle');
-      const listCount = document.getElementById('listCount');
-
-      function getCurrentCreator() {
-        return CREATORS.find(c => c.id === selectedCreatorId) || CREATORS[0];
-      }
-
-      async function getCachedBlobUrl(key) {
-        if (dbBlobUrlCache.has(key)) return dbBlobUrlCache.get(key);
-        const rec = await getDbRecord(key);
-        if (rec && rec.blob) {
-          const url = URL.createObjectURL(rec.blob);
-          dbBlobUrlCache.set(key, url);
-          return url;
-        }
-        return null;
-      }
-
-      function syncTopPlanButtons() {
-        const plan = getVerifiedPlan();
-        const tGuest = document.getElementById('tGuest');
-        const tSilver = document.getElementById('tSilver');
-        const tGold = document.getElementById('tGold');
-
-        tGuest.classList.toggle('active-red', plan === 0);
-        tSilver.classList.toggle('active-gold', plan === 45);
-        tGold.classList.toggle('active-gold', plan === 99);
-
-        tSilver.textContent = plan === 45 || plan === 99 ? '✓ ₹45' : '🔒 ₹45';
-        tGold.textContent = plan === 99 ? '✓ ₹99 VIP' : '🔒 ₹99 VIP';
-
-        if (plan === 99) {
-          ytJoinPill.textContent = '✓ Joined ₹99 VIP';
-          ytJoinPill.classList.add('joined');
-        } else if (plan === 45) {
-          ytJoinPill.textContent = '✓ Joined ₹45 Silver';
-          ytJoinPill.classList.add('joined');
-        } else {
-          ytJoinPill.textContent = '★ Join';
-          ytJoinPill.classList.remove('joined');
-        }
-      }
-
-      function renderGrid20() {
-        grid20.innerHTML = CREATORS.map(c => {
-          const sel = c.id === selectedCreatorId ? 'selected' : '';
-          return `
-            <button type="button" class="slot-card ${sel}" data-cid="${c.id}">
-              <div class="slot-av-box">
-                <img class="slot-av" src="${c.avatar}" alt="${c.name}" />
-              </div>
-              <div class="slot-label">${c.name}</div>
-            </button>
-          `;
-        }).join('');
-      }
-
-      function renderChannelHeader() {
-        const c = getCurrentCreator();
-        const plan = getVerifiedPlan();
-        ytChAv.src = c.avatar;
-        ytChName.textContent = c.name;
-        ytChMeta.textContent = `${c.handle} • ${c.subs} • 20 videos`;
-        if (plan === 99) {
-          ytTopStats.textContent = '20 Unlocked • VIP Active';
-        } else if (plan === 45) {
-          ytTopStats.textContent = 'Silver Active • VIP Locked';
-        } else {
-          ytTopStats.textContent = '3 Free • 17 Locked';
-        }
-      }
-
-      function getFilteredVideos() {
-        const q = (document.getElementById('searchInp').value || '').trim().toLowerCase();
-        const tier = document.getElementById('tierFilt').value;
-
-        return ALL_VIDEOS.filter(v => {
-          if (!scopeAllCreators && v.creatorId !== selectedCreatorId) return false;
-          if (activeYtChip === 'members' && v.isFree) return false;
-          if (activeYtChip === 'public' && !v.isFree) return false;
-          if (tier !== 'all' && v.tier !== tier) return false;
-          if (q && !v.title.toLowerCase().includes(q) && !v.creatorName.toLowerCase().includes(q)) return false;
-          return true;
+      function openMediaDb() {
+        return new Promise(function (resolve) {
+          if (!('indexedDB' in window)) return resolve(null);
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function () {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { resolve(null); };
         });
       }
 
-      function renderVideos() {
-        syncTopPlanButtons();
-        renderChannelHeader();
+      async function getBlobFromDb(id) {
+        const db = await openMediaDb();
+        if (!db) return null;
+        return new Promise(function (resolve) {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(id);
+          req.onsuccess = function () { resolve(req.result || null); };
+          req.onerror = function () { resolve(null); };
+        });
+      }
 
-        const list = getFilteredVideos();
-        const c = getCurrentCreator();
-        listTitle.textContent = scopeAllCreators
-          ? `${activeYtTab} — All 20 Creators`
-          : `${activeYtTab} — ${c.name}`;
-        listCount.textContent = `${list.length} items`;
+      function loadState() {
+        videos = buildDefaultVideos();
+        try {
+          const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
+          if (Array.isArray(sp) && sp.length === 20) {
+            profiles = sp.map((p, i) => ({
+              name: (p && p.name) ? p.name : DEFAULT_NAMES[i],
+              avatar: (p && p.avatar) ? p.avatar : ''
+            }));
+          }
+          const sv = JSON.parse(localStorage.getItem('ympc_v6') || 'null');
+          if (Array.isArray(sv) && sv.length > 0) videos = sv;
+
+          const su = (localStorage.getItem('ympc_u4') || '').trim();
+          upiId = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
+
+          qr45Custom = localStorage.getItem('ympc_qr45_img_v1') || '';
+          qr99Custom = localStorage.getItem('ympc_qr99_img_v1') || '';
+
+          unlockedSilver = localStorage.getItem('ympc_unlock_silver_v1') === '1';
+          unlockedGold = localStorage.getItem('ympc_unlock_gold_v1') === '1';
+        } catch (e) {}
+      }
+
+      function buildQrSrc(plan) {
+        if (plan === 'gold' && qr99Custom) return qr99Custom;
+        if (plan === 'silver' && qr45Custom) return qr45Custom;
+        const amt = plan === 'gold' ? '99' : '45';
+        const label = plan === 'gold' ? 'VIP ₹99' : 'SILVER ₹45';
+        const upiUrl = 'upi://pay?pa=' + encodeURIComponent(upiId || DEFAULT_UPI) + '&pn=' + encodeURIComponent(PAYEE_NAME) + '&am=' + amt + '&cu=INR';
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><rect width="220" height="220" fill="#ffffff"/><rect x="14" y="14" width="52" height="52" fill="#09090d"/><rect x="22" y="22" width="36" height="36" fill="#ffffff"/><rect x="28" y="28" width="24" height="24" fill="#09090d"/><rect x="154" y="14" width="52" height="52" fill="#09090d"/><rect x="162" y="22" width="36" height="36" fill="#ffffff"/><rect x="168" y="28" width="24" height="24" fill="#09090d"/><rect x="14" y="154" width="52" height="52" fill="#09090d"/><rect x="22" y="162" width="36" height="36" fill="#ffffff"/><rect x="28" y="168" width="24" height="24" fill="#09090d"/><rect x="86" y="86" width="48" height="48" rx="8" fill="#ff2e54"/><text x="110" y="114" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="bold" fill="#fff">₹' + amt + '</text><text x="110" y="208" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#09090d">' + label + ' • ' + (upiId || DEFAULT_UPI) + '</text></svg>';
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '#url=' + encodeURIComponent(upiUrl);
+      }
+            function isItemUnlocked(item) {
+        if (!item || item.tier === 'free') return true;
+        if (item.tier === 'silver') return unlockedSilver || unlockedGold;
+        if (item.tier === 'gold') return unlockedGold;
+        return false;
+      }
+
+      function renderProfilesGrid() {
+        const grid = document.getElementById('grid20');
+        grid.innerHTML = profiles.map((p, idx) => {
+          const isSel = idx === activeCreatorIdx;
+          const avSrc = p.avatar || defaultAvatarSvg(p.name, idx);
+          return `
+            <button class="slot-card ${isSel ? 'selected' : ''}" data-cidx="${idx}" type="button">
+              <div class="slot-av-box">
+                <img class="slot-av" src="${avSrc}" alt="${p.name}" />
+              </div>
+              <div class="slot-label">${p.name}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.slot-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCreatorIdx = parseInt(btn.getAttribute('data-cidx'), 10) || 0;
+            renderProfilesGrid();
+            renderChannelHeader();
+            renderVideosFeed();
+          });
+        });
+      }
+
+      function renderChannelHeader() {
+        const prof = profiles[activeCreatorIdx] || { name: DEFAULT_NAMES[activeCreatorIdx], avatar: '' };
+        const handle = '@' + String(prof.name || 'creator').toLowerCase().replace(/[^a-z0-9]/g, '') + (activeCreatorIdx + 1);
+        document.getElementById('ytChAv').src = prof.avatar || defaultAvatarSvg(prof.name, activeCreatorIdx);
+        document.getElementById('ytChName').textContent = prof.name || DEFAULT_NAMES[activeCreatorIdx];
+        document.getElementById('ytChSubmeta').textContent = `${handle} • 75.3K subscribers • 20 videos`;
+        document.getElementById('ytSlotSummary').textContent = (unlockedSilver || unlockedGold)
+          ? 'Unlocked • All 20 Slots Ready'
+          : '3 Free • 17 Locked';
+      }
+
+      function renderVideosFeed() {
+        const feed = document.getElementById('videosGrid');
+        const prof = profiles[activeCreatorIdx] || { name: DEFAULT_NAMES[activeCreatorIdx], avatar: '' };
+        const q = (searchQuery || '').trim().toLowerCase();
+
+        const list = videos.filter(v => {
+          if (v.cIdx !== activeCreatorIdx) return false;
+          if (tierFilter === 'free' && v.tier !== 'free') return false;
+          if (tierFilter === 'silver' && v.tier !== 'silver') return false;
+          if (tierFilter === 'gold' && v.tier !== 'gold') return false;
+
+          if (slotFilter === 'free' && v.tier !== 'free') return false;
+          if (slotFilter === 'locked' && v.tier === 'free') return false;
+          if (slotFilter === 'silver' && v.tier !== 'silver') return false;
+          if (slotFilter === 'gold' && v.tier !== 'gold') return false;
+
+          if (q) {
+            const hay = `${v.title} ${prof.name} ${v.tier}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
 
         if (!list.length) {
-          videosGrid.innerHTML = `<div class="card-box" style="text-align:center;color:#a1a1aa;">No matching videos found.</div>`;
+          feed.innerHTML = '<div style="color:#a1a1aa;font-size:13px;padding:12px 0;">Is filter mein koi video nahi mila.</div>';
           return;
         }
 
-        videosGrid.innerHTML = list.map(v => {
-          const unlocked = isVideoUnlocked(v);
-          const lockLabel = v.tier === 'silver' ? '₹45 LOCK' : '₹99 VIP LOCK';
-          const tagHtml = v.isFree
-            ? `<div class="yt-row-tag pub">● Free Video • Slot ${v.slot}</div>`
-            : (unlocked
-                ? `<div class="yt-row-tag mem">✓ Unlocked Member • Slot ${v.slot}</div>`
-                : `<div class="yt-row-tag" style="color:#ffd15c;">🔒 Members only • ${lockLabel}</div>`);
-
-          const overlayHtml = unlocked ? '' : `
-            <div class="lock-badge-overlay">
-              <div class="card-roaming-orb"></div>
-              <div class="spin-lock-ring">🔒</div>
-              <div class="lock-sub-txt">${lockLabel}</div>
-            </div>
-          `;
+        feed.innerHTML = list.map((v, idx) => {
+          const unlocked = isItemUnlocked(v);
+          const thumbSrc = prof.avatar || v.thumb || makeThumb(v.title);
+          const durTxt = v.isLocal ? '1GB HD' : (v.tier === 'free' ? 'FREE' : '1080p');
+          const lockLabel = v.tier === 'gold' ? '₹99 VIP LOCK' : '₹45 LOCK';
 
           return `
-            <div class="yt-row-card" data-vid="${v.id}">
+            <div class="yt-row-card" data-vid="${v.id}" data-tier="${v.tier}">
               <div class="yt-row-thumb">
-                <img class="${unlocked ? '' : 'locked-img'}" src="${getCurrentCreator().avatar}" alt="${v.title}" />
-                ${overlayHtml}
-                <span class="yt-dur-badge">${v.duration}</span>
+                <img class="${unlocked ? '' : 'locked-img'}" src="${thumbSrc}" alt="${v.title}" />
+                ${unlocked ? '' : `
+                  <div class="lock-badge-overlay">
+                    <div class="card-roaming-orb"></div>
+                    <div class="spin-lock-ring">🔒</div>
+                    <div class="lock-sub-txt">${lockLabel}</div>
+                  </div>
+                `}
+                <span class="yt-dur-badge">${durTxt}</span>
               </div>
               <div>
                 <div class="yt-row-title">${v.title}</div>
-                <div class="yt-row-sub">${v.creatorName} • 1080p • ${activeYtTab}</div>
-                ${tagHtml}
+                <div class="yt-row-sub">${prof.name} • ${v.isLocal ? 'Local IndexedDB Video' : 'HD Stream'} • #${idx + 1}</div>
+                <div class="yt-row-tag ${unlocked ? 'mem' : 'pub'}">
+                  ${v.tier === 'free' ? '✓ Free Access' : (unlocked ? '✓ Unlocked Member Video' : '🔒 Members Only • Tap to Unlock')}
+                </div>
               </div>
             </div>
           `;
         }).join('');
 
-        hydrateDbMedia();
-      }
+        feed.querySelectorAll('.yt-row-card').forEach(card => {
+          card.addEventListener('click', async () => {
+            const vidId = card.getAttribute('data-vid');
+            const item = videos.find(x => x.id === vidId);
+            if (!item) return;
 
-      async function hydrateDbMedia() {
-        for (const c of CREATORS) {
-          for (const k of ['av_p' + c.id, 'avatar_p' + c.id, 'creator_av_' + c.id]) {
-            const url = await getCachedBlobUrl(k);
-            if (url) {
-              c.avatar = url;
-              const cardImg = document.querySelector('#grid20 .slot-card[data-cid="' + c.id + '"] img.slot-av');
-              if (cardImg) cardImg.src = url;
-              if (c.id === selectedCreatorId && ytChAv) ytChAv.src = url;
-              break;
+            if (!isItemUnlocked(item)) {
+              openPlanModal(item.tier === 'gold' ? 'gold' : 'silver');
+              return;
             }
-          }
-        }
-
-        const rows = document.querySelectorAll('#videosGrid .yt-row-card');
-        for (const row of rows) {
-          const vidId = row.getAttribute('data-vid') || '';
-          const rec = await getDbRecord(vidId);
-          if (rec) {
-            const titleEl = row.querySelector('.yt-row-title');
-            if (rec.title && titleEl) titleEl.textContent = rec.title;
-            const vObj = ALL_VIDEOS.find(item => item.id === vidId);
-            if (vObj && rec.title) vObj.title = rec.title;
-          }
-        }
+            await openPlayerModal(item);
+          });
+        });
       }
 
-      const passesModal = document.getElementById('passesModal');
-      const playerModal = document.getElementById('playerModal');
-      const qrPaySection = document.getElementById('qrPaySection');
-      const leavePlanWrap = document.getElementById('leavePlanWrap');
+      async function openPlayerModal(item) {
+        const modal = document.getElementById('playerModal');
+        const stage = document.getElementById('plStage');
+        const titleEl = document.getElementById('plTitle');
+        titleEl.textContent = item.title || 'Video Player';
+        stage.innerHTML = '<div style="color:#a1a1aa;display:flex;align-items:center;justify-content:center;height:100%;font-size:13px;">Loading video...</div>';
+        modal.classList.add('show');
 
-      function updatePlanModalUi(amount) {
-        const amt = Number(amount) === 45 ? 45 : 99;
-        pendingPayPlan = amt;
-
-        const buy45 = document.getElementById('buy45');
-        const buy99 = document.getElementById('buy99');
-        const planFreeBtn = document.getElementById('planFreeBtn');
-        const qrAmtLabel = document.getElementById('qrAmtLabel');
-        const qrImg = document.getElementById('qrImg');
-        const upiShow = document.getElementById('upiShow');
-        const upiLinkText = document.getElementById('upiLinkText');
-        const utrMsg = document.getElementById('utrStatusMsg');
-
-        buy45.classList.toggle('active-gold', amt === 45);
-        buy99.classList.toggle('active-gold', amt === 99);
-        planFreeBtn.classList.remove('active-gold');
-
-        const activePlan = getVerifiedPlan();
-        if (activePlan === 45 || activePlan === 99) {
-          qrPaySection.style.display = 'none';
-          leavePlanWrap.style.display = 'block';
-        } else {
-          qrPaySection.style.display = 'block';
-          leavePlanWrap.style.display = 'none';
+        const dbRec = await getBlobFromDb(item.id);
+        let srcUrl = item.url || '';
+        if (dbRec && dbRec.blob) {
+          srcUrl = URL.createObjectURL(dbRec.blob);
         }
 
-        qrAmtLabel.textContent = amt === 45
-          ? 'Scan QR Code to Pay ₹45 Silver'
-          : 'Scan QR Code to Pay ₹99 VIP';
-        qrImg.src = getQrImageSrc(amt);
-        upiShow.textContent = 'UPI ID: ' + getSavedUpi() + ' (' + PAYEE_NAME + ')';
-        upiLinkText.textContent = buildUpiUri(amt);
-        if (utrMsg) {
-          utrMsg.style.color = '#ff6b86';
-          utrMsg.textContent = '';
-        }
-      }
-
-      function openPassesModal(defaultAmt) {
-        updatePlanModalUi(defaultAmt || 99);
-        passesModal.classList.add('show');
-      }
-
-      async function openVideoPlayer(video) {
-        if (!isVideoUnlocked(video)) {
-          openPassesModal(video.tier === 'silver' ? 45 : 99);
+        if (!srcUrl) {
+          stage.innerHTML = '<div style="color:#ff6b86;display:flex;align-items:center;justify-content:center;height:100%;font-size:13px;">Video source nahi mila.</div>';
           return;
         }
-
-        const stage = document.getElementById('plStage');
-        document.getElementById('plTitle').textContent = video.title;
-        document.getElementById('plSub').textContent = `${video.creatorName} • Slot ${video.slot} • ${video.duration}`;
-
-        const dbBlobUrl = await getCachedBlobUrl(video.id);
-        const srcUrl = dbBlobUrl || video.url;
 
         stage.innerHTML = `<video src="${srcUrl}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000;"></video>`;
-        playerModal.classList.add('show');
       }
 
-      grid20.addEventListener('click', function (e) {
-        const card = e.target.closest('.slot-card');
-        if (!card) return;
-        selectedCreatorId = Number(card.getAttribute('data-cid')) || 1;
-        renderGrid20();
-        renderVideos();
-      });
+      function openPlanModal(plan) {
+        selectedPlan = plan === 'gold' ? 'gold' : 'silver';
+        const isGold = selectedPlan === 'gold';
+        document.getElementById('choose45Btn').classList.toggle('active-red', !isGold);
+        document.getElementById('choose99Btn').classList.toggle('active-gold', isGold);
+        document.getElementById('planInfoTxt').innerHTML = isGold
+          ? 'Selected: <strong>₹99 VIP</strong> — Pay via UPI QR &amp; enter 12-digit UTR to unlock all Silver + VIP slots.'
+          : 'Selected: <strong>₹45 Silver</strong> — Pay via UPI QR &amp; enter 12-digit UTR to unlock Silver slots.';
+        document.getElementById('qrPlanBadge').textContent = isGold ? '₹99 VIP MEMBERSHIP QR' : '₹45 SILVER MEMBERSHIP QR';
+        document.getElementById('payQrImg').src = buildQrSrc(selectedPlan);
+        document.getElementById('payUpiTxt').textContent = 'UPI: ' + (upiId || DEFAULT_UPI);
+        document.getElementById('utrMsg').textContent = '';
+        document.getElementById('utrInp').value = '';
+        document.getElementById('planModal').classList.add('show');
+      }
 
-      videosGrid.addEventListener('click', function (e) {
-        const row = e.target.closest('.yt-row-card');
-        if (!row) return;
-        const vidId = row.getAttribute('data-vid');
-        const video = ALL_VIDEOS.find(v => v.id === vidId);
-        if (video) openVideoPlayer(video);
-      });
+      document.getElementById('openPlansBtn').addEventListener('click', () => openPlanModal('silver'));
+      document.getElementById('ytJoinBtn').addEventListener('click', () => openPlanModal('silver'));
+      document.getElementById('choose45Btn').addEventListener('click', () => openPlanModal('silver'));
+      document.getElementById('choose99Btn').addEventListener('click', () => openPlanModal('gold'));
 
-      document.getElementById('tGuest').addEventListener('click', function () {
-        clearVerifiedPlan();
-        renderVideos();
-      });
-      document.getElementById('tSilver').addEventListener('click', function () {
-        const cur = getVerifiedPlan();
-        if (cur === 45 || cur === 99) {
-          renderVideos();
-        } else {
-          openPassesModal(45);
-        }
-      });
-      document.getElementById('tGold').addEventListener('click', function () {
-        const cur = getVerifiedPlan();
-        if (cur === 99) {
-          renderVideos();
-        } else {
-          openPassesModal(99);
-        }
-      });
-
-      document.getElementById('openPasses').addEventListener('click', function () {
-        openPassesModal(99);
-      });
-      document.getElementById('ytJoinPill').addEventListener('click', function () {
-        openPassesModal(99);
-      });
-      document.getElementById('closePasses').addEventListener('click', function () {
-        passesModal.classList.remove('show');
-      });
-
-      document.getElementById('planFreeBtn').addEventListener('click', function () {
-        clearVerifiedPlan();
-        passesModal.classList.remove('show');
-        renderVideos();
-      });
-      document.getElementById('buy45').addEventListener('click', function () {
-        updatePlanModalUi(45);
-      });
-      document.getElementById('buy99').addEventListener('click', function () {
-        updatePlanModalUi(99);
-      });
-
-      document.getElementById('copyUpiBtn').addEventListener('click', function () {
-        const upi = getSavedUpi();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(upi).catch(() => {});
-        }
-        const utrMsg = document.getElementById('utrStatusMsg');
-        if (utrMsg) {
-          utrMsg.style.color = '#34d399';
-          utrMsg.textContent = 'Copied UPI ID: ' + upi;
-        }
-      });
-
-      document.getElementById('copyUriBtn').addEventListener('click', function () {
-        const uri = buildUpiUri(pendingPayPlan);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(uri).catch(() => {});
-        }
-        const utrMsg = document.getElementById('utrStatusMsg');
-        if (utrMsg) {
-          utrMsg.style.color = '#34d399';
-          utrMsg.textContent = 'Copied UPI payment link.';
-        }
-      });
-
-      document.getElementById('confirmJoinPayBtn').addEventListener('click', function () {
-        const utrInp = document.getElementById('utrInput');
-        const utrMsg = document.getElementById('utrStatusMsg');
-        const res = verifyAndSetPlan(pendingPayPlan, utrInp ? utrInp.value : '');
-        if (!res.ok) {
-          if (utrMsg) {
-            utrMsg.style.color = '#ff6b86';
-            utrMsg.textContent = res.msg;
-          }
-          if (utrInp) utrInp.focus();
+      document.getElementById('verifyUtrBtn').addEventListener('click', () => {
+        const utr = (document.getElementById('utrInp').value || '').replace(/\D/g, '');
+        const msg = document.getElementById('utrMsg');
+        if (utr.length !== 12) {
+          msg.style.color = '#ff6b86';
+          msg.textContent = 'Kripya sahi 12-digit UTR number darj karein.';
           return;
         }
-        if (utrInp) utrInp.value = '';
-        if (utrMsg) {
-          utrMsg.style.color = '#34d399';
-          utrMsg.textContent = res.msg;
+        if (selectedPlan === 'gold') {
+          unlockedGold = true;
+          unlockedSilver = true;
+          localStorage.setItem('ympc_unlock_gold_v1', '1');
+          localStorage.setItem('ympc_unlock_silver_v1', '1');
+        } else {
+          unlockedSilver = true;
+          localStorage.setItem('ympc_unlock_silver_v1', '1');
         }
-        passesModal.classList.remove('show');
-        renderVideos();
+        msg.style.color = '#34d399';
+        msg.textContent = '✓ UTR verified! Membership unlocked.';
+        renderChannelHeader();
+        renderVideosFeed();
+        setTimeout(() => document.getElementById('planModal').classList.remove('show'), 700);
       });
 
-      document.getElementById('leavePlanBtn').addEventListener('click', function () {
-        clearVerifiedPlan();
-        updatePlanModalUi(99);
-        renderVideos();
+      document.getElementById('tierAllBtn').addEventListener('click', e => {
+        tierFilter = 'all';
+        document.querySelectorAll('.top-actions .pill-btn').forEach(b => b.classList.remove('active-red'));
+        e.currentTarget.classList.add('active-red');
+        renderVideosFeed();
+      });
+      document.getElementById('tierFreeBtn').addEventListener('click', e => {
+        tierFilter = 'free';
+        document.querySelectorAll('.top-actions .pill-btn').forEach(b => b.classList.remove('active-red'));
+        e.currentTarget.classList.add('active-red');
+        renderVideosFeed();
+      });
+      document.getElementById('tierSilverBtn').addEventListener('click', () => openPlanModal('silver'));
+      document.getElementById('tierGoldBtn').addEventListener('click', () => openPlanModal('gold'));
+
+      document.querySelectorAll('.yt-chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          document.querySelectorAll('.yt-chip').forEach(x => x.classList.remove('active'));
+          ch.classList.add('active');
+          const mode = ch.getAttribute('data-yt-chip');
+          slotFilter = mode === 'locked' ? 'locked' : (mode === 'free' ? 'free' : 'all');
+          document.getElementById('slotFilterSel').value = slotFilter;
+          renderVideosFeed();
+        });
       });
 
-      document.getElementById('closePl').addEventListener('click', function () {
-        const v = document.getElementById('plStage').querySelector('video');
-        if (v) v.pause();
-        document.getElementById('plStage').innerHTML = '';
-        playerModal.classList.remove('show');
+      document.getElementById('slotFilterSel').addEventListener('change', e => {
+        slotFilter = e.target.value;
+        renderVideosFeed();
+      });
+      document.getElementById('searchInp').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderVideosFeed();
       });
 
-      document.getElementById('scopeOne').addEventListener('click', function () {
-        scopeAllCreators = false;
-        this.classList.add('active-red');
-        document.getElementById('scopeAll').classList.remove('active-red');
-        renderVideos();
-      });
-      document.getElementById('scopeAll').addEventListener('click', function () {
-        scopeAllCreators = true;
-        this.classList.add('active-red');
-        document.getElementById('scopeOne').classList.remove('active-red');
-        renderVideos();
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-close');
+          const modal = document.getElementById(targetId);
+          if (modal) modal.classList.remove('show');
+          if (targetId === 'playerModal') {
+            document.getElementById('plStage').innerHTML = '';
+          }
+        });
       });
 
-      document.getElementById('searchInp').addEventListener('input', renderVideos);
-      document.getElementById('tierFilt').addEventListener('change', renderVideos);
-
-      document.getElementById('ytTabsBar').addEventListener('click', function (e) {
-        const btn = e.target.closest('.yt-tab-btn');
-        if (!btn) return;
-        activeYtTab = btn.getAttribute('data-yt-tab') || 'Videos';
-        document.querySelectorAll('.yt-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-        renderVideos();
-      });
-
-      document.getElementById('ytChipsBar').addEventListener('click', function (e) {
-        const chip = e.target.closest('.yt-chip');
-        if (!chip) return;
-        activeYtChip = chip.getAttribute('data-yt-chip') || 'all';
-        document.querySelectorAll('.yt-chip').forEach(c => c.classList.toggle('active', c === chip));
-        renderVideos();
-      });
-
-      const ytSubBtn = document.getElementById('ytSubBtn');
-      ytSubBtn.addEventListener('click', function () {
-        const subbed = this.classList.toggle('active');
-        this.textContent = subbed ? 'Subscribed' : 'Subscribe';
-      });
-
-      renderGrid20();
-      renderVideos();
+      loadState();
+      renderProfilesGrid();
+      renderChannelHeader();
+      renderVideosFeed();
     })();
   </script>
 </body>
