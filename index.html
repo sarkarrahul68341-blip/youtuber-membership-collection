@@ -41,7 +41,8 @@
     .pill-btn.active-red { background: #ff2e54; border-color: #ff2e54; color: #fff; }
     .pill-btn.active-gold { background: #ffb800; border-color: #ffb800; color: #09090d; font-weight: 800; }
     .pill-btn.gold-outline { border-color: rgba(255,184,0,0.5); color: #ffd15c; }
-        .container { max-width: 1080px; margin: 0 auto; padding: 14px; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 14px; }
 
     .vault-panel {
       background: #12121a;
@@ -61,6 +62,7 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px 6px;
+      align-items: center;
     }
     .slot-card {
       background: transparent;
@@ -69,28 +71,37 @@
       padding: 6px 2px 8px;
       display: flex; flex-direction: column; align-items: center;
       cursor: pointer; touch-action: manipulation;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.2s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .slot-card:hover { background: rgba(255,255,255,0.04); }
     .slot-card.selected {
       border-color: #ffb800;
-      background: rgba(255, 184, 0, 0.08);
+      background: rgba(255, 184, 0, 0.1);
+      transform: scale(1.08);
+      z-index: 2;
     }
-    .slot-av-box { position: relative; width: 52px; height: 52px; }
+    .slot-av-box {
+      position: relative; width: 52px; height: 52px;
+      transition: width 0.2s ease, height 0.2s ease;
+    }
     @media (min-width: 520px) {
       .slot-av-box { width: 62px; height: 62px; }
+    }
+    .slot-card.selected .slot-av-box { width: 64px; height: 64px; }
+    @media (min-width: 520px) {
+      .slot-card.selected .slot-av-box { width: 76px; height: 76px; }
     }
     .slot-av {
       width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
       border: 1.5px solid rgba(255,255,255,0.22); background: #1e1e2c; display: block;
     }
-    .slot-card.selected .slot-av { border-color: #ffb800; border-width: 2px; }
+    .slot-card.selected .slot-av { border-color: #ffb800; border-width: 2.5px; }
     .slot-label {
       margin-top: 6px; font-size: 11px; font-weight: 700; color: #e4e4e7;
       max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       text-align: center;
     }
-    .slot-card.selected .slot-label { color: #ffb800; }
+    .slot-card.selected .slot-label { color: #ffb800; font-size: 12px; }
 
     .yt-channel-card {
       background: #121218;
@@ -220,27 +231,6 @@
     @keyframes spinRing {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
-    }
-    @keyframes floatOrb {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(28px, -20px) scale(1.2); }
-    }
-    .anim-lock-screen {
-      position: relative; width: 100%; height: 100%; min-height: 280px;
-      background: #0b0b12; overflow: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 20px;
-    }
-    .moving-orb {
-      position: absolute; width: 155px; height: 155px; border-radius: 50%;
-      filter: blur(28px); opacity: 0.55;
-      animation: floatOrb 4s ease-in-out infinite;
-    }
-    .orb-red { background: #ff2e54; top: 12%; left: 10%; }
-    .orb-gold { background: #ffb800; bottom: 10%; right: 12%; animation-delay: -2s; }
-    .lock-hero-box {
-      position: relative; z-index: 2;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .yt-dur-badge {
       position: absolute; right: 6px; bottom: 6px; z-index: 3;
@@ -390,10 +380,28 @@
       <div id="qrPaySection" class="qr-area">
         <div id="qrAmtLabel" style="font-size:12px; font-weight:800; color:#ffb800;">Scan QR Code to Pay ₹99 VIP</div>
         <img id="qrImg" alt="QR Code" />
-        <div id="upiShow" style="font-size:12px; font-weight:700; color:#e4e4e7;">UPI ID: puja6489@ptyes</div>
+        <div id="upiShow" style="font-size:12px; font-weight:700; color:#e4e4e7;">UPI ID: puja6489@ptyes (Subrata Sarkar)</div>
         <div id="upiLinkText" style="font-size:10px; color:#a1a1aa; margin-top:4px; word-break:break-all;"></div>
-        <button id="confirmJoinPayBtn" class="pill-btn active-red" style="width:100%; margin-top:10px; padding:10px; border-radius:10px;" type="button">
-          ✓ Confirm Payment &amp; Join
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button id="copyUpiBtn" type="button" style="flex:1; padding:7px 10px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:#1b1b29; color:#ffd15c; font-size:11px; font-weight:800; cursor:pointer;">
+            📋 Copy UPI ID
+          </button>
+          <button id="copyUriBtn" type="button" style="flex:1; padding:7px 10px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:#1b1b29; color:#e4e4e7; font-size:11px; font-weight:800; cursor:pointer;">
+            🔗 Copy UPI Link
+          </button>
+        </div>
+
+        <div style="margin-top:10px; text-align:left;">
+          <label for="utrInput" style="display:block; font-size:11px; color:#a1a1aa; margin-bottom:4px; font-weight:700;">
+            12-Digit UTR / Transaction ID (Required)
+          </label>
+          <input id="utrInput" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR number" style="width:100%; padding:8px 10px; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:#141420; color:#fff; font-size:12px;" />
+          <div id="utrStatusMsg" style="font-size:11px; color:#ff6b86; min-height:16px; margin-top:4px; font-weight:700;"></div>
+        </div>
+
+        <button id="confirmJoinPayBtn" class="pill-btn active-red" style="width:100%; margin-top:6px; padding:10px; border-radius:10px;" type="button">
+          ✓ Verify UTR &amp; Join
         </button>
       </div>
 
@@ -403,8 +411,8 @@
         </button>
       </div>
     </div>
-          </div>
-            <div id="playerModal" class="modal-overlay">
+  </div>
+    <div id="playerModal" class="modal-overlay">
     <div class="modal-card" style="max-width:780px; padding:0; overflow:hidden;">
       <div style="padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1);">
         <div>
@@ -476,7 +484,8 @@
         return 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=' +
           encodeURIComponent(buildUpiUri(amt));
       }
-          const CREATOR_NAMES = [
+
+      const CREATOR_NAMES = [
         'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
         'Creator 6', 'Creator 7', 'Creator 8', 'Creator 9', 'Creator 10',
         'Creator 11', 'Creator 12', 'Creator 13', 'Creator 14', 'Creator 15',
@@ -504,25 +513,14 @@
         'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4'
       ];
 
-      function getSavedSlotOverrides() {
-        try {
-          return JSON.parse(localStorage.getItem('ympc_slot_videos_v1') || '{}');
-        } catch (e) {
-          return {};
-        }
-      }
-
       function buildCreatorVideos(creator) {
-        const overrides = getSavedSlotOverrides();
         const list = [];
         for (let slot = 1; slot <= 20; slot++) {
           const isFree = slot <= 3;
           const tier = isFree ? 'free' : (slot <= 10 ? 'silver' : 'gold');
           const key = 'p' + creator.id + '_s' + slot;
-          const ov = overrides[key];
           const mins = String(10 + ((creator.id * 3 + slot * 2) % 16)).padStart(2, '0');
           const secs = String((slot * 7 + creator.id * 5) % 60).padStart(2, '0');
-
           list.push({
             id: key,
             creatorId: creator.id,
@@ -531,14 +529,10 @@
             isFree: isFree,
             tier: tier,
             duration: mins + ':' + secs,
-            title: ov && ov.title
-              ? ov.title
-              : (isFree
-                  ? ('Creator ' + creator.id + ' — Free Video ' + slot)
-                  : ('Creator ' + creator.id + ' — Members Lock ' + slot)),
-            url: ov && ov.url
-              ? ov.url
-              : SAMPLE_VIDEOS[(creator.id + slot) % SAMPLE_VIDEOS.length]
+            title: isFree
+              ? ('Creator ' + creator.id + ' — Free Video ' + slot)
+              : ('Creator ' + creator.id + ' — Members Lock ' + slot),
+            url: SAMPLE_VIDEOS[(creator.id + slot) % SAMPLE_VIDEOS.length]
           });
         }
         return list;
@@ -546,26 +540,48 @@
 
       const ALL_VIDEOS = CREATORS.flatMap(buildCreatorVideos);
 
-      // Bina verified payment ke koi plan unlock nahi hoga
+      // Bina valid 12-digit UTR verification ke plan unlock nahi hoga
       function getVerifiedPlan() {
         const p = Number(localStorage.getItem('ympc_verified_plan_v1') || '0');
-        const t = Number(localStorage.getItem('ympc_verified_at_v1') || '0');
-        if ((p === 45 || p === 99) && t > 0) return p;
+        const utr = String(localStorage.getItem('ympc_last_utr_v1') || '').trim();
+        if ((p === 45 || p === 99) && /^\d{12}$/.test(utr)) return p;
+        localStorage.removeItem('ympc_verified_plan_v1');
         localStorage.removeItem('ympc_unlocked_plan');
         return 0;
       }
 
-      function setVerifiedPlan(amount) {
+      function verifyAndSetPlan(amount, utrValue) {
         const amt = Number(amount);
-        if (amt === 45 || amt === 99) {
-          localStorage.setItem('ympc_verified_plan_v1', String(amt));
-          localStorage.setItem('ympc_verified_at_v1', String(Date.now()));
-          localStorage.setItem('ympc_unlocked_plan', String(amt));
-        } else {
-          localStorage.removeItem('ympc_verified_plan_v1');
-          localStorage.removeItem('ympc_verified_at_v1');
-          localStorage.removeItem('ympc_unlocked_plan');
+        const cleanUtr = String(utrValue || '').trim();
+        if (amt !== 45 && amt !== 99) {
+          return { ok: false, msg: 'Invalid plan selected.' };
         }
+        if (!/^\d{12}$/.test(cleanUtr)) {
+          return { ok: false, msg: 'Valid 12-digit UTR number darj karein.' };
+        }
+
+        let used = [];
+        try {
+          used = JSON.parse(localStorage.getItem('ympc_used_utrs_v1') || '[]');
+        } catch (_) {
+          used = [];
+        }
+        if (used.includes(cleanUtr)) {
+          return { ok: false, msg: 'Yeh UTR pehle hi use ho chuka hai.' };
+        }
+
+        used.push(cleanUtr);
+        localStorage.setItem('ympc_used_utrs_v1', JSON.stringify(used));
+        localStorage.setItem('ympc_last_utr_v1', cleanUtr);
+        localStorage.setItem('ympc_verified_plan_v1', String(amt));
+        localStorage.setItem('ympc_unlocked_plan', String(amt));
+        return { ok: true, msg: 'UTR verified! Plan ₹' + amt + ' unlocked.' };
+      }
+
+      function clearVerifiedPlan() {
+        localStorage.removeItem('ympc_verified_plan_v1');
+        localStorage.removeItem('ympc_unlocked_plan');
+        localStorage.removeItem('ympc_last_utr_v1');
       }
 
       function isVideoUnlocked(video) {
@@ -574,7 +590,7 @@
         if (plan === 99) return true;
         if (plan === 45 && video.tier === 'silver') return true;
         return false;
-    }
+      }
           let selectedCreatorId = 1;
       let scopeAllCreators = false;
       let activeYtTab = 'Videos';
@@ -711,8 +727,9 @@
             </div>
           `;
         }).join('');
-     }
-          const passesModal = document.getElementById('passesModal');
+      }
+
+      const passesModal = document.getElementById('passesModal');
       const playerModal = document.getElementById('playerModal');
       const qrPaySection = document.getElementById('qrPaySection');
       const leavePlanWrap = document.getElementById('leavePlanWrap');
@@ -728,6 +745,7 @@
         const qrImg = document.getElementById('qrImg');
         const upiShow = document.getElementById('upiShow');
         const upiLinkText = document.getElementById('upiLinkText');
+        const utrMsg = document.getElementById('utrStatusMsg');
 
         buy45.classList.toggle('active-gold', amt === 45);
         buy99.classList.toggle('active-gold', amt === 99);
@@ -748,6 +766,10 @@
         qrImg.src = getQrImageSrc(amt);
         upiShow.textContent = 'UPI ID: ' + getSavedUpi() + ' (' + PAYEE_NAME + ')';
         upiLinkText.textContent = buildUpiUri(amt);
+        if (utrMsg) {
+          utrMsg.style.color = '#ff6b86';
+          utrMsg.textContent = '';
+        }
       }
 
       function openPassesModal(defaultAmt) {
@@ -789,7 +811,7 @@
       });
 
       document.getElementById('tGuest').addEventListener('click', function () {
-        setVerifiedPlan(0);
+        clearVerifiedPlan();
         renderVideos();
       });
       document.getElementById('tSilver').addEventListener('click', function () {
@@ -820,7 +842,7 @@
       });
 
       document.getElementById('planFreeBtn').addEventListener('click', function () {
-        setVerifiedPlan(0);
+        clearVerifiedPlan();
         passesModal.classList.remove('show');
         renderVideos();
       });
@@ -831,14 +853,53 @@
         updatePlanModalUi(99);
       });
 
+      document.getElementById('copyUpiBtn').addEventListener('click', function () {
+        const upi = getSavedUpi();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(upi).catch(() => {});
+        }
+        const utrMsg = document.getElementById('utrStatusMsg');
+        if (utrMsg) {
+          utrMsg.style.color = '#34d399';
+          utrMsg.textContent = 'Copied UPI ID: ' + upi;
+        }
+      });
+
+      document.getElementById('copyUriBtn').addEventListener('click', function () {
+        const uri = buildUpiUri(pendingPayPlan);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(uri).catch(() => {});
+        }
+        const utrMsg = document.getElementById('utrStatusMsg');
+        if (utrMsg) {
+          utrMsg.style.color = '#34d399';
+          utrMsg.textContent = 'Copied UPI payment link.';
+        }
+      });
+
       document.getElementById('confirmJoinPayBtn').addEventListener('click', function () {
-        setVerifiedPlan(pendingPayPlan);
+        const utrInp = document.getElementById('utrInput');
+        const utrMsg = document.getElementById('utrStatusMsg');
+        const res = verifyAndSetPlan(pendingPayPlan, utrInp ? utrInp.value : '');
+        if (!res.ok) {
+          if (utrMsg) {
+            utrMsg.style.color = '#ff6b86';
+            utrMsg.textContent = res.msg;
+          }
+          if (utrInp) utrInp.focus();
+          return;
+        }
+        if (utrInp) utrInp.value = '';
+        if (utrMsg) {
+          utrMsg.style.color = '#34d399';
+          utrMsg.textContent = res.msg;
+        }
         passesModal.classList.remove('show');
         renderVideos();
       });
 
       document.getElementById('leavePlanBtn').addEventListener('click', function () {
-        setVerifiedPlan(0);
+        clearVerifiedPlan();
         updatePlanModalUi(99);
         renderVideos();
       });
@@ -894,49 +955,3 @@
   </script>
 </body>
 </html>
-  <div id="extraPayTools" style="display:none;"></div>
-  <script>
-  (function () {
-    const qrPaySection = document.getElementById('qrPaySection');
-    const confirmBtn = document.getElementById('confirmJoinPayBtn');
-    if (qrPaySection && confirmBtn && !document.getElementById('ympcExtraBox')) {
-      const box = document.createElement('div');
-      box.id = 'ympcExtraBox';
-      box.style.marginTop = '10px';
-      box.style.textAlign = 'left';
-      box.innerHTML = `
-        <div style="display:flex;gap:8px;margin-bottom:8px;">
-          <button id="ympcCopyUpiBtn" type="button" style="flex:1;padding:7px 10px;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:#1b1b29;color:#ffd15c;font-size:11px;font-weight:800;cursor:pointer;">
-            📋 Copy UPI ID
-          </button>
-          <button id="ympcCopyUriBtn" type="button" style="flex:1;padding:7px 10px;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:#1b1b29;color:#e4e4e7;font-size:11px;font-weight:800;cursor:pointer;">
-            🔗 Copy UPI Link
-          </button>
-        </div>
-        <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px;font-weight:700;">
-          UTR / Payment Ref (Optional)
-        </label>
-        <input id="ympcUtrInp" type="text" placeholder="12-digit UTR / Transaction ID" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#141420;color:#fff;font-size:12px;margin-bottom:8px;" />
-        <div id="ympcExtraMsg" style="font-size:11px;color:#34d399;min-height:14px;font-weight:700;"></div>
-      `;
-      confirmBtn.parentNode.insertBefore(box, confirmBtn);
-
-      document.getElementById('ympcCopyUpiBtn').addEventListener('click', function () {
-        const upi = 'puja6489@ptyes';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(upi).catch(() => {});
-        }
-        document.getElementById('ympcExtraMsg').textContent = 'Copied: ' + upi;
-      });
-
-      document.getElementById('ympcCopyUriBtn').addEventListener('click', function () {
-        const uriTxt = (document.getElementById('upiLinkText') || {}).textContent || '';
-        if (uriTxt && navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(uriTxt).catch(() => {});
-        }
-        document.getElementById('ympcExtraMsg').textContent = 'Copied UPI payment URI';
-      });
-    }
-  })();
-  </script>
-  
