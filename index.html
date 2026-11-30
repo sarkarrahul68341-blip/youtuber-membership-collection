@@ -34,8 +34,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
-
-    @keyframes gholaRingSpin10s {
+        @keyframes gholaRingSpin10s {
       0% { transform: rotate(0deg) scale(1); }
       50% { transform: rotate(180deg) scale(1.07); }
       100% { transform: rotate(360deg) scale(1); }
@@ -50,9 +49,7 @@
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.06); }
     }
-  </style>
-</head>
-  <style>
+
     .header {
       position: sticky;
       top: 0;
@@ -195,7 +192,7 @@
     }
 
     .grid-avatar-ring { width: 52px; height: 52px; font-size: 19px; }
-    .channel-avatar-lg { width: 64px; height: 64px; font-size: 24px; }
+    .channel-avatar-lg { width: 64px; height: 64px; font-size: 24px; cursor: pointer; }
     .grid-avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
     .grid-profile-name { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
@@ -228,9 +225,7 @@
     }
 
     .ch-tab-item.active { color: #fff; font-weight: 800; border-bottom: 2px solid #fff; padding-bottom: 3px; }
-  </style>
-    <style>
-    .feed { max-width: 640px; margin: 14px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
+        .feed { max-width: 640px; margin: 14px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
 
     .v-card {
       background:
@@ -265,7 +260,7 @@
       object-position: center top;
     }
 
-    .card-live-video { z-index: 2; }
+    .card-live-video { z-index: 2; object-fit: contain; background: #07070c; }
     .card-live-video.locked-ghola, .card-yt-preview.locked-ghola, .thumb-img.locked-ghola {
       filter: blur(11px) brightness(0.74) saturate(1.2);
       transform: scale(1.06);
@@ -378,6 +373,7 @@
       cursor: pointer;
     }
 
+    .tier-badge.free-play-btn { background: rgba(255, 46, 84, 0.18); color: #fff; border: 1px solid rgba(255, 46, 84, 0.45); }
     .tier-badge.silver { background: rgba(255, 184, 0, 0.14); color: var(--gold-soft); }
     .tier-badge.gold { background: rgba(255, 46, 84, 0.16); color: var(--accent-soft); }
     .tier-badge.unlocked { background: rgba(52, 211, 153, 0.16); color: var(--green); }
@@ -431,6 +427,46 @@
     .pay-msg { font-size: 12px; min-height: 18px; margin-top: 8px; color: var(--accent-soft); }
     .msg-ok { color: var(--green) !important; }
 
+    .avatar-zoom-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+    }
+    .avatar-zoom-backdrop.open { display: flex; }
+    .avatar-zoom-box {
+      width: min(300px, 78vw);
+      height: min(300px, 78vw);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 96px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+    }
+    .avatar-zoom-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .avatar-zoom-name { font-size: 16px; font-weight: 900; color: #fff; }
+    .avatar-zoom-close {
+      background: #222230;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .footer-help { max-width: 640px; margin: 24px auto 0; padding: 12px 14px; text-align: center; font-size: 12px; color: var(--muted); }
     .footer-help a { color: var(--gold-soft); text-decoration: none; font-weight: 700; }
 
@@ -439,8 +475,9 @@
       .grid-avatar-ring { width: 48px; height: 48px; font-size: 18px; }
       .channel-avatar-lg { width: 58px; height: 58px; font-size: 22px; }
     }
-                  </style>
-                  <body>
+  </style>
+</head>
+<body>
   <header id="topHeader" class="header">
     <div class="brand-left">
       <div class="logo-box">&#9654;</div>
@@ -490,7 +527,7 @@
           playsinline
           disablePictureInPicture
           controlsList="nodownload noremoteplayback noplaybackrate"
-          style="width:100%;border-radius:12px;background:#000;max-height:58vh;"
+          style="width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:12px;background:#000;"
         ></video>
         <iframe
           id="ytPlayerFrame"
@@ -540,6 +577,12 @@
     </div>
   </div>
 
+  <div id="avatarZoomModal" class="avatar-zoom-backdrop" role="dialog" aria-modal="true">
+    <div id="avatarZoomCircle" class="avatar-zoom-box"></div>
+    <div id="avatarZoomName" class="avatar-zoom-name"></div>
+    <button type="button" id="closeAvatarZoomBtn" class="avatar-zoom-close">Close</button>
+  </div>
+
   <footer id="supportFooter" class="footer-help">
     Support &amp; Help: <a href="mailto:debobhai256@gmail.com">debobhai256@gmail.com</a>
   </footer>
@@ -549,6 +592,8 @@
       const STORE_NAME = 'videos_store';
       const DEFAULT_UPI = 'puja6489@ptyes';
       const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
+      const PREVIEW_LIMIT_SECONDS = 10;
+      const TOTAL_SLOTS_PER_PROFILE = 30;
 
       const DEFAULT_NAMES = [
         'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
@@ -618,15 +663,21 @@
         return String(mins) + ':' + String(secs).padStart(2, '0');
       }
 
+      function getPriceForSlotTier(tier) {
+        return tier === 'gold' ? 99 : 45;
+      }
+
       function createDefaultSlotVideo(cIdx, slot) {
         const isPlay = slot < 3;
-        const tier = isPlay ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
+        const tier = isPlay ? 'free' : (slot % 2 === 1 ? 'silver' : 'gold');
         const num = slot + 1;
         return {
           id: 'c' + (cIdx + 1) + '-v' + num,
           cIdx: cIdx,
           slot: slot,
-          title: isPlay ? ('Creator ' + (cIdx + 1) + ' — Play ' + num) : ('Creator ' + (cIdx + 1) + ' — 1080p Clip #' + num),
+          title: isPlay
+            ? ('Creator ' + (cIdx + 1) + ' — Play ' + num)
+            : ('Creator ' + (cIdx + 1) + ' — 1080p Clip #' + num + ' (₹' + getPriceForSlotTier(tier) + ')'),
           tier: tier,
           thumb: '',
           dur: getDefaultLongDuration(cIdx, slot),
@@ -638,14 +689,13 @@
       function buildDefaultVideos() {
         const list = [];
         for (let cIdx = 0; cIdx < 20; cIdx++) {
-          for (let slot = 0; slot < 20; slot++) {
+          for (let slot = 0; slot < TOTAL_SLOTS_PER_PROFILE; slot++) {
             list.push(createDefaultSlotVideo(cIdx, slot));
           }
         }
         return list;
       }
-
-      function extractPhotoFromEntry(entry) {
+            function extractPhotoFromEntry(entry) {
         if (!entry) return '';
         if (typeof entry === 'string') return isValidMediaSrc(entry) ? entry.trim() : '';
         const candidates = [
@@ -716,11 +766,11 @@
             }
           }
 
-          if (cIdx < 0 || cIdx > 19) cIdx = Math.floor(idx / 20);
-          if (slot < 0 || slot > 19) slot = idx % 20;
-          if (cIdx < 0 || cIdx > 19 || slot < 0 || slot > 19) return;
+          if (cIdx < 0 || cIdx > 19) cIdx = Math.floor(idx / TOTAL_SLOTS_PER_PROFILE);
+          if (slot < 0 || slot > TOTAL_SLOTS_PER_PROFILE - 1) slot = idx % TOTAL_SLOTS_PER_PROFILE;
+          if (cIdx < 0 || cIdx > 19 || slot < 0 || slot > TOTAL_SLOTS_PER_PROFILE - 1) return;
 
-          const targetIdx = cIdx * 20 + slot;
+          const targetIdx = cIdx * TOTAL_SLOTS_PER_PROFILE + slot;
           const existing = baseList[targetIdx] || createDefaultSlotVideo(cIdx, slot);
           const nextTitle = (item.title || item.name || '').trim() || existing.title;
           const nextTier = (item.tier === 'free' || item.tier === 'silver' || item.tier === 'gold')
@@ -800,7 +850,8 @@
         localStorage.removeItem('ympc_unlock_c' + idx + '_gold_v1');
         refreshAllViews();
       }
-            function makeFallbackQrDataUrl(amount, upi) {
+
+      function makeFallbackQrDataUrl(amount, upi) {
         const text = 'UPI:' + upi + ' | INR ' + amount;
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">'
           + '<rect width="220" height="220" fill="#ffffff"/>'
@@ -960,6 +1011,23 @@
           }).join('')
           + '</div>';
 
+        const chAvatarEl = card.querySelector('.channel-avatar-lg');
+        if (chAvatarEl) {
+          chAvatarEl.title = 'Tap to view profile photo';
+          chAvatarEl.addEventListener('click', function () {
+            const modal = document.getElementById('avatarZoomModal');
+            const circle = document.getElementById('avatarZoomCircle');
+            const nameEl = document.getElementById('avatarZoomName');
+            if (!modal || !circle || !nameEl) return;
+            circle.style.background = p.color || '#ff2e54';
+            circle.innerHTML = isValidMediaSrc(p.avatar)
+              ? '<img src="' + escapeHtml(p.avatar) + '" alt="' + escapeHtml(p.name) + '">'
+              : escapeHtml(getInitialLetter(p.name));
+            nameEl.textContent = p.name || '';
+            modal.classList.add('open');
+          });
+        }
+
         const subBtn = document.getElementById('bannerSubBtn');
         if (subBtn) {
           subBtn.addEventListener('click', function () {
@@ -996,10 +1064,36 @@
           });
         });
       }
-
-      function selectCreatorProfile(idx) {
+            function selectCreatorProfile(idx) {
         activeCreator = (typeof idx === 'number' && idx >= 0 && idx < 20) ? idx : 0;
         refreshAllViews();
+      }
+
+      function attachPreview10sLimit(vidEl, startOffset) {
+        if (!vidEl) return;
+        const baseStart = typeof startOffset === 'number' && isFinite(startOffset) && startOffset >= 0 ? startOffset : 0;
+        let previewStopped = false;
+
+        function enforceLimit() {
+          if (previewStopped) {
+            if (!vidEl.paused) vidEl.pause();
+            return;
+          }
+          const elapsed = vidEl.currentTime - baseStart;
+          if (elapsed >= PREVIEW_LIMIT_SECONDS || vidEl.currentTime >= baseStart + PREVIEW_LIMIT_SECONDS) {
+            previewStopped = true;
+            vidEl.pause();
+            try { vidEl.currentTime = baseStart; } catch (_) {}
+          }
+        }
+
+        vidEl.addEventListener('timeupdate', enforceLimit);
+        vidEl.addEventListener('play', function () {
+          if (previewStopped) {
+            vidEl.pause();
+            try { vidEl.currentTime = baseStart; } catch (_) {}
+          }
+        });
       }
 
       async function hydrateCardMedia(cardEl, video, unlocked) {
@@ -1027,7 +1121,9 @@
           iframe.title = video.title || 'Preview';
           iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
           iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ytId)
-            + '?autoplay=1&mute=1&loop=1&playlist=' + encodeURIComponent(ytId) + '&controls=' + (unlocked ? '1' : '0') + '&rel=0';
+            + '?autoplay=1&mute=1&loop=' + (unlocked ? '1' : '0')
+            + (unlocked ? '&playlist=' + encodeURIComponent(ytId) : '&end=' + PREVIEW_LIMIT_SECONDS)
+            + '&controls=' + (unlocked ? '1' : '0') + '&rel=0';
           wrap.insertBefore(iframe, wrap.firstChild);
         } else {
           const vidEl = document.createElement('video');
@@ -1035,13 +1131,18 @@
           vidEl.muted = true;
           vidEl.defaultMuted = true;
           vidEl.autoplay = true;
-          vidEl.loop = true;
+          vidEl.loop = Boolean(unlocked);
           vidEl.playsInline = true;
           vidEl.disablePictureInPicture = true;
           vidEl.setAttribute('controlsList', 'nodownload noremoteplayback noplaybackrate');
           vidEl.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
           vidEl.preload = 'metadata';
           vidEl.src = src;
+
+          let previewStartOffset = 0;
+          if (!unlocked) {
+            attachPreview10sLimit(vidEl, 0);
+          }
 
           function revealVideoFrame() {
             if (thumbImg) thumbImg.style.display = 'none';
@@ -1055,7 +1156,9 @@
             }
             if (!unlocked && isFinite(vidEl.duration) && vidEl.duration > 15) {
               const offset = ((video.cIdx || 0) * 19 + (video.slot || 0) * 23) % Math.max(1, Math.floor(vidEl.duration - 10));
+              previewStartOffset = offset;
               try { vidEl.currentTime = offset; } catch (_) {}
+              attachPreview10sLimit(vidEl, previewStartOffset);
             }
             vidEl.play().then(revealVideoFrame).catch(function () {});
           });
@@ -1067,17 +1170,26 @@
           vidEl.play().then(revealVideoFrame).catch(function () {});
         }
       }
+            function sortFreeVideosFirst(list) {
+        return list.slice().sort(function (a, b) {
+          const aFree = (a.tier || 'free') === 'free' ? 0 : 1;
+          const bFree = (b.tier || 'free') === 'free' ? 0 : 1;
+          if (aFree !== bFree) return aFree - bFree;
+          return (a.slot || 0) - (b.slot || 0);
+        });
+      }
 
       function renderFeed() {
         const feed = document.getElementById('videoFeed');
         if (!feed) return;
         const cName = (profiles[activeCreator] && profiles[activeCreator].name) || ('Creator ' + (activeCreator + 1));
-        const list = videos.filter(function (v) {
+        const filtered = videos.filter(function (v) {
           const vCidx = typeof v.cIdx === 'number' ? v.cIdx : 0;
           if (vCidx !== activeCreator) return false;
           if (activeFilter === 'all') return true;
           return (v.tier || 'free') === activeFilter;
         });
+        const list = sortFreeVideosFirst(filtered);
 
         if (!list.length) {
           feed.innerHTML = '<div class="v-card"><div class="v-meta">Is filter mein koi video nahi hai.</div></div>';
@@ -1087,6 +1199,7 @@
         feed.innerHTML = list.map(function (v) {
           const unlocked = isVideoUnlocked(v);
           const tier = v.tier || 'free';
+          const isFreeVideo = tier === 'free';
           const customThumb = isValidMediaSrc(v.thumb) ? v.thumb : '';
           const thumbTag = customThumb
             ? '<img class="thumb-img' + (unlocked ? '' : ' locked-ghola') + '" src="' + escapeHtml(customThumb) + '" alt="">'
@@ -1103,8 +1216,11 @@
           const muteBtn = unlocked
             ? '<button type="button" class="card-mute-btn" data-mute-btn="1">Mute</button>'
             : '';
+          const playOptionHtml = isFreeVideo
+            ? '<span class="tier-badge free-play-btn" data-action="play" data-vid="' + escapeHtml(v.id) + '">&#9654; Play</span>'
+            : '';
           const badgeHtml = unlocked
-            ? '<span class="tier-badge unlocked" data-action="play" data-vid="' + escapeHtml(v.id) + '">&#10003; Unlocked &bull; Tap to Play</span>'
+            ? '<span class="tier-badge unlocked" data-action="play" data-vid="' + escapeHtml(v.id) + '">&#10003; Joined &bull; Tap to Play</span>'
             : (tier === 'gold'
               ? '<span class="tier-badge gold" data-action="pay" data-plan="gold">&#128274; &#8377;99 VIP &bull; Tap to Unlock</span>'
               : '<span class="tier-badge silver" data-action="pay" data-plan="silver">&#128274; &#8377;45 Silver &bull; Tap to Unlock</span>');
@@ -1118,6 +1234,7 @@
             + '</div>'
             + '<div class="v-title">' + escapeHtml(v.title) + '</div>'
             + '<div class="v-meta">' + escapeHtml(cName) + ' &bull; 1080p HD</div>'
+            + playOptionHtml
             + badgeHtml
             + '</article>';
         }).join('');
@@ -1182,7 +1299,7 @@
           const cName = (profiles[v.cIdx] && profiles[v.cIdx].name) || ('Creator ' + ((v.cIdx || 0) + 1));
 
           document.getElementById('playerTitle').textContent = v.title || 'Video Player';
-          if (subMeta) subMeta.textContent = cName + ' • Slot ' + ((typeof v.slot === 'number' ? v.slot : 0) + 1) + ' • 1080p';
+          if (subMeta) subMeta.textContent = cName + ' • Slot ' + ((typeof v.slot === 'number' ? v.slot : 0) + 1) + ' • Any Size / 1080p';
 
           videoEl.disablePictureInPicture = true;
           videoEl.setAttribute('controlsList', 'nodownload noremoteplayback noplaybackrate');
@@ -1228,8 +1345,7 @@
           playerModal.classList.remove('open');
         } catch (_) {}
       }
-
-      function syncPlanModalUi() {
+            function syncPlanModalUi() {
         try {
           const isGold = selectedPlan === 'gold';
           const amt = isGold ? 99 : 45;
@@ -1282,8 +1398,7 @@
           localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(arr));
         } catch (_) {}
       }
-
-      document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (btn) {
+            document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (b) { b.classList.remove('active'); });
           btn.classList.add('active');
@@ -1311,7 +1426,15 @@
       const closePlayerBtn = document.getElementById('closePlayerBtn');
       if (closePlayerBtn) closePlayerBtn.addEventListener('click', closeVideoPlayer);
 
-      const copyUpiBtn = document.getElementById('copyUpiBtn');
+      const avatarModal = document.getElementById('avatarZoomModal');
+      const closeAvatarBtn = document.getElementById('closeAvatarZoomBtn');
+      if (closeAvatarBtn && avatarModal) {
+        closeAvatarBtn.addEventListener('click', function () { avatarModal.classList.remove('open'); });
+        avatarModal.addEventListener('click', function (ev) {
+          if (ev.target === avatarModal) avatarModal.classList.remove('open');
+        });
+      }
+            const copyUpiBtn = document.getElementById('copyUpiBtn');
       if (copyUpiBtn) {
         copyUpiBtn.addEventListener('click', function () {
           const idText = upiId || DEFAULT_UPI;
@@ -1372,9 +1495,8 @@
             if (urlInp) urlInp.value = '';
           } catch (_) {}
         }, true);
-      }
-
-      function refreshAllViews() {
+     }
+            function refreshAllViews() {
         try { loadState(); } catch (_) {}
         try { renderCreatorBar(); } catch (_) {}
         try { renderCreatorsGrid20(); } catch (_) {}
@@ -1393,8 +1515,7 @@
       window.addEventListener('focus', function () {
         refreshAllViews();
       });
-
-      function addSupportFooter() {
+            function addSupportFooter() {
         let footer = document.getElementById('supportFooter');
         if (!footer) {
           footer = document.createElement('footer');
@@ -1425,14 +1546,13 @@
         const feed = document.getElementById('videoFeed');
         if (!feed) return;
         feed.querySelectorAll('.v-card').forEach(function (card) {
-          const badge = card.querySelector('.tier-badge');
-          if (badge && badge.classList.contains('unlocked')) {
+          const badge = card.querySelector('.tier-badge.unlocked');
+          if (badge) {
             badge.textContent = '✓ Joined • Tap to Play';
           }
         });
       }
-
-      const grid20 = document.getElementById('creatorsGrid20');
+            const grid20 = document.getElementById('creatorsGrid20');
       if (grid20) {
         grid20.addEventListener('click', function () {
           setTimeout(syncLeaveMemberButton, 70);
