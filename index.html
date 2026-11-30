@@ -35,23 +35,20 @@
       overflow-x: hidden;
     }
 
-    @keyframes gholaOrbit10s {
-      0% { transform: translate(0px, -16px) scale(1.24) rotate(0deg); }
-      25% { transform: translate(16px, 0px) scale(1.28) rotate(90deg); }
-      50% { transform: translate(0px, 16px) scale(1.24) rotate(180deg); }
-      75% { transform: translate(-16px, 0px) scale(1.28) rotate(270deg); }
-      100% { transform: translate(0px, -16px) scale(1.24) rotate(360deg); }
-    }
-
     @keyframes gholaRingSpin10s {
       0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.06); }
+      50% { transform: rotate(180deg) scale(1.07); }
       100% { transform: rotate(360deg) scale(1); }
     }
 
     @keyframes gholaSpotMove10s {
-      0% { transform: rotate(0deg) translateX(24px) rotate(0deg); }
-      100% { transform: rotate(360deg) translateX(24px) rotate(-360deg); }
+      0% { transform: rotate(0deg) translateX(25px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(25px) rotate(-360deg); }
+    }
+
+    @keyframes lockPulse10s {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
   </style>
 </head>
@@ -252,7 +249,10 @@
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
-      background: #050508;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 46, 84, 0.22), transparent 55%),
+        radial-gradient(circle at 75% 75%, rgba(255, 184, 0, 0.18), transparent 55%),
+        #07070c;
       cursor: pointer;
     }
 
@@ -267,8 +267,8 @@
 
     .card-live-video { z-index: 2; }
     .card-live-video.locked-ghola, .card-yt-preview.locked-ghola, .thumb-img.locked-ghola {
-      filter: blur(11px) brightness(0.72) saturate(1.22);
-      animation: gholaOrbit10s 10s linear infinite;
+      filter: blur(11px) brightness(0.74) saturate(1.2);
+      transform: scale(1.06);
     }
 
     .card-yt-preview { z-index: 2; border: 0; pointer-events: none; }
@@ -279,19 +279,21 @@
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 48%, rgba(255, 184, 0, 0.16), rgba(255, 46, 84, 0.1) 45%, transparent 72%);
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 184, 0, 0.18), rgba(255, 46, 84, 0.12) 45%, transparent 72%),
+        linear-gradient(125deg, transparent 35%, rgba(255, 225, 130, 0.12) 50%, transparent 65%);
     }
 
     .ghola-orbit-track {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 80px;
-      height: 80px;
-      margin: -40px 0 0 -40px;
+      width: 82px;
+      height: 82px;
+      margin: -41px 0 0 -41px;
       border-radius: 50%;
-      border: 2px dashed rgba(255, 209, 92, 0.6);
-      box-shadow: 0 0 16px rgba(255, 184, 0, 0.25);
+      border: 2px dashed rgba(255, 209, 92, 0.65);
+      box-shadow: 0 0 16px rgba(255, 184, 0, 0.28);
       animation: gholaRingSpin10s 10s linear infinite;
       pointer-events: none;
       z-index: 4;
@@ -306,7 +308,7 @@
       margin: -5px 0 0 -5px;
       border-radius: 50%;
       background: #ffd15c;
-      box-shadow: 0 0 14px #ffd15c, 0 0 20px rgba(255, 46, 84, 0.75);
+      box-shadow: 0 0 14px #ffd15c, 0 0 22px rgba(255, 46, 84, 0.78);
       animation: gholaSpotMove10s 10s linear infinite;
       pointer-events: none;
       z-index: 4;
@@ -336,6 +338,7 @@
       align-items: center;
       justify-content: center;
       font-size: 18px;
+      animation: lockPulse10s 10s ease-in-out infinite;
     }
 
     .lock-text {
@@ -436,8 +439,8 @@
       .grid-avatar-ring { width: 48px; height: 48px; font-size: 18px; }
       .channel-avatar-lg { width: 58px; height: 58px; font-size: 22px; }
     }
-      </style>
-      <body>
+    </style>
+    <body>
   <header id="topHeader" class="header">
     <div class="brand-left">
       <div class="logo-box">&#9654;</div>
@@ -613,16 +616,6 @@
         const mins = 19 + ((cIdx + slot) % 3);
         const secs = 12 + (((cIdx * 9) + (slot * 11)) % 47);
         return String(mins) + ':' + String(secs).padStart(2, '0');
-      }
-
-      function defaultAvatarSvg(name, color) {
-        const ch = getInitialLetter(name);
-        const bg = color || '#ff2e54';
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140">'
-          + '<rect width="140" height="140" rx="70" fill="' + escapeHtml(bg) + '"/>'
-          + '<text x="70" y="88" text-anchor="middle" font-size="60" font-family="sans-serif" font-weight="900" fill="#ffffff">' + escapeHtml(ch) + '</text>'
-          + '</svg>';
-        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
       }
 
       function createDefaultSlotVideo(cIdx, slot) {
@@ -1025,7 +1018,7 @@
           vidEl.src = src;
 
           function revealVideoFrame() {
-            if (thumbImg && unlocked) thumbImg.style.display = 'none';
+            if (thumbImg) thumbImg.style.display = 'none';
           }
 
           vidEl.addEventListener('loadedmetadata', function () {
@@ -1068,10 +1061,10 @@
         feed.innerHTML = list.map(function (v) {
           const unlocked = isVideoUnlocked(v);
           const tier = v.tier || 'free';
-          const fallbackSrc = isValidMediaSrc(v.thumb) ? v.thumb : defaultAvatarSvg(cName, profiles[activeCreator] && profiles[activeCreator].color);
-          const thumbTag = unlocked
-            ? ''
-            : '<img class="thumb-img locked-ghola" src="' + escapeHtml(fallbackSrc) + '" alt="">';
+          const customThumb = isValidMediaSrc(v.thumb) ? v.thumb : '';
+          const thumbTag = customThumb
+            ? '<img class="thumb-img' + (unlocked ? '' : ' locked-ghola') + '" src="' + escapeHtml(customThumb) + '" alt="">'
+            : '';
           const lockOverlay = unlocked ? '' : (
             '<div class="ghola-lightning-layer"></div>'
             + '<div class="ghola-orbit-track"></div>'
@@ -1437,3 +1430,4 @@
   </script>
 </body>
 </html>
+  
