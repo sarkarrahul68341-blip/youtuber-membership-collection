@@ -439,8 +439,8 @@
       .grid-avatar-ring { width: 48px; height: 48px; font-size: 18px; }
       .channel-avatar-lg { width: 58px; height: 58px; font-size: 22px; }
     }
-    </style>
-    <body>
+                  </style>
+                  <body>
   <header id="topHeader" class="header">
     <div class="brand-left">
       <div class="logo-box">&#9654;</div>
@@ -785,6 +785,21 @@
         const cIdx = typeof video.cIdx === 'number' ? video.cIdx : 0;
         return isCreatorPlanUnlocked(cIdx, video.tier || 'free');
       }
+
+      function hasAnyPaidPlanUnlocked(cIdx) {
+        const idx = typeof cIdx === 'number' ? cIdx : 0;
+        return (
+          localStorage.getItem('ympc_unlock_c' + idx + '_silver_v1') === '1' ||
+          localStorage.getItem('ympc_unlock_c' + idx + '_gold_v1') === '1'
+        );
+      }
+
+      function leaveCreatorMembership(cIdx) {
+        const idx = typeof cIdx === 'number' ? cIdx : 0;
+        localStorage.removeItem('ympc_unlock_c' + idx + '_silver_v1');
+        localStorage.removeItem('ympc_unlock_c' + idx + '_gold_v1');
+        refreshAllViews();
+      }
             function makeFallbackQrDataUrl(amount, upi) {
         const text = 'UPI:' + upi + ' | INR ' + amount;
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">'
@@ -917,6 +932,7 @@
         const playCount = creatorVideos.filter(function (v) { return (v.tier || 'free') === 'free'; }).length;
         const lockedCount = Math.max(0, creatorVideos.length - playCount);
         const isSub = Boolean(subscribedMap[activeCreator]);
+        const hasPaid = hasAnyPaidPlanUnlocked(activeCreator);
         const tabs = ['Videos', 'Shorts', 'Live', 'Playlists'];
 
         card.innerHTML = '<div class="channel-top-meta">'
@@ -934,6 +950,9 @@
           + '<button type="button" id="bannerSubBtn" class="ch-btn">' + (isSub ? 'Subscribed' : 'Subscribe') + '</button>'
           + '<button type="button" id="bannerJoinBtn" class="ch-btn join-btn">&#9733; Join</button>'
           + '<button type="button" id="bannerPlayBtn" class="ch-btn">Play</button>'
+          + (hasPaid
+            ? '<button type="button" id="bannerLeaveBtn" class="ch-btn" style="border-color:rgba(255,46,84,0.5);color:#ff6b86;">Leave Membership</button>'
+            : '')
           + '</div>'
           + '<div class="ch-tabs-row">'
           + tabs.map(function (t) {
@@ -960,6 +979,13 @@
           playBtn.addEventListener('click', function () {
             const firstFree = creatorVideos.find(function (v) { return (v.tier || 'free') === 'free'; }) || creatorVideos[0];
             if (firstFree) openVideoPlayer(firstFree.id);
+          });
+        }
+
+        const leaveBtn = document.getElementById('bannerLeaveBtn');
+        if (leaveBtn) {
+          leaveBtn.addEventListener('click', function () {
+            leaveCreatorMembership(activeCreator);
           });
         }
 
@@ -1430,4 +1456,3 @@
   </script>
 </body>
 </html>
-  
