@@ -132,7 +132,8 @@
 
     <a class="top-link" href="./index.html">← Open Main User Site</a>
   </div>
-    <script>
+
+  <script>
     (function () {
       const MAX_BYTES = 1024 * 1024 * 1024;
       const DB_NAME = 'ympc_media_db_v1';
@@ -195,8 +196,7 @@
           reader.readAsDataURL(file);
         });
       }
-
-      function readFileDataUrl(file) {
+          function readFileDataUrl(file) {
         return new Promise(function (resolve, reject) {
           const reader = new FileReader();
           reader.onload = function () { resolve(reader.result); };
@@ -217,7 +217,8 @@
           req.onerror = function () { resolve(null); };
         });
       }
-            async function saveBlob(id, file) {
+
+      async function saveBlob(id, file) {
         const db = await openMediaDb();
         if (!db) return false;
         return new Promise(function (resolve) {
@@ -292,8 +293,9 @@
           if (qr45Custom) localStorage.setItem('ympc_qr45_img_v1', qr45Custom);
           if (qr99Custom) localStorage.setItem('ympc_qr99_img_v1', qr99Custom);
         } catch (e) {}
-                                     }
-            function getPaymentRequests() {
+      }
+
+      function getPaymentRequests() {
         try {
           const list = JSON.parse(localStorage.getItem(REQ_STORAGE_KEY) || '[]');
           return Array.isArray(list) ? list : [];
@@ -328,20 +330,19 @@
 
         renderPaymentRequests();
         document.getElementById('reqStatus').textContent =
-          'Approved ' + reqId + ' — Creator ' + (cIdx + 1) + ' (' + (is99 ? '₹99 VIP' : '₹45 Silver') + ') unlocked & joined!';
+          'Approved ' + reqId + ' — Creator ' + (cIdx + 1) + ' (' + (is99 ? '₹99 VIP' : '₹45 Silver') + ') unlocked & kept in list!';
       }
 
       function rejectRequest(reqId) {
         const list = getPaymentRequests();
-        const target = list.find(item => item.id === reqId);
-        if (!target) return;
+        const exists = list.some(item => item.id === reqId);
+        if (!exists) return;
 
-        target.status = 'rejected';
-        target.decidedAt = new Date().toISOString();
-        savePaymentRequests(list);
+        const updatedList = list.filter(item => item.id !== reqId);
+        savePaymentRequests(updatedList);
 
         renderPaymentRequests();
-        document.getElementById('reqStatus').textContent = 'Rejected ' + reqId + '.';
+        document.getElementById('reqStatus').textContent = 'Rejected & removed ' + reqId + ' from list.';
       }
 
       function renderPaymentRequests() {
@@ -402,8 +403,8 @@
             rejectRequest(btn.getAttribute('data-reject-id'));
           });
         });
-          }
-            function populateSelectors(keepIdx) {
+    }
+                    function populateSelectors(keepIdx) {
         const cSel = document.getElementById('creatorSel');
         const prev = typeof keepIdx === 'number' ? keepIdx : (parseInt(cSel.value, 10) || 0);
         cSel.innerHTML = profiles.map(function (p, i) {
@@ -490,7 +491,8 @@
         loadSlotDetails();
       });
       document.getElementById('slotSel').addEventListener('change', loadSlotDetails);
-            document.getElementById('profPhotoInp').addEventListener('change', async function (e) {
+
+      document.getElementById('profPhotoInp').addEventListener('change', async function (e) {
         const f = e.target.files && e.target.files[0];
         if (!f) { stagedAvatar = null; return; }
         try {
