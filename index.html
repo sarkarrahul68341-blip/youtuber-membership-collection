@@ -137,43 +137,112 @@
       margin: 0 auto;
       padding: 12px 14px 0;
     }
-        .creator-strip-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
 
-    .creator-strip {
+    .quick-creator-bar {
       display: flex;
-      gap: 12px;
+      gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
+      margin-bottom: 12px;
       padding-bottom: 2px;
     }
 
-    .creator-strip::-webkit-scrollbar { display: none; }
+    .quick-creator-bar::-webkit-scrollbar { display: none; }
 
-    .creator-chip {
+    .q-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: #f4f4f6;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px 5px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .q-chip.active {
+      background: var(--gold);
+      color: #09090d;
+      border-color: var(--gold);
+    }
+
+    .q-mini-av {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .q-mini-av img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .creator-grid-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
+    }
+
+    .grid-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .grid-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .grid-plans-btn {
+      background: rgba(255, 184, 0, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(255, 184, 0, 0.38);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .creator-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px 8px;
+    }
+
+    .grid-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      min-width: 68px;
-      max-width: 74px;
+      gap: 5px;
       cursor: pointer;
-      flex-shrink: 0;
-      opacity: 0.78;
+      min-width: 0;
     }
 
-    .creator-chip.active {
-      opacity: 1;
-    }
-
-    .creator-avatar {
-      width: 54px;
-      height: 54px;
+    .grid-avatar {
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.22);
       display: flex;
@@ -186,19 +255,19 @@
       background: var(--surface-3);
     }
 
-    .creator-chip.active .creator-avatar {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(255, 46, 84, 0.35);
+    .grid-item.active .grid-avatar {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(255, 184, 0, 0.35);
     }
 
-    .creator-avatar img {
+    .grid-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
     }
 
-    .creator-label {
+    .grid-label {
       font-size: 11px;
       font-weight: 700;
       color: #e4e4e7;
@@ -209,7 +278,11 @@
       width: 100%;
     }
 
-    .channel-banner {
+    .grid-item.active .grid-label {
+      color: var(--gold-soft);
+      font-weight: 900;
+    }
+        .channel-banner {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -217,21 +290,43 @@
       margin-bottom: 14px;
     }
 
-    .channel-top {
+    .channel-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .channel-top-tag {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--gold-soft);
+    }
+
+    .channel-stats-right {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .channel-user-row {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
     .channel-big-avatar {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       border: 2px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       color: #fff;
       overflow: hidden;
@@ -292,6 +387,12 @@
       background: rgba(52, 211, 153, 0.16);
       color: #34d399;
       border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .ch-btn.leave-btn {
+      background: rgba(255, 46, 84, 0.16);
+      color: #ff758f;
+      border-color: rgba(255, 46, 84, 0.45);
     }
 
     .ch-btn.play-all-btn {
@@ -666,8 +767,14 @@
   </header>
 
   <main class="container">
-    <section class="creator-strip-wrap">
-      <div id="creatorStrip" class="creator-strip"></div>
+    <div id="quickCreatorBar" class="quick-creator-bar"></div>
+
+    <section class="creator-grid-card">
+      <div class="grid-head-row">
+        <div class="grid-title">&#128101; 20 Creator Profiles</div>
+        <button type="button" class="grid-plans-btn" id="openPlansGridBtn">Plans &#8377;45 / &#8377;99</button>
+      </div>
+      <div id="creatorGrid" class="creator-grid"></div>
     </section>
 
     <section class="channel-banner" id="channelBanner"></section>
@@ -891,6 +998,18 @@
         return false;
       }
 
+      function hasAnyCreatorMembership(cIdx) {
+        return localStorage.getItem('ympc_unlock_c' + cIdx + '_silver_v1') === '1'
+          || localStorage.getItem('ympc_unlock_c' + cIdx + '_gold_v1') === '1';
+      }
+
+      function leaveCreatorMembership(cIdx) {
+        try {
+          localStorage.removeItem('ympc_unlock_c' + cIdx + '_silver_v1');
+          localStorage.removeItem('ympc_unlock_c' + cIdx + '_gold_v1');
+        } catch (_) {}
+      }
+
       function openMediaDb() {
         return new Promise(function (resolve, reject) {
           if (!window.indexedDB) return reject(new Error('IndexedDB not supported'));
@@ -1006,21 +1125,56 @@
 
         previewTimers.set(cardId, timer);
       }
-            function renderCreatorStrip() {
-        const strip = document.getElementById('creatorStrip');
-        if (!strip) return;
-        strip.innerHTML = '';
+            function renderQuickCreatorBar() {
+        const bar = document.getElementById('quickCreatorBar');
+        if (!bar) return;
+        bar.innerHTML = '';
 
         profiles.forEach(function (prof, idx) {
-          const chip = document.createElement('div');
-          chip.className = 'creator-chip' + (idx === activeCreatorIdx ? ' active' : '');
-          chip.addEventListener('click', function () {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'q-chip' + (idx === activeCreatorIdx ? ' active' : '');
+          btn.addEventListener('click', function () {
+            activeCreatorIdx = idx;
+            renderAll();
+          });
+
+          const miniAv = document.createElement('span');
+          miniAv.className = 'q-mini-av';
+          miniAv.style.background = prof.color || '#222232';
+          if (prof.avatar) {
+            const img = document.createElement('img');
+            img.src = prof.avatar;
+            img.alt = prof.name;
+            miniAv.appendChild(img);
+          } else {
+            miniAv.textContent = (prof.name || 'C').trim().charAt(0).toUpperCase() || 'C';
+          }
+
+          const lbl = document.createElement('span');
+          lbl.textContent = prof.name || ('Creator ' + (idx + 1));
+
+          btn.appendChild(miniAv);
+          btn.appendChild(lbl);
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderCreatorGrid() {
+        const grid = document.getElementById('creatorGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        profiles.forEach(function (prof, idx) {
+          const item = document.createElement('div');
+          item.className = 'grid-item' + (idx === activeCreatorIdx ? ' active' : '');
+          item.addEventListener('click', function () {
             activeCreatorIdx = idx;
             renderAll();
           });
 
           const av = document.createElement('div');
-          av.className = 'creator-avatar';
+          av.className = 'grid-avatar';
           av.style.background = prof.color || '#222232';
           if (prof.avatar) {
             const img = document.createElement('img');
@@ -1032,12 +1186,12 @@
           }
 
           const lbl = document.createElement('div');
-          lbl.className = 'creator-label';
+          lbl.className = 'grid-label';
           lbl.textContent = prof.name || ('Creator ' + (idx + 1));
 
-          chip.appendChild(av);
-          chip.appendChild(lbl);
-          strip.appendChild(chip);
+          item.appendChild(av);
+          item.appendChild(lbl);
+          grid.appendChild(item);
         });
       }
 
@@ -1048,6 +1202,11 @@
         const isSub = Boolean(subscribedMap[activeCreatorIdx]);
         const silverUnlocked = isCreatorUnlocked(activeCreatorIdx, 'silver');
         const goldUnlocked = isCreatorUnlocked(activeCreatorIdx, 'gold');
+        const isJoined = hasAnyCreatorMembership(activeCreatorIdx);
+
+        const creatorVids = videos.filter(function (v) { return v.cIdx === activeCreatorIdx; });
+        const playCount = creatorVids.filter(function (v) { return isCreatorUnlocked(activeCreatorIdx, v.tier); }).length;
+        const lockedCount = creatorVids.length - playCount;
 
         let avatarHtml = escapeHtml((prof.name || 'C').trim().charAt(0).toUpperCase() || 'C');
         if (prof.avatar) {
@@ -1058,8 +1217,16 @@
           ? 'VIP Joined'
           : (silverUnlocked ? 'Silver Active' : 'Join');
 
+        const leaveBtnHtml = isJoined
+          ? '<button type="button" class="ch-btn leave-btn" id="leaveChannelBtn">Leave</button>'
+          : '';
+
         banner.innerHTML = `
-          <div class="channel-top">
+          <div class="channel-top-bar">
+            <div class="channel-top-tag">MEMBERSHIP CHANNEL</div>
+            <div class="channel-stats-right">${playCount} Play &bull; ${lockedCount} Locked</div>
+          </div>
+          <div class="channel-user-row">
             <div class="channel-big-avatar" style="background:${escapeHtml(prof.color || '#222232')};">${avatarHtml}</div>
             <div style="min-width:0;flex:1;">
               <div class="channel-name">${escapeHtml(prof.name)}</div>
@@ -1068,7 +1235,8 @@
           </div>
           <div class="channel-actions">
             <button type="button" class="ch-btn ${isSub ? 'sub-active' : ''}" id="subChannelBtn">${isSub ? 'Subscribed' : 'Subscribe'}</button>
-            <button type="button" class="ch-btn join-btn ${goldUnlocked ? 'join-active' : ''}" id="joinChannelBtn">&#9733; ${joinText}</button>
+            <button type="button" class="ch-btn join-btn ${isJoined ? 'join-active' : ''}" id="joinChannelBtn">&#9733; ${joinText}</button>
+            ${leaveBtnHtml}
             <button type="button" class="ch-btn play-all-btn" id="playFirstBtn">&#9654; Play</button>
           </div>
         `;
@@ -1082,6 +1250,14 @@
         document.getElementById('joinChannelBtn').addEventListener('click', function () {
           openPlansModal(goldUnlocked ? 'gold' : 'silver');
         });
+
+        const leaveBtn = document.getElementById('leaveChannelBtn');
+        if (leaveBtn) {
+          leaveBtn.addEventListener('click', function () {
+            leaveCreatorMembership(activeCreatorIdx);
+            renderAll();
+          });
+        }
 
         document.getElementById('playFirstBtn').addEventListener('click', function () {
           const firstFree = videos.find(function (v) {
@@ -1226,7 +1402,8 @@
       }
 
       function renderAll() {
-        renderCreatorStrip();
+        renderQuickCreatorBar();
+        renderCreatorGrid();
         renderChannelBanner();
         renderVideoFeed();
       }
@@ -1311,6 +1488,10 @@
       });
 
       document.getElementById('openPlansTopBtn').addEventListener('click', function () {
+        openPlansModal('silver');
+      });
+
+      document.getElementById('openPlansGridBtn').addEventListener('click', function () {
         openPlansModal('silver');
       });
 
