@@ -481,7 +481,7 @@
     .action-unlock {
       background: var(--gold);
       color: #09090d;
-      }
+    }
         .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -755,15 +755,17 @@
           .replace(/'/g, '&#39;');
       }
 
+      function formatDuration(sec) {
+        if (!isFinite(sec) || sec <= 0) return '';
+        const total = Math.round(sec);
+        const mins = Math.floor(total / 60);
+        const rem = total % 60;
+        return (mins < 10 ? '0' : '') + mins + ':' + (rem < 10 ? '0' : '') + rem;
+      }
+
       function defaultTierForSlot(slot) {
         if (slot < 3) return 'free';
         return slot % 2 === 0 ? 'gold' : 'silver';
-      }
-
-      function defaultDurationForSlot(cIdx, slot) {
-        const mins = 12 + ((cIdx * 3 + slot) % 14);
-        const secs = ((cIdx * 17 + slot * 11) % 59) + 1;
-        return mins + ':' + (secs < 10 ? '0' : '') + secs;
       }
 
       function buildDefaultProfiles() {
@@ -798,7 +800,7 @@
               title: 'Creator ' + (c + 1) + ' — ' + (isPlay ? ('Play ' + (s + 1)) : ('Member Episode ' + (s + 1))),
               tier: defaultTierForSlot(s),
               thumb: '',
-              dur: defaultDurationForSlot(c, s),
+              dur: '',
               url: '',
               isLocal: false
             });
@@ -860,6 +862,7 @@
                   dbKey: sv.dbKey || id,
                   cIdx: cIdx,
                   slot: slot,
+                  dur: typeof sv.dur === 'string' ? sv.dur : '',
                   isLocal: Boolean(sv.isLocal || sv.url === 'local://indexeddb')
                 });
               });
@@ -1003,7 +1006,7 @@
 
         previewTimers.set(cardId, timer);
       }
-        function renderCreatorStrip() {
+            function renderCreatorStrip() {
         const strip = document.getElementById('creatorStrip');
         if (!strip) return;
         strip.innerHTML = '';
@@ -1147,7 +1150,15 @@
 
           const durPill = document.createElement('div');
           durPill.className = 'dur-pill';
-          durPill.textContent = vid.dur || '12:00';
+          durPill.textContent = vid.dur || '--:--';
+
+          vidEl.addEventListener('loadedmetadata', function () {
+            const realFormatted = formatDuration(vidEl.duration);
+            if (realFormatted) {
+              durPill.textContent = realFormatted;
+              vid.dur = realFormatted;
+            }
+          });
 
           thumbWrap.appendChild(vidEl);
           thumbWrap.appendChild(centerBtn);
