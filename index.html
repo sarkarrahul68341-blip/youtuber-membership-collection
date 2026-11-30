@@ -125,7 +125,7 @@
     }
 
     .c-btn.active { background: var(--gold); color: #09090d; border-color: var(--gold); }
-    .c-btn-avatar { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+    .c-btn-avatar { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; object-position: center top; }
 
     .profiles-panel, .channel-banner-wrap {
       max-width: 640px;
@@ -231,8 +231,8 @@
     }
 
     .ch-tab-item.active { color: #fff; font-weight: 800; border-bottom: 2px solid #fff; padding-bottom: 3px; }
-      </style>
-        <style>
+  </style>
+    <style>
     .feed { max-width: 640px; margin: 14px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
 
     .v-card {
@@ -265,18 +265,19 @@
       object-position: center top;
     }
 
+    .card-live-video { z-index: 2; }
     .card-live-video.locked-ghola, .card-yt-preview.locked-ghola, .thumb-img.locked-ghola {
       filter: blur(11px) brightness(0.72) saturate(1.22);
       animation: gholaOrbit10s 10s linear infinite;
     }
 
-    .card-yt-preview { border: 0; pointer-events: none; }
+    .card-yt-preview { z-index: 2; border: 0; pointer-events: none; }
     .card-yt-preview.unlocked-live { pointer-events: auto; }
 
     .ghola-lightning-layer {
       position: absolute;
       inset: 0;
-      z-index: 2;
+      z-index: 3;
       pointer-events: none;
       background: radial-gradient(circle at 50% 48%, rgba(255, 184, 0, 0.16), rgba(255, 46, 84, 0.1) 45%, transparent 72%);
     }
@@ -293,7 +294,7 @@
       box-shadow: 0 0 16px rgba(255, 184, 0, 0.25);
       animation: gholaRingSpin10s 10s linear infinite;
       pointer-events: none;
-      z-index: 3;
+      z-index: 4;
     }
 
     .ghola-orbit-dot {
@@ -308,13 +309,13 @@
       box-shadow: 0 0 14px #ffd15c, 0 0 20px rgba(255, 46, 84, 0.75);
       animation: gholaSpotMove10s 10s linear infinite;
       pointer-events: none;
-      z-index: 3;
+      z-index: 4;
     }
 
     .lock-center {
       position: absolute;
       inset: 0;
-      z-index: 4;
+      z-index: 5;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -350,7 +351,7 @@
     .card-mute-btn, .dur-tag {
       position: absolute;
       bottom: 8px;
-      z-index: 4;
+      z-index: 6;
       font-size: 11px;
       font-weight: 800;
       color: #fff;
@@ -435,8 +436,8 @@
       .grid-avatar-ring { width: 48px; height: 48px; font-size: 18px; }
       .channel-avatar-lg { width: 58px; height: 58px; font-size: 22px; }
     }
-        </style>
-        <body>
+      </style>
+      <body>
   <header id="topHeader" class="header">
     <div class="brand-left">
       <div class="logo-box">&#9654;</div>
@@ -986,6 +987,7 @@
         if (!cardEl || !video) return;
         const wrap = cardEl.querySelector('.thumb-wrap');
         const durBadge = cardEl.querySelector('.dur-tag');
+        const thumbImg = cardEl.querySelector('.thumb-img');
         if (!wrap) return;
 
         let src = (video.url || '').trim();
@@ -1000,6 +1002,7 @@
         if (existingMedia) existingMedia.remove();
 
         if (ytId) {
+          if (thumbImg) thumbImg.style.display = 'none';
           const iframe = document.createElement('iframe');
           iframe.className = 'card-yt-preview ' + (unlocked ? 'unlocked-live' : 'locked-ghola');
           iframe.title = video.title || 'Preview';
@@ -1019,8 +1022,11 @@
           vidEl.setAttribute('controlsList', 'nodownload noremoteplayback noplaybackrate');
           vidEl.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
           vidEl.preload = 'metadata';
-          if (isValidMediaSrc(video.thumb)) vidEl.poster = video.thumb;
           vidEl.src = src;
+
+          function revealVideoFrame() {
+            if (thumbImg && unlocked) thumbImg.style.display = 'none';
+          }
 
           vidEl.addEventListener('loadedmetadata', function () {
             if (isFinite(vidEl.duration) && vidEl.duration > 0) {
@@ -1032,11 +1038,14 @@
               const offset = ((video.cIdx || 0) * 19 + (video.slot || 0) * 23) % Math.max(1, Math.floor(vidEl.duration - 10));
               try { vidEl.currentTime = offset; } catch (_) {}
             }
-            vidEl.play().catch(function () {});
+            vidEl.play().then(revealVideoFrame).catch(function () {});
           });
 
+          vidEl.addEventListener('loadeddata', revealVideoFrame);
+          vidEl.addEventListener('playing', revealVideoFrame);
+
           wrap.insertBefore(vidEl, wrap.firstChild);
-          vidEl.play().catch(function () {});
+          vidEl.play().then(revealVideoFrame).catch(function () {});
         }
       }
 
@@ -1060,6 +1069,9 @@
           const unlocked = isVideoUnlocked(v);
           const tier = v.tier || 'free';
           const fallbackSrc = isValidMediaSrc(v.thumb) ? v.thumb : defaultAvatarSvg(cName, profiles[activeCreator] && profiles[activeCreator].color);
+          const thumbTag = unlocked
+            ? ''
+            : '<img class="thumb-img locked-ghola" src="' + escapeHtml(fallbackSrc) + '" alt="">';
           const lockOverlay = unlocked ? '' : (
             '<div class="ghola-lightning-layer"></div>'
             + '<div class="ghola-orbit-track"></div>'
@@ -1080,7 +1092,7 @@
 
           return '<article class="v-card" data-card-vid="' + escapeHtml(v.id) + '">'
             + '<div class="thumb-wrap" data-vid="' + escapeHtml(v.id) + '" data-unlocked="' + (unlocked ? '1' : '0') + '" data-tier="' + escapeHtml(tier) + '">'
-            + '<img class="thumb-img' + (unlocked ? '' : ' locked-ghola') + '" src="' + escapeHtml(fallbackSrc) + '" alt="">'
+            + thumbTag
             + lockOverlay
             + muteBtn
             + '<span class="dur-tag">' + escapeHtml(v.dur || getDefaultLongDuration(activeCreator, v.slot || 0)) + '</span>'
