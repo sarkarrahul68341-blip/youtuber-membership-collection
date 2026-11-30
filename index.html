@@ -2,652 +2,295 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>YouTuber Membership Premium Collection</title>
   <style>
     :root {
       --bg: #09090d;
-      --bg-elevated: #0d0d13;
-      --bg-deep: #07070b;
       --surface: #13131c;
       --surface-2: #191925;
-      --surface-3: #20202e;
-      --surface-hover: #242434;
-      --border: rgba(255, 255, 255, 0.11);
-      --border-subtle: rgba(255, 255, 255, 0.07);
-      --border-strong: rgba(255, 255, 255, 0.22);
+      --surface-3: #222232;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
       --text: #f4f4f6;
-      --text-soft: #d4d4d8;
       --muted: #a1a1aa;
-      --muted-dim: #71717a;
       --accent: #ff2e54;
-      --accent-hover: #ff4366;
       --accent-soft: #ff6b86;
-      --accent-glow: rgba(255, 46, 84, 0.36);
       --gold: #ffb800;
-      --gold-hover: #ffc426;
       --gold-soft: #ffd15c;
-      --gold-glow: rgba(255, 184, 0, 0.30);
       --green: #34d399;
-      --green-soft: #6ee7b7;
-      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.5);
-      --shadow-modal: 0 24px 54px rgba(0, 0, 0, 0.72);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
-      --radius-pill: 999px;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg);
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 0 0 56px 0;
+      padding: 0 0 56px;
       background:
-        radial-gradient(circle at 18% 8%, rgba(255, 46, 84, 0.14), transparent 36%),
-        radial-gradient(circle at 84% 14%, rgba(255, 184, 0, 0.11), transparent 38%),
-        radial-gradient(circle at 50% 62%, rgba(255, 92, 130, 0.06), transparent 48%),
+        radial-gradient(circle at 18% 8%, rgba(255, 46, 84, 0.16), transparent 38%),
+        radial-gradient(circle at 84% 14%, rgba(255, 184, 0, 0.13), transparent 40%),
         var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-    }
-
-    button,
-    input,
-    video,
-    iframe {
-      font-family: inherit;
-    }
-
     @keyframes gholaOrbit10s {
-      0% {
-        transform: translate(0px, -18px) scale(1.25) rotate(0deg);
-      }
-      12.5% {
-        transform: translate(13px, -13px) scale(1.27) rotate(45deg);
-      }
-      25% {
-        transform: translate(18px, 0px) scale(1.29) rotate(90deg);
-      }
-      37.5% {
-        transform: translate(13px, 13px) scale(1.27) rotate(135deg);
-      }
-      50% {
-        transform: translate(0px, 18px) scale(1.25) rotate(180deg);
-      }
-      62.5% {
-        transform: translate(-13px, 13px) scale(1.27) rotate(225deg);
-      }
-      75% {
-        transform: translate(-18px, 0px) scale(1.29) rotate(270deg);
-      }
-      87.5% {
-        transform: translate(-13px, -13px) scale(1.27) rotate(315deg);
-      }
-      100% {
-        transform: translate(0px, -18px) scale(1.25) rotate(360deg);
-      }
+      0% { transform: translate(0px, -16px) scale(1.24) rotate(0deg); }
+      25% { transform: translate(16px, 0px) scale(1.28) rotate(90deg); }
+      50% { transform: translate(0px, 16px) scale(1.24) rotate(180deg); }
+      75% { transform: translate(-16px, 0px) scale(1.28) rotate(270deg); }
+      100% { transform: translate(0px, -16px) scale(1.24) rotate(360deg); }
     }
 
     @keyframes gholaRingSpin10s {
-      0% {
-        transform: rotate(0deg) scale(1);
-      }
-      50% {
-        transform: rotate(180deg) scale(1.06);
-      }
-      100% {
-        transform: rotate(360deg) scale(1);
-      }
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1); }
     }
 
     @keyframes gholaSpotMove10s {
-      0% {
-        transform: rotate(0deg) translateX(26px) rotate(0deg);
-      }
-      100% {
-        transform: rotate(360deg) translateX(26px) rotate(-360deg);
-      }
+      0% { transform: rotate(0deg) translateX(24px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(24px) rotate(-360deg); }
     }
-
-    @keyframes lightningPulse {
-      0%, 100% {
-        opacity: 0.55;
-      }
-      50% {
-        opacity: 0.95;
-      }
-    }
-
+  </style>
+</head>
+  <style>
     .header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(255, 46, 84, 0.16), transparent 45%),
-        rgba(13, 13, 19, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(13, 13, 19, 0.96);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
 
     .logo-box {
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #ff2e54 0%, #ff8a3d 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #ff2e54, #ff8a3d);
+      color: #fff;
       font-weight: 900;
-      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 18px var(--accent-glow), 0 6px 14px rgba(0, 0, 0, 0.4);
-      user-select: none;
+      box-shadow: 0 0 16px rgba(255, 46, 84, 0.35);
     }
 
-    .brand-text-wrap {
-      min-width: 0;
-      flex: 1;
-    }
+    .site-title { font-size: 14px; font-weight: 900; color: #fff; }
+    .site-sub { font-size: 11px; color: var(--muted); }
 
-    .site-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-shadow: 0 0 14px rgba(255, 255, 255, 0.14);
-    }
-
-    .site-sub {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-pills {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      margin-top: 11px;
-    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 
     .pill {
       background: var(--surface-2);
       color: #e4e4e7;
       border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
+      border-radius: 999px;
       padding: 6px 12px;
       font-size: 12px;
       font-weight: 800;
-      line-height: 1.2;
-      cursor: pointer;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
-      user-select: none;
+      cursor: pointer;
     }
 
-    .pill:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-3);
-    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .pill.plans-pill { border-color: rgba(255, 184, 0, 0.5); color: var(--gold-soft); }
 
-    .pill:active {
-      transform: scale(0.98);
-    }
-
-    .pill.active {
-      background: linear-gradient(135deg, #ff2e54 0%, #ff5a76 100%);
-      border-color: rgba(255, 130, 152, 0.65);
-      color: #ffffff;
-      box-shadow: 0 0 16px var(--accent-glow);
-    }
-
-    .pill.plans-pill {
-      border-color: rgba(255, 184, 0, 0.52);
-      color: var(--gold-soft);
-      background: radial-gradient(circle at 50% 0%, rgba(255, 184, 0, 0.18), rgba(255, 184, 0, 0.06));
-      box-shadow: 0 0 12px rgba(255, 184, 0, 0.14);
-    }
-
-    .pill.plans-pill:hover {
-      background: rgba(255, 184, 0, 0.16);
-      border-color: rgba(255, 184, 0, 0.72);
-    }
-        .creator-bar {
+    .creator-bar {
       display: flex;
-      align-items: center;
       gap: 8px;
       overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       padding: 10px 14px;
-      background:
-        linear-gradient(90deg, rgba(255, 184, 0, 0.06), rgba(255, 46, 84, 0.06), rgba(255, 184, 0, 0.06)),
-        var(--bg-deep);
+      background: #07070b;
       border-bottom: 1px solid var(--border);
-      scrollbar-width: thin;
-      scrollbar-color: var(--surface-3) transparent;
-    }
-
-    .creator-bar::-webkit-scrollbar {
-      height: 5px;
-    }
-
-    .creator-bar::-webkit-scrollbar-thumb {
-      background: var(--surface-3);
-      border-radius: var(--radius-pill);
     }
 
     .c-btn {
       background: var(--surface);
-      color: var(--text-soft);
+      color: #e4e4e7;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       font-size: 11px;
       font-weight: 800;
-      line-height: 1.2;
-      cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
     }
 
-    .c-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-2);
-    }
+    .c-btn.active { background: var(--gold); color: #09090d; border-color: var(--gold); }
+    .c-btn-avatar { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
 
-    .c-btn.active {
-      background: linear-gradient(135deg, #ffb800 0%, #ffd55c 100%);
-      color: #09090d;
-      border-color: rgba(255, 224, 130, 0.85);
-      box-shadow: 0 0 16px var(--gold-glow);
-    }
-
-    .c-btn-avatar {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .profiles-panel {
+    .profiles-panel, .channel-banner-wrap {
       max-width: 640px;
       margin: 14px auto 0;
       padding: 0 14px;
     }
 
-    .profiles-card {
-      position: relative;
+    .profiles-card, .channel-banner-card {
       background:
-        radial-gradient(circle at 85% 12%, rgba(255, 184, 0, 0.11), transparent 45%),
-        radial-gradient(circle at 12% 90%, rgba(255, 46, 84, 0.09), transparent 48%),
+        radial-gradient(circle at 85% 15%, rgba(255, 184, 0, 0.11), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(255, 46, 84, 0.09), transparent 45%),
         var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 16px;
       padding: 14px;
-      box-shadow: var(--shadow-card), 0 0 24px rgba(255, 184, 0, 0.05);
     }
 
-    .profiles-top-row {
+    .profiles-top-row, .channel-top-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .profiles-heading {
-      font-size: 14px;
-      font-weight: 900;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
-    }
+    .profiles-heading { font-size: 14px; font-weight: 900; color: #fff; }
 
     .plans-mini-btn {
-      background: linear-gradient(135deg, #ffb800 0%, #ffd24c 100%);
+      background: var(--gold);
       color: #09090d;
       border: none;
-      border-radius: var(--radius-pill);
+      border-radius: 999px;
       padding: 6px 12px;
       font-size: 11px;
       font-weight: 900;
       cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 0 14px var(--gold-glow);
     }
 
     .creators-grid-20 {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px 8px;
+      gap: 10px 6px;
     }
 
     .grid-profile-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 6px;
+      gap: 5px;
       background: transparent;
       border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 6px 3px;
-      cursor: pointer;
-      color: var(--text-soft);
-      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .grid-profile-item:hover {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .grid-profile-item.active {
-      border-color: var(--gold);
-      background: radial-gradient(circle at 50% 35%, rgba(255, 184, 0, 0.18), rgba(255, 184, 0, 0.05));
-      box-shadow: 0 0 16px rgba(255, 184, 0, 0.18);
-    }
-
-    .grid-avatar-ring {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 900;
-      color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-      flex-shrink: 0;
-    }
-
-    .grid-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .grid-profile-name {
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1.25;
+      border-radius: 12px;
+      padding: 5px 2px;
       color: #e4e4e7;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      cursor: pointer;
     }
 
-    .channel-banner-wrap {
-      max-width: 640px;
-      margin: 14px auto 0;
-      padding: 0 14px;
-    }
+    .grid-profile-item.active { border-color: var(--gold); background: rgba(255, 184, 0, 0.08); }
 
-    .channel-banner-card {
-      background:
-        radial-gradient(circle at 15% 18%, rgba(255, 46, 84, 0.15), transparent 48%),
-        radial-gradient(circle at 88% 25%, rgba(255, 184, 0, 0.11), transparent 44%),
-        var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      box-shadow: var(--shadow-card), 0 0 26px rgba(255, 46, 84, 0.07);
-    }
-
-    .channel-top-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--gold-soft);
-      margin-bottom: 12px;
-    }
-
-    .channel-slot-summary {
-      color: var(--text-soft);
-      letter-spacing: 0;
-    }
-
-    .channel-profile-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .channel-avatar-lg {
-      width: 68px;
-      height: 68px;
+    .grid-avatar-ring, .channel-avatar-lg {
       border-radius: 50%;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
       font-weight: 900;
-      color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 0 18px rgba(255, 46, 84, 0.22);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.2);
       flex-shrink: 0;
     }
 
-    .channel-info-col {
-      min-width: 0;
-      flex: 1;
-    }
+    .grid-avatar-ring { width: 52px; height: 52px; font-size: 19px; }
+    .channel-avatar-lg { width: 64px; height: 64px; font-size: 24px; }
+    .grid-avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .grid-profile-name { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-    .channel-title-txt {
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.25;
-      text-shadow: 0 0 14px rgba(255, 255, 255, 0.12);
-    }
-
-    .channel-stats-txt {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .channel-action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .channel-profile-row { display: flex; align-items: center; gap: 12px; }
+    .channel-title-txt { font-size: 17px; font-weight: 900; color: #fff; }
+    .channel-stats-txt { font-size: 12px; color: var(--muted); }
+    .channel-action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
     .ch-btn {
       background: var(--surface-2);
-      color: #ffffff;
+      color: #fff;
       border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 7px 14px;
+      border-radius: 999px;
+      padding: 6px 13px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .ch-btn.join-btn {
-      background: linear-gradient(135deg, #ffb800 0%, #ffd34e 100%);
-      color: #09090d;
-      border-color: rgba(255, 224, 130, 0.8);
-      box-shadow: 0 0 14px var(--gold-glow);
-    }
+    .ch-btn.join-btn { background: var(--gold); color: #09090d; border-color: var(--gold); }
 
     .ch-tabs-row {
       display: flex;
-      gap: 18px;
-      margin-top: 14px;
+      gap: 16px;
+      margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 12px;
-      font-weight: 700;
       color: var(--muted);
     }
 
-    .ch-tab-item.active {
-      color: #ffffff;
-      font-weight: 800;
-      border-bottom: 2px solid #ffffff;
-      padding-bottom: 4px;
-                        }
-          .feed {
-      max-width: 640px;
-      margin: 14px auto;
-      padding: 0 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .ch-tab-item.active { color: #fff; font-weight: 800; border-bottom: 2px solid #fff; padding-bottom: 3px; }
+      </style>
+        <style>
+    .feed { max-width: 640px; margin: 14px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
 
     .v-card {
       background:
-        radial-gradient(circle at 10% 10%, rgba(255, 46, 84, 0.08), transparent 45%),
-        radial-gradient(circle at 90% 90%, rgba(255, 184, 0, 0.06), transparent 45%),
+        radial-gradient(circle at 12% 10%, rgba(255, 46, 84, 0.08), transparent 45%),
+        radial-gradient(circle at 88% 90%, rgba(255, 184, 0, 0.06), transparent 45%),
         var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+      border-radius: 16px;
       padding: 10px;
-      box-shadow: var(--shadow-card), 0 0 20px rgba(255, 46, 84, 0.05);
-      transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
-    }
-
-    .v-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-card), 0 0 24px rgba(255, 184, 0, 0.1);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
     .thumb-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       overflow: hidden;
       background: #050508;
       cursor: pointer;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
     }
 
-    .card-live-video,
-    .card-yt-preview,
-    .thumb-img {
+    .card-live-video, .card-yt-preview, .thumb-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
-      display: block;
     }
 
-    .card-live-video {
-      background: #050508;
-    }
-
-    .card-live-video.unlocked-live {
-      transform: scale(1.01);
-    }
-
-    .card-live-video.locked-ghola,
-    .card-yt-preview.locked-ghola,
-    .thumb-img.locked-ghola {
-      filter: blur(11px) brightness(0.72) saturate(1.24);
+    .card-live-video.locked-ghola, .card-yt-preview.locked-ghola, .thumb-img.locked-ghola {
+      filter: blur(11px) brightness(0.72) saturate(1.22);
       animation: gholaOrbit10s 10s linear infinite;
-      will-change: transform;
     }
+
+    .card-yt-preview { border: 0; pointer-events: none; }
+    .card-yt-preview.unlocked-live { pointer-events: auto; }
 
     .ghola-lightning-layer {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(255, 184, 0, 0.16), rgba(255, 46, 84, 0.1) 42%, transparent 72%);
-      animation: lightningPulse 3.2s ease-in-out infinite;
+      background: radial-gradient(circle at 50% 48%, rgba(255, 184, 0, 0.16), rgba(255, 46, 84, 0.1) 45%, transparent 72%);
     }
 
     .ghola-orbit-track {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 82px;
-      height: 82px;
-      margin-left: -41px;
-      margin-top: -41px;
+      width: 80px;
+      height: 80px;
+      margin: -40px 0 0 -40px;
       border-radius: 50%;
-      border: 2px dashed rgba(255, 209, 92, 0.58);
-      box-shadow: 0 0 18px rgba(255, 184, 0, 0.25), inset 0 0 12px rgba(255, 46, 84, 0.22);
+      border: 2px dashed rgba(255, 209, 92, 0.6);
+      box-shadow: 0 0 16px rgba(255, 184, 0, 0.25);
       animation: gholaRingSpin10s 10s linear infinite;
       pointer-events: none;
       z-index: 3;
@@ -657,41 +300,15 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 11px;
-      height: 11px;
-      margin-left: -5.5px;
-      margin-top: -5.5px;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 10%, #ffd15c 55%, #ff2e54 100%);
-      box-shadow: 0 0 14px #ffd15c, 0 0 22px rgba(255, 46, 84, 0.75);
+      background: #ffd15c;
+      box-shadow: 0 0 14px #ffd15c, 0 0 20px rgba(255, 46, 84, 0.75);
       animation: gholaSpotMove10s 10s linear infinite;
       pointer-events: none;
       z-index: 3;
-    }
-
-    .card-yt-preview {
-      border: 0;
-      pointer-events: none;
-    }
-
-    .card-yt-preview.unlocked-live {
-      pointer-events: auto;
-    }
-
-    .card-mute-btn {
-      position: absolute;
-      left: 8px;
-      bottom: 8px;
-      z-index: 4;
-      background: rgba(9, 9, 13, 0.84);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
     }
 
     .lock-center {
@@ -702,15 +319,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       text-align: center;
-      padding: 12px;
-      background: rgba(9, 9, 13, 0.18);
+      padding: 10px;
     }
 
     .lock-ring {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 2.5px solid var(--gold);
       background: rgba(9, 9, 13, 0.86);
@@ -719,7 +335,6 @@
       align-items: center;
       justify-content: center;
       font-size: 18px;
-      box-shadow: 0 0 20px var(--gold-glow), 0 6px 18px rgba(0, 0, 0, 0.55);
     }
 
     .lock-text {
@@ -727,38 +342,25 @@
       font-weight: 800;
       color: var(--gold-soft);
       background: rgba(9, 9, 13, 0.9);
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 184, 0, 0.45);
-      box-shadow: 0 0 14px rgba(255, 184, 0, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 184, 0, 0.4);
     }
 
-    .dur-tag {
+    .card-mute-btn, .dur-tag {
       position: absolute;
-      right: 8px;
       bottom: 8px;
       z-index: 4;
-      background: rgba(0, 0, 0, 0.86);
-      color: #ffffff;
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 6px;
-      letter-spacing: 0.02em;
+      color: #fff;
     }
 
-    .v-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      margin: 10px 4px 2px;
-    }
+    .card-mute-btn { left: 8px; background: rgba(9, 9, 13, 0.84); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+    .dur-tag { right: 8px; background: rgba(0, 0, 0, 0.86); padding: 3px 7px; border-radius: 6px; }
 
-    .v-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0 4px 8px;
-    }
+    .v-title { font-size: 14px; font-weight: 800; margin: 10px 4px 2px; }
+    .v-meta { font-size: 12px; color: var(--muted); margin: 0 4px 8px; }
 
     .tier-badge {
       display: inline-flex;
@@ -767,40 +369,16 @@
       font-size: 11px;
       font-weight: 800;
       padding: 5px 10px;
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       margin: 0 4px 4px;
       cursor: pointer;
-      user-select: none;
-      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
     }
 
-    .tier-badge:active {
-      transform: scale(0.98);
-    }
+    .tier-badge.silver { background: rgba(255, 184, 0, 0.14); color: var(--gold-soft); }
+    .tier-badge.gold { background: rgba(255, 46, 84, 0.16); color: var(--accent-soft); }
+    .tier-badge.unlocked { background: rgba(52, 211, 153, 0.16); color: var(--green); }
 
-    .tier-badge.free {
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--green);
-    }
-
-    .tier-badge.silver {
-      background: rgba(255, 184, 0, 0.14);
-      color: var(--gold-soft);
-      box-shadow: 0 0 10px rgba(255, 184, 0, 0.1);
-    }
-
-    .tier-badge.gold {
-      background: rgba(255, 46, 84, 0.16);
-      color: var(--accent-soft);
-      box-shadow: 0 0 10px rgba(255, 46, 84, 0.12);
-    }
-
-    .tier-badge.unlocked {
-      background: rgba(52, 211, 153, 0.16);
-      color: var(--green);
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.12);
-    }
-        .modal-backdrop {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
@@ -811,247 +389,60 @@
       padding: 14px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: 100%;
       max-width: 440px;
       max-height: 90vh;
       overflow-y: auto;
-      background:
-        radial-gradient(circle at 85% 10%, rgba(255, 184, 0, 0.12), transparent 45%),
-        radial-gradient(circle at 15% 90%, rgba(255, 46, 84, 0.12), transparent 45%),
-        #14141d;
+      background: #14141d;
       border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
+      border-radius: 20px;
       padding: 16px;
-      box-shadow: var(--shadow-modal), 0 0 28px rgba(255, 184, 0, 0.08);
     }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 900; }
+    .modal-close { background: #222230; color: #fff; border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 9px; cursor: pointer; font-weight: 900; }
 
-    .modal-head h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-    }
+    .plan-toggle, .upi-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .plan-toggle { margin-bottom: 10px; }
+    .plan-btn { padding: 9px; border-radius: 10px; border: 1px solid var(--border); background: #0d0d14; color: #d4d4d8; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .plan-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .plan-desc { font-size: 12px; color: #d4d4d8; margin-bottom: 12px; }
 
-    .modal-close {
-      background: #222230;
-      color: #ffffff;
-      border: 1px solid var(--border);
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-weight: 900;
-      font-size: 16px;
-      line-height: 1;
-    }
+    .qr-box { background: #0c0c12; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 12px; }
+    .qr-badge { font-size: 11px; font-weight: 900; color: var(--gold-soft); margin-bottom: 8px; }
+    .qr-img { width: 170px; height: 170px; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px; }
+    .upi-line { font-size: 12px; color: #d4d4d8; margin-top: 8px; }
+    .upi-id-txt { font-size: 12px; font-weight: 800; color: var(--green); margin-top: 2px; }
+    .upi-actions { margin-top: 10px; }
+    .upi-btn { padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: #1b1b26; color: #fff; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .upi-btn.primary { background: var(--accent); border-color: var(--accent); }
 
-    .plan-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .field-lbl { display: block; font-size: 12px; font-weight: 700; color: #d4d4d8; margin: 10px 0 5px; }
+    .utr-inp { width: 100%; padding: 10px 12px; border-radius: 12px; background: #0b0b11; border: 1px solid var(--border); color: #fff; font-size: 13px; }
+    .submit-pay-btn { width: 100%; padding: 11px; border: none; border-radius: 12px; background: var(--gold); color: #09090d; font-size: 13px; font-weight: 900; cursor: pointer; margin-top: 12px; }
+    .pay-msg { font-size: 12px; min-height: 18px; margin-top: 8px; color: var(--accent-soft); }
+    .msg-ok { color: var(--green) !important; }
 
-    .plan-btn {
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0d0d14;
-      color: var(--text-soft);
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .plan-btn.active {
-      background: linear-gradient(135deg, #ff2e54 0%, #ff5c77 100%);
-      border-color: rgba(255, 130, 152, 0.65);
-      color: #ffffff;
-      box-shadow: 0 0 14px var(--accent-glow);
-    }
-
-    .plan-desc {
-      font-size: 12px;
-      color: var(--text-soft);
-      line-height: 1.45;
-      margin-bottom: 12px;
-    }
-
-    .qr-box {
-      background: #0c0c12;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .qr-badge {
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--gold-soft);
-      margin-bottom: 8px;
-    }
-
-    .qr-img {
-      width: 170px;
-      height: 170px;
-      object-fit: contain;
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 6px;
-    }
-
-    .upi-line {
-      font-size: 12px;
-      color: var(--text-soft);
-      margin-top: 8px;
-    }
-
-    .upi-id-txt {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--green);
-      margin-top: 2px;
-      word-break: break-all;
-    }
-
-    .upi-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .upi-btn {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #1b1b26;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .upi-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .field-lbl {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-      margin: 10px 0 5px;
-    }
-
-    .utr-inp {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: #0b0b11;
-      border: 1px solid var(--border);
-      color: #ffffff;
-      font-size: 13px;
-    }
-
-    .utr-inp:focus {
-      outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 12px rgba(255, 184, 0, 0.16);
-    }
-
-    .submit-pay-btn {
-      width: 100%;
-      padding: 11px 12px;
-      border: none;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #ffb800 0%, #ffd34e 100%);
-      color: #09090d;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-      margin-top: 12px;
-      box-shadow: 0 0 16px var(--gold-glow);
-    }
-
-    .pay-msg {
-      font-size: 12px;
-      min-height: 18px;
-      margin-top: 8px;
-      color: var(--accent-soft);
-    }
-
-    .msg-ok {
-      color: var(--green) !important;
-    }
-
-    .footer-help {
-      max-width: 640px;
-      margin: 24px auto 0;
-      padding: 12px 14px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .footer-help a {
-      color: var(--gold-soft);
-      text-decoration: none;
-      font-weight: 700;
-    }
+    .footer-help { max-width: 640px; margin: 24px auto 0; padding: 12px 14px; text-align: center; font-size: 12px; color: var(--muted); }
+    .footer-help a { color: var(--gold-soft); text-decoration: none; font-weight: 700; }
 
     @media (max-width: 420px) {
-      .creators-grid-20 {
-        gap: 10px 4px;
-      }
-
-      .grid-avatar-ring {
-        width: 48px;
-        height: 48px;
-        font-size: 18px;
-      }
-
-      .channel-avatar-lg {
-        width: 58px;
-        height: 58px;
-        font-size: 22px;
-      }
-
-      .channel-title-txt {
-        font-size: 16px;
-      }
+      .creators-grid-20 { gap: 10px 4px; }
+      .grid-avatar-ring { width: 48px; height: 48px; font-size: 18px; }
+      .channel-avatar-lg { width: 58px; height: 58px; font-size: 22px; }
     }
-  </style>
-</head>
-<body>
+        </style>
+        <body>
   <header id="topHeader" class="header">
-    <div class="brand-row">
-      <div class="brand-left">
-        <div class="logo-box">&#9654;</div>
-        <div class="brand-text-wrap">
-          <div class="site-title">YouTuber Membership Premium Collection</div>
-          <div id="headerSub" class="site-sub">1080p &bull; 20 Profiles &bull; &#8377;45 / &#8377;99</div>
-        </div>
+    <div class="brand-left">
+      <div class="logo-box">&#9654;</div>
+      <div>
+        <div class="site-title">YouTuber Membership Premium Collection</div>
+        <div id="headerSub" class="site-sub">1080p &bull; 20 Profiles &bull; &#8377;45 / &#8377;99</div>
       </div>
     </div>
     <div id="navPills" class="nav-pills">
@@ -1079,7 +470,8 @@
   <section id="channelBannerSection" class="channel-banner-wrap" aria-label="Membership Channel Banner">
     <div id="channelBannerCard" class="channel-banner-card"></div>
   </section>
-    <main id="videoFeed" class="feed" aria-label="Creator Video Feed"></main>
+
+  <main id="videoFeed" class="feed" aria-label="Creator Video Feed"></main>
 
   <div id="playerModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
     <div class="modal-card">
@@ -1399,258 +791,6 @@
         const cIdx = typeof video.cIdx === 'number' ? video.cIdx : 0;
         return isCreatorPlanUnlocked(cIdx, video.tier || 'free');
       }
-        <script>
-    (function () {
-      const DB_NAME = 'ympc_media_db_v1';
-      const STORE_NAME = 'videos_store';
-      const DEFAULT_UPI = 'puja6489@ptyes';
-      const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
-
-      const DEFAULT_NAMES = [
-        'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
-        'Creator 6', 'Creator 7', 'Creator 8', 'Creator 9', 'Creator 10',
-        'Creator 11', 'Creator 12', 'Creator 13', 'Creator 14', 'Creator 15',
-        'Creator 16', 'Creator 17', 'Creator 18', 'Creator 19', 'Creator 20'
-      ];
-
-      const AVATAR_COLORS = [
-        '#ff2e54', '#16a34a', '#ea580c', '#db2777', '#7c3aed',
-        '#0891b2', '#dc2626', '#ca8a04', '#2563eb', '#059669',
-        '#e11d48', '#15803d', '#c2410c', '#be185d', '#6d28d9',
-        '#0e7490', '#b91c1c', '#a16207', '#1d4ed8', '#047857'
-      ];
-
-      const DEFAULT_SAMPLE_VIDEO = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
-
-      let profiles = DEFAULT_NAMES.map(function (name, i) {
-        return {
-          name: name,
-          handle: i === 0 ? '@pujabhabhi1' : ('@creator' + (i + 1)),
-          subscribers: i === 0 ? '75.3K subscribers' : ((18 + i * 4.2).toFixed(1) + 'K subscribers'),
-          avatar: '',
-          color: AVATAR_COLORS[i % AVATAR_COLORS.length]
-        };
-      });
-
-      let videos = [];
-      let upiId = DEFAULT_UPI;
-      let qr45Custom = '';
-      let qr99Custom = '';
-      let activeCreator = 0;
-      let activeFilter = 'all';
-      let selectedPlan = 'silver';
-      let activeChannelTab = 'Videos';
-      let subscribedMap = {};
-
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, function (m) {
-          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
-        });
-      }
-
-      function isValidMediaSrc(val) {
-        if (typeof val !== 'string') return false;
-        const s = val.trim();
-        if (!s) return false;
-        return s.startsWith('data:image/') || s.startsWith('blob:') || s.startsWith('http://') || s.startsWith('https://') || s.startsWith('./') || s.startsWith('../') || s.startsWith('/');
-      }
-
-      function getInitialLetter(name) {
-        const ch = String(name || 'C').trim().charAt(0).toUpperCase();
-        return ch || 'C';
-      }
-
-      function formatSecondsToDuration(sec) {
-        if (!isFinite(sec) || sec <= 0) return '19:24';
-        const total = Math.floor(sec);
-        const mins = Math.floor(total / 60);
-        const rem = total % 60;
-        return String(mins).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
-      }
-
-      function getDefaultLongDuration(cIdx, slot) {
-        const mins = 19 + ((cIdx + slot) % 3);
-        const secs = 12 + (((cIdx * 9) + (slot * 11)) % 47);
-        return String(mins) + ':' + String(secs).padStart(2, '0');
-      }
-
-      function defaultAvatarSvg(name, color) {
-        const ch = getInitialLetter(name);
-        const bg = color || '#ff2e54';
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140">'
-          + '<rect width="140" height="140" rx="70" fill="' + escapeHtml(bg) + '"/>'
-          + '<text x="70" y="88" text-anchor="middle" font-size="60" font-family="sans-serif" font-weight="900" fill="#ffffff">' + escapeHtml(ch) + '</text>'
-          + '</svg>';
-        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-      }
-
-      function createDefaultSlotVideo(cIdx, slot) {
-        const isPlay = slot < 3;
-        const tier = isPlay ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
-        const num = slot + 1;
-        return {
-          id: 'c' + (cIdx + 1) + '-v' + num,
-          cIdx: cIdx,
-          slot: slot,
-          title: isPlay ? ('Creator ' + (cIdx + 1) + ' — Play ' + num) : ('Creator ' + (cIdx + 1) + ' — 1080p Clip #' + num),
-          tier: tier,
-          thumb: '',
-          dur: getDefaultLongDuration(cIdx, slot),
-          url: DEFAULT_SAMPLE_VIDEO,
-          isLocal: false
-        };
-      }
-
-      function buildDefaultVideos() {
-        const list = [];
-        for (let cIdx = 0; cIdx < 20; cIdx++) {
-          for (let slot = 0; slot < 20; slot++) {
-            list.push(createDefaultSlotVideo(cIdx, slot));
-          }
-        }
-        return list;
-      }
-
-      function extractPhotoFromEntry(entry) {
-        if (!entry) return '';
-        if (typeof entry === 'string') return isValidMediaSrc(entry) ? entry.trim() : '';
-        const candidates = [
-          entry.avatar, entry.photo, entry.image, entry.img,
-          entry.avatarData, entry.photoData, entry.avatarUrl, entry.photoUrl, entry.src
-        ];
-        for (let i = 0; i < candidates.length; i++) {
-          if (isValidMediaSrc(candidates[i])) return candidates[i].trim();
-        }
-        return '';
-      }
-
-      function loadProfilesFromStorage() {
-        const keys = ['ympc_p4', 'ympc_profiles_v1', 'ympc_profiles', 'ympc_p1', 'ympc_p2', 'ympc_p3', 'ympc_creator_profiles'];
-        for (let k = 0; k < keys.length; k++) {
-          try {
-            const raw = localStorage.getItem(keys[k]);
-            if (!raw) continue;
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              for (let i = 0; i < 20; i++) {
-                const item = parsed[i];
-                if (!item) continue;
-                const foundName = (typeof item === 'string') ? item.trim() : String(item.name || item.title || item.creatorName || '').trim();
-                const foundPhoto = extractPhotoFromEntry(item);
-                if (foundName) profiles[i].name = foundName;
-                if (foundPhoto) profiles[i].avatar = foundPhoto;
-                if (item && item.handle) profiles[i].handle = String(item.handle).trim();
-                if (item && item.subscribers) profiles[i].subscribers = String(item.subscribers).trim();
-              }
-            }
-          } catch (_) {}
-        }
-
-        for (let i = 0; i < 20; i++) {
-          const singlePhotoKeys = [
-            'ympc_avatar_' + i + '_v1',
-            'ympc_avatar_c' + i + '_v1',
-            'ympc_photo_' + i + '_v1',
-            'ympc_profile_photo_' + i,
-            'ympc_creator_avatar_' + (i + 1)
-          ];
-          for (let p = 0; p < singlePhotoKeys.length; p++) {
-            const val = localStorage.getItem(singlePhotoKeys[p]);
-            if (isValidMediaSrc(val)) {
-              profiles[i].avatar = val.trim();
-            }
-          }
-          const singleNameKey = localStorage.getItem('ympc_creator_name_' + i);
-          if (singleNameKey && singleNameKey.trim()) {
-            profiles[i].name = singleNameKey.trim();
-          }
-        }
-      }
-
-      function mergeSavedVideosIntoList(baseList, rawItems) {
-        if (!Array.isArray(rawItems) || rawItems.length === 0) return;
-        rawItems.forEach(function (item, idx) {
-          if (!item) return;
-          let cIdx = typeof item.cIdx === 'number' ? item.cIdx : (typeof item.creatorIdx === 'number' ? item.creatorIdx : -1);
-          let slot = typeof item.slot === 'number' ? item.slot : (typeof item.slotIdx === 'number' ? item.slotIdx : -1);
-
-          if ((cIdx < 0 || slot < 0) && item.id) {
-            const match = String(item.id).match(/^c(\d+)-v(\d+)$/i);
-            if (match) {
-              cIdx = Number(match[1]) - 1;
-              slot = Number(match[2]) - 1;
-            }
-          }
-
-          if (cIdx < 0 || cIdx > 19) cIdx = Math.floor(idx / 20);
-          if (slot < 0 || slot > 19) slot = idx % 20;
-          if (cIdx < 0 || cIdx > 19 || slot < 0 || slot > 19) return;
-
-          const targetIdx = cIdx * 20 + slot;
-          const existing = baseList[targetIdx] || createDefaultSlotVideo(cIdx, slot);
-          const nextTitle = (item.title || item.name || '').trim() || existing.title;
-          const nextTier = (item.tier === 'free' || item.tier === 'silver' || item.tier === 'gold')
-            ? item.tier
-            : (slot < 3 ? 'free' : existing.tier);
-          const nextUrl = (typeof item.url === 'string' && item.url.trim())
-            ? item.url.trim()
-            : ((typeof item.videoUrl === 'string' && item.videoUrl.trim()) ? item.videoUrl.trim() : ((typeof item.src === 'string' && item.src.trim()) ? item.src.trim() : existing.url));
-          const nextThumb = isValidMediaSrc(item.thumb) ? item.thumb.trim() : (isValidMediaSrc(item.poster) ? item.poster.trim() : existing.thumb);
-          const nextDur = (item.dur || item.duration || '').trim() || existing.dur;
-          const nextIsLocal = Boolean(item.isLocal || (nextUrl && nextUrl.startsWith('blob:')) || nextUrl === 'local://indexeddb');
-
-          baseList[targetIdx] = {
-            id: item.id || ('c' + (cIdx + 1) + '-v' + (slot + 1)),
-            cIdx: cIdx,
-            slot: slot,
-            title: nextTitle,
-            tier: nextTier,
-            thumb: nextThumb,
-            dur: nextDur,
-            url: nextUrl,
-            isLocal: nextIsLocal
-          };
-        });
-      }
-
-      function loadState() {
-        videos = buildDefaultVideos();
-        loadProfilesFromStorage();
-        try {
-          const videoKeys = ['ympc_v6', 'ympc_videos_v1', 'ympc_videos', 'ympc_slots_v1'];
-          for (let k = 0; k < videoKeys.length; k++) {
-            const raw = localStorage.getItem(videoKeys[k]);
-            if (!raw) continue;
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              mergeSavedVideosIntoList(videos, parsed);
-            }
-          }
-          const su = (localStorage.getItem('ympc_u4') || localStorage.getItem('ympc_upi_v1') || '').trim();
-          upiId = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
-          qr45Custom = localStorage.getItem('ympc_qr45_img_v1') || '';
-          qr99Custom = localStorage.getItem('ympc_qr99_img_v1') || '';
-          const subRaw = localStorage.getItem('ympc_subscribed_v1');
-          if (subRaw) {
-            const parsedSub = JSON.parse(subRaw);
-            if (parsedSub && typeof parsedSub === 'object') subscribedMap = parsedSub;
-          }
-        } catch (_) {}
-      }
-
-      function isCreatorPlanUnlocked(cIdx, tier) {
-        const idx = typeof cIdx === 'number' ? cIdx : 0;
-        if (tier === 'free') return true;
-        if (tier === 'gold') return localStorage.getItem('ympc_unlock_c' + idx + '_gold_v1') === '1';
-        if (tier === 'silver') return localStorage.getItem('ympc_unlock_c' + idx + '_silver_v1') === '1';
-        return false;
-      }
-
-      function isVideoUnlocked(video) {
-        if (!video) return false;
-        const cIdx = typeof video.cIdx === 'number' ? video.cIdx : 0;
-        return isCreatorPlanUnlocked(cIdx, video.tier || 'free');
-          }
             function makeFallbackQrDataUrl(amount, upi) {
         const text = 'UPI:' + upi + ' | INR ' + amount;
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">'
@@ -1740,6 +880,7 @@
 
       function renderCreatorBar() {
         const bar = document.getElementById('creatorBar');
+        if (!bar) return;
         bar.innerHTML = profiles.map(function (p, idx) {
           const active = idx === activeCreator ? ' active' : '';
           const avatarHtml = isValidMediaSrc(p.avatar)
@@ -1838,10 +979,7 @@
 
       function selectCreatorProfile(idx) {
         activeCreator = (typeof idx === 'number' && idx >= 0 && idx < 20) ? idx : 0;
-        renderCreatorBar();
-        renderCreatorsGrid20();
-        renderChannelBanner();
-        renderFeed();
+        refreshAllViews();
       }
 
       async function hydrateCardMedia(cardEl, video, unlocked) {
@@ -1904,6 +1042,7 @@
 
       function renderFeed() {
         const feed = document.getElementById('videoFeed');
+        if (!feed) return;
         const cName = (profiles[activeCreator] && profiles[activeCreator].name) || ('Creator ' + (activeCreator + 1));
         const list = videos.filter(function (v) {
           const vCidx = typeof v.cIdx === 'number' ? v.cIdx : 0;
@@ -1987,7 +1126,7 @@
             else openPayModal(el.getAttribute('data-plan') === 'gold' ? 'gold' : 'silver');
           });
         });
-          }
+      }
             function extractYouTubeId(rawUrl) {
         if (!rawUrl || typeof rawUrl !== 'string') return '';
         const u = rawUrl.trim();
@@ -2002,83 +1141,94 @@
       }
 
       async function openVideoPlayer(vid) {
-        const v = videos.find(function (item) { return item.id === vid; });
-        if (!v || !isVideoUnlocked(v)) return;
-        const playerModal = document.getElementById('playerModalBackdrop');
-        const videoEl = document.getElementById('mainVideoEl');
-        const ytFrame = document.getElementById('ytPlayerFrame');
-        const subMeta = document.getElementById('playerSubMeta');
-        const cName = (profiles[v.cIdx] && profiles[v.cIdx].name) || ('Creator ' + ((v.cIdx || 0) + 1));
+        try {
+          const v = videos.find(function (item) { return item.id === vid; });
+          if (!v || !isVideoUnlocked(v)) return;
+          const playerModal = document.getElementById('playerModalBackdrop');
+          const videoEl = document.getElementById('mainVideoEl');
+          const ytFrame = document.getElementById('ytPlayerFrame');
+          const subMeta = document.getElementById('playerSubMeta');
+          const cName = (profiles[v.cIdx] && profiles[v.cIdx].name) || ('Creator ' + ((v.cIdx || 0) + 1));
 
-        document.getElementById('playerTitle').textContent = v.title || 'Video Player';
-        if (subMeta) subMeta.textContent = cName + ' • Slot ' + ((typeof v.slot === 'number' ? v.slot : 0) + 1) + ' • 1080p';
+          document.getElementById('playerTitle').textContent = v.title || 'Video Player';
+          if (subMeta) subMeta.textContent = cName + ' • Slot ' + ((typeof v.slot === 'number' ? v.slot : 0) + 1) + ' • 1080p';
 
-        videoEl.disablePictureInPicture = true;
-        videoEl.setAttribute('controlsList', 'nodownload noremoteplayback noplaybackrate');
-        videoEl.oncontextmenu = function (ev) { ev.preventDefault(); };
+          videoEl.disablePictureInPicture = true;
+          videoEl.setAttribute('controlsList', 'nodownload noremoteplayback noplaybackrate');
+          videoEl.oncontextmenu = function (ev) { ev.preventDefault(); };
 
-        let src = (v.url || '').trim();
-        if (v.isLocal || src.startsWith('blob:') || src === 'local://indexeddb' || !src) {
-          const blobUrl = await getLocalBlobFromDb(v);
-          if (blobUrl) src = blobUrl;
-          else if (!src || src === 'local://indexeddb') src = DEFAULT_SAMPLE_VIDEO;
-        }
+          let src = (v.url || '').trim();
+          if (v.isLocal || src.startsWith('blob:') || src === 'local://indexeddb' || !src) {
+            const blobUrl = await getLocalBlobFromDb(v);
+            if (blobUrl) src = blobUrl;
+            else if (!src || src === 'local://indexeddb') src = DEFAULT_SAMPLE_VIDEO;
+          }
 
-        const ytId = extractYouTubeId(src);
-        if (ytId) {
-          videoEl.pause();
-          videoEl.removeAttribute('src');
-          videoEl.style.display = 'none';
-          ytFrame.style.display = 'block';
-          ytFrame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0';
-        } else {
-          ytFrame.src = '';
-          ytFrame.style.display = 'none';
-          videoEl.style.display = 'block';
-          videoEl.src = src;
-          videoEl.play().catch(function () {});
-        }
+          const ytId = extractYouTubeId(src);
+          if (ytId) {
+            videoEl.pause();
+            videoEl.removeAttribute('src');
+            videoEl.style.display = 'none';
+            ytFrame.style.display = 'block';
+            ytFrame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0';
+          } else {
+            ytFrame.src = '';
+            ytFrame.style.display = 'none';
+            videoEl.style.display = 'block';
+            videoEl.src = src;
+            videoEl.play().catch(function () {});
+          }
 
-        playerModal.classList.add('open');
+          playerModal.classList.add('open');
+        } catch (_) {}
       }
 
       function closeVideoPlayer() {
-        const playerModal = document.getElementById('playerModalBackdrop');
-        const videoEl = document.getElementById('mainVideoEl');
-        const ytFrame = document.getElementById('ytPlayerFrame');
-        videoEl.pause();
-        videoEl.removeAttribute('src');
-        if (ytFrame) {
-          ytFrame.src = '';
-          ytFrame.style.display = 'none';
-        }
-        playerModal.classList.remove('open');
+        try {
+          const playerModal = document.getElementById('playerModalBackdrop');
+          const videoEl = document.getElementById('mainVideoEl');
+          const ytFrame = document.getElementById('ytPlayerFrame');
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          if (ytFrame) {
+            ytFrame.src = '';
+            ytFrame.style.display = 'none';
+          }
+          playerModal.classList.remove('open');
+        } catch (_) {}
       }
 
       function syncPlanModalUi() {
-        const isGold = selectedPlan === 'gold';
-        const amt = isGold ? 99 : 45;
-        const cName = (profiles[activeCreator] && profiles[activeCreator].name) || ('Creator ' + (activeCreator + 1));
-        document.getElementById('planBtn45').classList.toggle('active', !isGold);
-        document.getElementById('planBtn99').classList.toggle('active', isGold);
-        document.getElementById('payPlanDesc').textContent = 'Selected: ₹' + amt + (isGold ? ' VIP Plan' : ' Silver Plan')
-          + ' (' + cName + ') — Pay via UPI QR & submit 12-digit UTR or Transaction ID for Operator approval.';
-        document.getElementById('qrPlanBadge').textContent = isGold ? '₹99 VIP MEMBERSHIP QR' : '₹45 SILVER MEMBERSHIP QR';
-        document.getElementById('payQrImg').src = getQrImageForPlan(selectedPlan);
-        document.getElementById('payUpiText').textContent = 'UPI: ' + (upiId || DEFAULT_UPI);
-        const upiBtn = document.getElementById('payUpiAppBtn');
-        upiBtn.textContent = 'Pay ₹' + amt + ' via UPI App';
-        upiBtn.href = 'upi://pay?pa=' + encodeURIComponent(upiId || DEFAULT_UPI)
-          + '&pn=' + encodeURIComponent('Subrata Sarkar')
-          + '&am=' + amt + '&cu=INR';
+        try {
+          const isGold = selectedPlan === 'gold';
+          const amt = isGold ? 99 : 45;
+          const cName = (profiles[activeCreator] && profiles[activeCreator].name) || ('Creator ' + (activeCreator + 1));
+          document.getElementById('planBtn45').classList.toggle('active', !isGold);
+          document.getElementById('planBtn99').classList.toggle('active', isGold);
+          document.getElementById('payPlanDesc').textContent = 'Selected: ₹' + amt + (isGold ? ' VIP Plan' : ' Silver Plan')
+            + ' (' + cName + ') — Pay via UPI QR & submit 12-digit UTR or Transaction ID for Operator approval.';
+          document.getElementById('qrPlanBadge').textContent = isGold ? '₹99 VIP MEMBERSHIP QR' : '₹45 SILVER MEMBERSHIP QR';
+          document.getElementById('payQrImg').src = getQrImageForPlan(selectedPlan);
+          document.getElementById('payUpiText').textContent = 'UPI: ' + (upiId || DEFAULT_UPI);
+          const upiBtn = document.getElementById('payUpiAppBtn');
+          upiBtn.textContent = 'Pay ₹' + amt + ' via UPI App';
+          upiBtn.href = 'upi://pay?pa=' + encodeURIComponent(upiId || DEFAULT_UPI)
+            + '&pn=' + encodeURIComponent('Subrata Sarkar')
+            + '&am=' + amt + '&cu=INR';
+        } catch (_) {}
       }
 
       function openPayModal(plan) {
         selectedPlan = plan === 'gold' ? 'gold' : 'silver';
-        document.getElementById('payStatusMsg').className = 'pay-msg';
-        document.getElementById('payStatusMsg').textContent = '';
-        document.getElementById('utrInp').value = '';
-        document.getElementById('urlInp').value = '';
+        const msgEl = document.getElementById('payStatusMsg');
+        if (msgEl) {
+          msgEl.className = 'pay-msg';
+          msgEl.textContent = '';
+        }
+        const utrInp = document.getElementById('utrInp');
+        const urlInp = document.getElementById('urlInp');
+        if (utrInp) utrInp.value = '';
+        if (urlInp) urlInp.value = '';
         syncPlanModalUi();
         document.getElementById('payModalBackdrop').classList.add('open');
       }
@@ -2097,7 +1247,9 @@
       }
 
       function writeRequests(arr) {
-        localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(arr));
+        try {
+          localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(arr));
+        } catch (_) {}
       }
 
       document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (btn) {
@@ -2110,71 +1262,96 @@
         });
       });
 
-      document.getElementById('openPlansPill').addEventListener('click', function () { openPayModal('silver'); });
-      document.getElementById('gridPlansBtn').addEventListener('click', function () { openPayModal('silver'); });
-      document.getElementById('planBtn45').addEventListener('click', function () { selectedPlan = 'silver'; syncPlanModalUi(); });
-      document.getElementById('planBtn99').addEventListener('click', function () { selectedPlan = 'gold'; syncPlanModalUi(); });
-      document.getElementById('closePayModalBtn').addEventListener('click', closePayModal);
-      document.getElementById('closePlayerBtn').addEventListener('click', closeVideoPlayer);
+      const openPlansPill = document.getElementById('openPlansPill');
+      if (openPlansPill) openPlansPill.addEventListener('click', function () { openPayModal('silver'); });
 
-      document.getElementById('copyUpiBtn').addEventListener('click', function () {
-        const idText = upiId || DEFAULT_UPI;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(idText).catch(function () {});
-        }
-        const msgEl = document.getElementById('payStatusMsg');
-        msgEl.className = 'pay-msg msg-ok';
-        msgEl.textContent = 'UPI ID copied: ' + idText;
-      });
+      const gridPlansBtn = document.getElementById('gridPlansBtn');
+      if (gridPlansBtn) gridPlansBtn.addEventListener('click', function () { openPayModal('silver'); });
 
-      document.getElementById('submitPayReqBtn').addEventListener('click', function () {
-        const msgEl = document.getElementById('payStatusMsg');
-        const utrInp = document.getElementById('utrInp');
-        const urlInp = document.getElementById('urlInp');
-        const utrVal = (utrInp.value || '').trim();
-        const txnOrUrlVal = (urlInp.value || '').trim();
-        const isValidUtr = /^\d{12}$/.test(utrVal);
-        const isValidTxn = /^[A-Za-z0-9_-]{8,50}$/.test(txnOrUrlVal) || /^https?:\/\/.+/i.test(txnOrUrlVal);
+      const planBtn45 = document.getElementById('planBtn45');
+      if (planBtn45) planBtn45.addEventListener('click', function () { selectedPlan = 'silver'; syncPlanModalUi(); });
 
-        if (!isValidUtr && !isValidTxn) {
-          msgEl.className = 'pay-msg';
-          msgEl.textContent = '12-digit UTR ya Transaction ID / Proof URL darj karein.';
-          return;
-        }
+      const planBtn99 = document.getElementById('planBtn99');
+      if (planBtn99) planBtn99.addEventListener('click', function () { selectedPlan = 'gold'; syncPlanModalUi(); });
 
-        const cName = (profiles[activeCreator] && profiles[activeCreator].name) || ('Creator ' + (activeCreator + 1));
-        const reqId = 'REQ-' + Date.now();
-        const reqItem = {
-          id: reqId,
-          cIdx: activeCreator,
-          profileName: cName,
-          plan: selectedPlan,
-          amount: selectedPlan === 'gold' ? 99 : 45,
-          utr: utrVal,
-          proofUrl: txnOrUrlVal,
-          status: 'pending',
-          createdAt: new Date().toLocaleString()
-        };
+      const closePayModalBtn = document.getElementById('closePayModalBtn');
+      if (closePayModalBtn) closePayModalBtn.addEventListener('click', closePayModal);
 
-        const list = readRequests();
-        list.unshift(reqItem);
-        writeRequests(list);
+      const closePlayerBtn = document.getElementById('closePlayerBtn');
+      if (closePlayerBtn) closePlayerBtn.addEventListener('click', closeVideoPlayer);
 
-        msgEl.className = 'pay-msg msg-ok';
-        msgEl.textContent = '✓ Request (' + reqId + ') bhej di gayi! Operator approval ke baad plan unlock hoga.';
-        utrInp.value = '';
-        urlInp.value = '';
-      }, true);
+      const copyUpiBtn = document.getElementById('copyUpiBtn');
+      if (copyUpiBtn) {
+        copyUpiBtn.addEventListener('click', function () {
+          const idText = upiId || DEFAULT_UPI;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(idText).catch(function () {});
+          }
+          const msgEl = document.getElementById('payStatusMsg');
+          if (msgEl) {
+            msgEl.className = 'pay-msg msg-ok';
+            msgEl.textContent = 'UPI ID copied: ' + idText;
+          }
+        });
+      }
+
+      const submitPayReqBtn = document.getElementById('submitPayReqBtn');
+      if (submitPayReqBtn) {
+        submitPayReqBtn.addEventListener('click', function () {
+          try {
+            const msgEl = document.getElementById('payStatusMsg');
+            const utrInp = document.getElementById('utrInp');
+            const urlInp = document.getElementById('urlInp');
+            const utrVal = (utrInp && utrInp.value ? utrInp.value : '').trim();
+            const txnOrUrlVal = (urlInp && urlInp.value ? urlInp.value : '').trim();
+            const isValidUtr = /^\d{12}$/.test(utrVal);
+            const isValidTxn = /^[A-Za-z0-9_-]{8,50}$/.test(txnOrUrlVal) || /^https?:\/\/.+/i.test(txnOrUrlVal);
+
+            if (!isValidUtr && !isValidTxn) {
+              if (msgEl) {
+                msgEl.className = 'pay-msg';
+                msgEl.textContent = '12-digit UTR ya Transaction ID / Proof URL darj karein.';
+              }
+              return;
+            }
+
+            const cName = (profiles[activeCreator] && profiles[activeCreator].name) || ('Creator ' + (activeCreator + 1));
+            const reqId = 'REQ-' + Date.now();
+            const reqItem = {
+              id: reqId,
+              cIdx: activeCreator,
+              profileName: cName,
+              plan: selectedPlan,
+              amount: selectedPlan === 'gold' ? 99 : 45,
+              utr: utrVal,
+              proofUrl: txnOrUrlVal,
+              status: 'pending',
+              createdAt: new Date().toLocaleString()
+            };
+
+            const list = readRequests();
+            list.unshift(reqItem);
+            writeRequests(list);
+
+            if (msgEl) {
+              msgEl.className = 'pay-msg msg-ok';
+              msgEl.textContent = '✓ Request (' + reqId + ') bhej di gayi! Operator approval ke baad plan unlock hoga.';
+            }
+            if (utrInp) utrInp.value = '';
+            if (urlInp) urlInp.value = '';
+          } catch (_) {}
+        }, true);
+      }
 
       function refreshAllViews() {
-        loadState();
-        renderCreatorBar();
-        renderCreatorsGrid20();
-        renderChannelBanner();
-        renderFeed();
-        addSupportFooter();
-        enhancePaymentOptions();
-        bindStrictUnlock();
+        try { loadState(); } catch (_) {}
+        try { renderCreatorBar(); } catch (_) {}
+        try { renderCreatorsGrid20(); } catch (_) {}
+        try { renderChannelBanner(); } catch (_) {}
+        try { renderFeed(); } catch (_) {}
+        try { addSupportFooter(); } catch (_) {}
+        try { enhancePaymentOptions(); } catch (_) {}
+        try { bindStrictUnlock(); } catch (_) {}
         setTimeout(syncLeaveMemberButton, 120);
       }
 
