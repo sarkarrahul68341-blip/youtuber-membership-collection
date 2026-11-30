@@ -75,6 +75,36 @@
       font-family: inherit;
     }
 
+    @keyframes gholaOrbit10s {
+      0% {
+        transform: translate(0px, 0px) scale(1.24) rotate(0deg);
+      }
+      12.5% {
+        transform: translate(18px, -14px) scale(1.28) rotate(45deg);
+      }
+      25% {
+        transform: translate(24px, 0px) scale(1.32) rotate(90deg);
+      }
+      37.5% {
+        transform: translate(18px, 14px) scale(1.28) rotate(135deg);
+      }
+      50% {
+        transform: translate(0px, 20px) scale(1.24) rotate(180deg);
+      }
+      62.5% {
+        transform: translate(-18px, 14px) scale(1.28) rotate(225deg);
+      }
+      75% {
+        transform: translate(-24px, 0px) scale(1.32) rotate(270deg);
+      }
+      87.5% {
+        transform: translate(-18px, -14px) scale(1.28) rotate(315deg);
+      }
+      100% {
+        transform: translate(0px, 0px) scale(1.24) rotate(360deg);
+      }
+    }
+
     .header {
       position: sticky;
       top: 0;
@@ -506,31 +536,66 @@
       aspect-ratio: 16 / 9;
       border-radius: var(--radius-md);
       overflow: hidden;
-      background: var(--bg);
+      background: #050508;
       cursor: pointer;
     }
 
+    .card-live-video,
+    .card-yt-preview,
     .thumb-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
-      transition: transform 0.22s ease, filter 0.22s ease;
     }
 
-    .thumb-wrap:hover .thumb-img:not(.blurred) {
-      transform: scale(1.02);
+    .card-live-video {
+      background: #050508;
     }
 
-    .thumb-img.blurred {
-      filter: blur(12px) brightness(0.55);
-      transform: scale(1.06);
+    .card-live-video.unlocked-live {
+      transform: scale(1.01);
+    }
+
+    .card-live-video.locked-ghola,
+    .card-yt-preview.locked-ghola,
+    .thumb-img.locked-ghola {
+      filter: blur(11px) brightness(0.68) saturate(1.18);
+      animation: gholaOrbit10s 10s linear infinite;
+      will-change: transform;
+    }
+
+    .card-yt-preview {
+      border: 0;
+      pointer-events: none;
+    }
+
+    .card-yt-preview.unlocked-live {
+      pointer-events: auto;
+    }
+
+    .card-mute-btn {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      z-index: 4;
+      background: rgba(9, 9, 13, 0.82);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .lock-center {
       position: absolute;
       inset: 0;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -538,7 +603,7 @@
       gap: 8px;
       text-align: center;
       padding: 12px;
-      background: rgba(9, 9, 13, 0.24);
+      background: rgba(9, 9, 13, 0.22);
     }
 
     .lock-ring {
@@ -569,6 +634,7 @@
       position: absolute;
       right: 8px;
       bottom: 8px;
+      z-index: 4;
       background: rgba(0, 0, 0, 0.86);
       color: #ffffff;
       font-size: 11px;
@@ -1023,6 +1089,20 @@
         return ch || 'C';
       }
 
+      function formatSecondsToDuration(sec) {
+        if (!isFinite(sec) || sec <= 0) return '19:24';
+        const total = Math.floor(sec);
+        const mins = Math.floor(total / 60);
+        const rem = total % 60;
+        return String(mins).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
+      }
+
+      function getDefaultLongDuration(cIdx, slot) {
+        const mins = 19 + ((cIdx + slot) % 3);
+        const secs = 12 + (((cIdx * 9) + (slot * 11)) % 47);
+        return String(mins) + ':' + String(secs).padStart(2, '0');
+      }
+
       function defaultAvatarSvg(name, color) {
         const ch = getInitialLetter(name);
         const bg = color || '#ff2e54';
@@ -1044,7 +1124,7 @@
           title: isPlay ? ('Creator ' + (cIdx + 1) + ' — Play ' + num) : ('Creator ' + (cIdx + 1) + ' — 1080p Clip #' + num),
           tier: tier,
           thumb: '',
-          dur: String(9 + ((cIdx + slot) % 7)) + ':' + String(10 + ((slot * 7) % 49)).padStart(2, '0'),
+          dur: getDefaultLongDuration(cIdx, slot),
           url: DEFAULT_SAMPLE_VIDEO,
           isLocal: false
         };
@@ -1393,6 +1473,61 @@
         renderFeed();
       }
 
+      async function hydrateCardMedia(cardEl, video, unlocked) {
+        if (!cardEl || !video) return;
+        const wrap = cardEl.querySelector('.thumb-wrap');
+        const durBadge = cardEl.querySelector('.dur-tag');
+        if (!wrap) return;
+
+        let src = (video.url || '').trim();
+        if (video.isLocal || src.startsWith('blob:') || src === 'local://indexeddb' || !src) {
+          const blobUrl = await getLocalBlobFromDb(video);
+          if (blobUrl) src = blobUrl;
+          else if (!src || src === 'local://indexeddb') src = DEFAULT_SAMPLE_VIDEO;
+        }
+
+        const ytId = extractYouTubeId(src);
+        const existingMedia = wrap.querySelector('.card-live-video, .card-yt-preview');
+        if (existingMedia) existingMedia.remove();
+
+        if (ytId) {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'card-yt-preview ' + (unlocked ? 'unlocked-live' : 'locked-ghola');
+          iframe.title = video.title || 'Preview';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ytId)
+            + '?autoplay=1&mute=1&loop=1&playlist=' + encodeURIComponent(ytId) + '&controls=' + (unlocked ? '1' : '0') + '&rel=0';
+          wrap.insertBefore(iframe, wrap.firstChild);
+        } else {
+          const vidEl = document.createElement('video');
+          vidEl.className = 'card-live-video ' + (unlocked ? 'unlocked-live' : 'locked-ghola');
+          vidEl.muted = true;
+          vidEl.defaultMuted = true;
+          vidEl.autoplay = true;
+          vidEl.loop = true;
+          vidEl.playsInline = true;
+          vidEl.preload = 'metadata';
+          if (isValidMediaSrc(video.thumb)) vidEl.poster = video.thumb;
+          vidEl.src = src;
+
+          vidEl.addEventListener('loadedmetadata', function () {
+            if (isFinite(vidEl.duration) && vidEl.duration > 0) {
+              const realDur = formatSecondsToDuration(vidEl.duration);
+              video.dur = realDur;
+              if (durBadge) durBadge.textContent = realDur;
+            }
+            if (!unlocked && isFinite(vidEl.duration) && vidEl.duration > 15) {
+              const offset = ((video.cIdx || 0) * 19 + (video.slot || 0) * 23) % Math.max(1, Math.floor(vidEl.duration - 10));
+              try { vidEl.currentTime = offset; } catch (_) {}
+            }
+            vidEl.play().catch(function () {});
+          });
+
+          wrap.insertBefore(vidEl, wrap.firstChild);
+          vidEl.play().catch(function () {});
+        }
+      }
+
       function renderFeed() {
         const feed = document.getElementById('videoFeed');
         const cName = (profiles[activeCreator] && profiles[activeCreator].name) || ('Creator ' + (activeCreator + 1));
@@ -1411,30 +1546,53 @@
         feed.innerHTML = list.map(function (v) {
           const unlocked = isVideoUnlocked(v);
           const tier = v.tier || 'free';
-          const thumbSrc = isValidMediaSrc(v.thumb) ? v.thumb : defaultAvatarSvg(cName, profiles[activeCreator] && profiles[activeCreator].color);
+          const fallbackSrc = isValidMediaSrc(v.thumb) ? v.thumb : defaultAvatarSvg(cName, profiles[activeCreator] && profiles[activeCreator].color);
           const lockOverlay = unlocked ? '' : (
             '<div class="lock-center">'
             + '<div class="lock-ring">&#128274;</div>'
             + '<div class="lock-text">' + (tier === 'gold' ? '&#8377;99 VIP Locked &bull; Tap to Unlock' : '&#8377;45 Silver Locked &bull; Tap to Unlock') + '</div>'
             + '</div>'
           );
+          const muteBtn = unlocked
+            ? '<button type="button" class="card-mute-btn" data-mute-btn="1">Mute</button>'
+            : '';
           const badgeHtml = unlocked
             ? '<span class="tier-badge unlocked" data-action="play" data-vid="' + escapeHtml(v.id) + '">&#10003; Unlocked &bull; Tap to Play</span>'
             : (tier === 'gold'
               ? '<span class="tier-badge gold" data-action="pay" data-plan="gold">&#128274; &#8377;99 VIP &bull; Tap to Unlock</span>'
               : '<span class="tier-badge silver" data-action="pay" data-plan="silver">&#128274; &#8377;45 Silver &bull; Tap to Unlock</span>');
 
-          return '<article class="v-card">'
+          return '<article class="v-card" data-card-vid="' + escapeHtml(v.id) + '">'
             + '<div class="thumb-wrap" data-vid="' + escapeHtml(v.id) + '" data-unlocked="' + (unlocked ? '1' : '0') + '" data-tier="' + escapeHtml(tier) + '">'
-            + '<img class="thumb-img' + (unlocked ? '' : ' blurred') + '" src="' + escapeHtml(thumbSrc) + '" alt="">'
+            + '<img class="thumb-img' + (unlocked ? '' : ' locked-ghola') + '" src="' + escapeHtml(fallbackSrc) + '" alt="">'
             + lockOverlay
-            + '<span class="dur-tag">' + escapeHtml(v.dur || '10:00') + '</span>'
+            + muteBtn
+            + '<span class="dur-tag">' + escapeHtml(v.dur || getDefaultLongDuration(activeCreator, v.slot || 0)) + '</span>'
             + '</div>'
             + '<div class="v-title">' + escapeHtml(v.title) + '</div>'
             + '<div class="v-meta">' + escapeHtml(cName) + ' &bull; 1080p HD</div>'
             + badgeHtml
             + '</article>';
         }).join('');
+
+        feed.querySelectorAll('.v-card').forEach(function (cardEl, idx) {
+          const vidId = cardEl.getAttribute('data-card-vid');
+          const vObj = list[idx];
+          if (vObj) {
+            hydrateCardMedia(cardEl, vObj, isVideoUnlocked(vObj));
+          }
+          const muteBtn = cardEl.querySelector('[data-mute-btn]');
+          if (muteBtn) {
+            muteBtn.addEventListener('click', function (ev) {
+              ev.stopPropagation();
+              const vTag = cardEl.querySelector('video.card-live-video');
+              if (vTag) {
+                vTag.muted = !vTag.muted;
+                muteBtn.textContent = vTag.muted ? 'Mute' : 'Sound On';
+              }
+            });
+          }
+        });
 
         feed.querySelectorAll('.thumb-wrap').forEach(function (el) {
           el.addEventListener('click', function () {
@@ -1453,8 +1611,8 @@
             else openPayModal(el.getAttribute('data-plan') === 'gold' ? 'gold' : 'silver');
           });
         });
-      }
-            function extractYouTubeId(rawUrl) {
+    }
+                function extractYouTubeId(rawUrl) {
         if (!rawUrl || typeof rawUrl !== 'string') return '';
         const u = rawUrl.trim();
         const patterns = [
@@ -1560,7 +1718,7 @@
 
       function writeRequests(arr) {
         localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(arr));
-      }
+            }
             document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (b) { b.classList.remove('active'); });
