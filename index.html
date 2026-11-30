@@ -597,6 +597,17 @@
       const PREVIEW_LIMIT_SECONDS = 10;
       const DEFAULT_SAMPLE_VIDEO = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
 
+      // Purana stuck/conflicting localStorage data ek baar clean karne ke liye
+      if (!localStorage.getItem('ympc_clean_boot_2026_v1')) {
+        [
+          'ympc_p4', 'ympc_profiles_v1', 'ympc_profiles', 'ympc_p1', 'ympc_p2', 'ympc_p3',
+          'ympc_creator_profiles', 'ympc_v6', 'ympc_videos_v1', 'ympc_videos', 'ympc_slots_v1'
+        ].forEach(function (k) {
+          try { localStorage.removeItem(k); } catch (_) {}
+        });
+        localStorage.setItem('ympc_clean_boot_2026_v1', '1');
+      }
+
       const AVATAR_COLORS = [
         '#ff2e54', '#7c3aed', '#0ea5e9', '#10b981', '#f59e0b',
         '#ec4899', '#6366f1', '#14b8a6', '#f97316', '#8b5cf6',
@@ -1066,7 +1077,7 @@
             renderChannelBanner();
           });
         });
-                                                                   }
+            }
             function selectCreatorProfile(idx) {
         activeCreator = (typeof idx === 'number' && idx >= 0 && idx < 20) ? idx : 0;
         refreshAllViews();
@@ -1099,6 +1110,42 @@
         });
       }
 
+      function startGholaLiveCanvas(wrap, video) {
+        if (!wrap || wrap.querySelector('.ghola-live-canvas')) return;
+        const cvs = document.createElement('canvas');
+        cvs.className = 'card-live-video locked-ghola ghola-live-canvas';
+        cvs.width = 320;
+        cvs.height = 180;
+        wrap.insertBefore(cvs, wrap.firstChild);
+
+        const ctx = cvs.getContext('2d');
+        if (!ctx) return;
+
+        const startTs = performance.now();
+        function drawFrame(now) {
+          if (!cvs.isConnected) return;
+          const elapsedSec = ((now - startTs) / 1000) % PREVIEW_LIMIT_SECONDS;
+          const t = elapsedSec / PREVIEW_LIMIT_SECONDS;
+          const x = cvs.width * (0.25 + 0.5 * Math.sin(t * Math.PI * 2 + (video.slot || 0)));
+          const y = cvs.height * (0.3 + 0.4 * Math.cos(t * Math.PI * 2 + (video.cIdx || 0)));
+
+          const grad = ctx.createRadialGradient(x, y, 12, cvs.width * 0.5, cvs.height * 0.5, 190);
+          grad.addColorStop(0, '#ff4d6d');
+          grad.addColorStop(0.5, '#ffb800');
+          grad.addColorStop(1, '#141024');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, cvs.width, cvs.height);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.14)';
+          ctx.beginPath();
+          ctx.arc(x, y, 36, 0, Math.PI * 2);
+          ctx.fill();
+
+          requestAnimationFrame(drawFrame);
+        }
+        requestAnimationFrame(drawFrame);
+      }
+
       async function hydrateCardMedia(cardEl, video, unlocked) {
         if (!cardEl || !video) return;
         const wrap = cardEl.querySelector('.thumb-wrap');
@@ -1113,10 +1160,14 @@
           else if (!src || src === 'local://indexeddb') src = DEFAULT_SAMPLE_VIDEO;
         }
 
-        const ytId = extractYouTubeId(src);
         const existingMedia = wrap.querySelector('.card-live-video, .card-yt-preview');
         if (existingMedia) existingMedia.remove();
 
+        if (!unlocked) {
+          startGholaLiveCanvas(wrap, video);
+        }
+
+        const ytId = extractYouTubeId(src);
         if (ytId) {
           if (thumbImg) thumbImg.style.display = 'none';
           const iframe = document.createElement('iframe');
@@ -1142,12 +1193,13 @@
           vidEl.preload = 'metadata';
           vidEl.src = src;
 
-          let previewStartOffset = 0;
           if (!unlocked) {
             attachPreview10sLimit(vidEl, 0);
           }
 
           function revealVideoFrame() {
+            const canvasFallback = wrap.querySelector('.ghola-live-canvas');
+            if (canvasFallback) canvasFallback.remove();
             if (thumbImg) thumbImg.style.display = 'none';
           }
 
@@ -1159,9 +1211,8 @@
             }
             if (!unlocked && isFinite(vidEl.duration) && vidEl.duration > 15) {
               const offset = ((video.cIdx || 0) * 19 + (video.slot || 0) * 23) % Math.max(1, Math.floor(vidEl.duration - 10));
-              previewStartOffset = offset;
               try { vidEl.currentTime = offset; } catch (_) {}
-              attachPreview10sLimit(vidEl, previewStartOffset);
+              attachPreview10sLimit(vidEl, offset);
             }
             vidEl.play().then(revealVideoFrame).catch(function () {});
           });
@@ -1172,7 +1223,7 @@
           wrap.insertBefore(vidEl, wrap.firstChild);
           vidEl.play().then(revealVideoFrame).catch(function () {});
         }
-  }
+      }
             function sortFreeVideosFirst(list) {
         return list.slice().sort(function (a, b) {
           const aFree = (a.tier || 'free') === 'free' ? 0 : 1;
@@ -1584,7 +1635,7 @@
         } else if (!hasPaid && leaveBtn) {
           leaveBtn.remove();
         }
-                     }
+            }
             refreshAllViews();
       renderRecentRequestsInModal();
     })();
