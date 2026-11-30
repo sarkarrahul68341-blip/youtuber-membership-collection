@@ -20,7 +20,7 @@
     .btn-green { background: #16a34a; color: #fff; }
     .sec-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
     .prof-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-    .avatar-prev { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; background: #0b0b11; border: 2px solid #ffb800; flex-shrink: 0; }
+    .avatar-prev { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: center top; background: #0b0b11; border: 2px solid #ffb800; flex-shrink: 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .status { font-size: 11px; color: #34d399; margin-top: 6px; min-height: 16px; }
     .top-link { display: inline-block; margin-top: 12px; font-size: 12px; color: #ffd15c; text-decoration: none; font-weight: 700; }
@@ -59,7 +59,7 @@
 
   <div id="panelCard" class="box" style="display:none;">
     <h1>All Operator Panel</h1>
-    <p class="sub">Edit profiles, videos (Slots 1–20), ₹45 / ₹99 QR codes &amp; payment approvals</p>
+    <p class="sub">Edit profiles, videos (Slots 1–30), &#8377;45 / &#8377;99 QR codes &amp; payment approvals</p>
 
     <label>1. Select Creator Profile (1–20)</label>
     <select id="creatorSel" class="sel"></select>
@@ -83,7 +83,7 @@
     </div>
 
     <div class="sec-box">
-      <label>2. Select Video Slot (1–20 • Slots 1–3 Play, 4–20 Locked)</label>
+      <label>2. Select Video Slot (1–30 &bull; Slots 1–3 Play, 4–30 Locked)</label>
       <select id="slotSel" class="sel"></select>
 
       <label>Video Title</label>
@@ -99,16 +99,16 @@
     </div>
 
     <div class="sec-box">
-      <div style="font-size:13px;font-weight:800;color:#ffb800;">3. QR Code &amp; UPI Settings (₹45 &amp; ₹99)</div>
-      <label>UPI ID (Both ₹45 &amp; ₹99)</label>
+      <div style="font-size:13px;font-weight:800;color:#ffb800;">3. QR Code &amp; UPI Settings (&#8377;45 &amp; &#8377;99)</div>
+      <label>UPI ID (Both &#8377;45 &amp; &#8377;99)</label>
       <input id="upiInp" class="inp" type="text" placeholder="puja6489@ptyes" />
       <div class="grid-2">
         <div>
-          <label>₹45 Custom QR (Optional)</label>
+          <label>&#8377;45 Custom QR (Optional)</label>
           <input id="qr45Inp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
         </div>
         <div>
-          <label>₹99 VIP Custom QR (Optional)</label>
+          <label>&#8377;99 VIP Custom QR (Optional)</label>
           <input id="qr99Inp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
         </div>
       </div>
@@ -118,22 +118,21 @@
 
     <div class="sec-box">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div style="font-size:13px;font-weight:800;color:#34d399;">4. Payment Requests (₹45 &amp; ₹99 URL Approval)</div>
+        <div style="font-size:13px;font-weight:800;color:#34d399;">4. Payment Requests (&#8377;45 &amp; &#8377;99 URL Approval)</div>
         <button id="refreshReqBtn" type="button" style="background:#232332;color:#fff;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;">Refresh</button>
       </div>
       <div class="filter-tabs">
         <button type="button" class="ftab active" data-req-filter="all">All</button>
-        <button type="button" class="ftab" data-req-filter="45">₹45 Requests</button>
-        <button type="button" class="ftab" data-req-filter="99">₹99 VIP Requests</button>
+        <button type="button" class="ftab" data-req-filter="45">&#8377;45 Requests</button>
+        <button type="button" class="ftab" data-req-filter="99">&#8377;99 VIP Requests</button>
       </div>
       <div id="requestsList"></div>
       <div id="reqStatus" class="status"></div>
     </div>
 
-    <a class="top-link" href="./index.html">← Open Main User Site</a>
+    <a class="top-link" href="./index.html">&larr; Open Main User Site</a>
   </div>
-
-  <script>
+    <script>
     (function () {
       const MAX_BYTES = 1024 * 1024 * 1024;
       const DB_NAME = 'ympc_media_db_v1';
@@ -141,6 +140,8 @@
       const OPERATOR_PIN = '524678';
       const DEFAULT_UPI = 'puja6489@ptyes';
       const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
+      const TOTAL_PROFILES = 20;
+      const TOTAL_SLOTS = 30;
 
       const DEFAULT_NAMES = [
         'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
@@ -149,7 +150,9 @@
         'Creator 16', 'Creator 17', 'Creator 18', 'Creator 19', 'Creator 20'
       ];
 
-      let profiles = DEFAULT_NAMES.map((name, i) => ({ name: name || ('Creator ' + (i + 1)), avatar: '' }));
+      let profiles = DEFAULT_NAMES.map(function (name, i) {
+        return { name: name || ('Creator ' + (i + 1)), avatar: '' };
+      });
       let videos = [];
       let upiId = DEFAULT_UPI;
       let qr45Custom = '';
@@ -196,7 +199,8 @@
           reader.readAsDataURL(file);
         });
       }
-          function readFileDataUrl(file) {
+
+      function readFileDataUrl(file) {
         return new Promise(function (resolve, reject) {
           const reader = new FileReader();
           reader.onload = function () { resolve(reader.result); };
@@ -211,7 +215,9 @@
           const req = indexedDB.open(DB_NAME, 1);
           req.onupgradeneeded = function () {
             const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
           };
           req.onsuccess = function () { resolve(req.result); };
           req.onerror = function () { resolve(null); };
@@ -245,21 +251,26 @@
         const tier = isPlay ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
         const num = slot + 1;
         const label = isPlay ? ('Play ' + num) : ('Member Episode ' + num);
+        const mins = 12 + ((cIdx * 3 + slot) % 14);
+        const secs = ((cIdx * 17 + slot * 11) % 59) + 1;
         return {
           id: 'c' + (cIdx + 1) + '-v' + num,
+          dbKey: 'c' + (cIdx + 1) + '-v' + num,
           cIdx: cIdx,
+          slot: slot,
           title: 'Creator ' + (cIdx + 1) + ' — ' + label,
           tier: tier,
           thumb: '',
-          url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+          dur: mins + ':' + (secs < 10 ? '0' : '') + secs,
+          url: '',
           isLocal: false
         };
       }
 
       function buildDefaultVideos() {
         const list = [];
-        for (let cIdx = 0; cIdx < 20; cIdx++) {
-          for (let slot = 0; slot < 20; slot++) {
+        for (let cIdx = 0; cIdx < TOTAL_PROFILES; cIdx++) {
+          for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
             list.push(createDefaultSlotVideo(cIdx, slot));
           }
         }
@@ -270,14 +281,36 @@
         videos = buildDefaultVideos();
         try {
           const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
-          if (Array.isArray(sp) && sp.length === 20) {
-            profiles = sp.map((p, i) => ({
-              name: (p && p.name) ? p.name : DEFAULT_NAMES[i],
-              avatar: (p && p.avatar) ? p.avatar : ''
-            }));
+          if (Array.isArray(sp) && sp.length > 0) {
+            profiles = profiles.map(function (def, i) {
+              const p = sp[i];
+              return {
+                name: (p && p.name) ? p.name : def.name,
+                avatar: (p && p.avatar) ? p.avatar : ''
+              };
+            });
           }
           const sv = JSON.parse(localStorage.getItem('ympc_v6') || 'null');
-          if (Array.isArray(sv) && sv.length > 0) videos = sv;
+          if (Array.isArray(sv) && sv.length > 0) {
+            sv.forEach(function (item, idx) {
+              if (!item || typeof item !== 'object') return;
+              let cIdx = typeof item.cIdx === 'number' ? item.cIdx : parseInt(item.cIdx, 10);
+              let slot = typeof item.slot === 'number' ? item.slot : parseInt(item.slot, 10);
+              if (isNaN(cIdx) || cIdx < 0 || cIdx >= TOTAL_PROFILES) cIdx = Math.floor(idx / TOTAL_SLOTS);
+              if (isNaN(slot) || slot < 0 || slot >= TOTAL_SLOTS) slot = idx % TOTAL_SLOTS;
+              if (cIdx < 0 || cIdx >= TOTAL_PROFILES || slot < 0 || slot >= TOTAL_SLOTS) return;
+              const pos = cIdx * TOTAL_SLOTS + slot;
+              const def = videos[pos];
+              const id = 'c' + (cIdx + 1) + '-v' + (slot + 1);
+              videos[pos] = Object.assign({}, def, item, {
+                id: id,
+                dbKey: id,
+                cIdx: cIdx,
+                slot: slot,
+                isLocal: Boolean(item.isLocal || item.url === 'local://indexeddb')
+              });
+            });
+          }
           const su = (localStorage.getItem('ympc_u4') || '').trim();
           upiId = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
           qr45Custom = localStorage.getItem('ympc_qr45_img_v1') || '';
@@ -294,8 +327,7 @@
           if (qr99Custom) localStorage.setItem('ympc_qr99_img_v1', qr99Custom);
         } catch (e) {}
       }
-
-      function getPaymentRequests() {
+            function getPaymentRequests() {
         try {
           const list = JSON.parse(localStorage.getItem(REQ_STORAGE_KEY) || '[]');
           return Array.isArray(list) ? list : [];
@@ -312,14 +344,14 @@
 
       function approveRequest(reqId) {
         const list = getPaymentRequests();
-        const target = list.find(item => item.id === reqId);
+        const target = list.find(function (item) { return item.id === reqId; });
         if (!target) return;
 
         target.status = 'approved';
         target.decidedAt = new Date().toISOString();
         savePaymentRequests(list);
 
-        const cIdx = typeof target.cIdx === 'number' ? target.cIdx : 0;
+        const cIdx = typeof target.cIdx === 'number' ? target.cIdx : (typeof target.creatorIdx === 'number' ? target.creatorIdx : 0);
         const is99 = target.plan === 'gold' || Number(target.amount) === 99;
 
         if (is99) {
@@ -335,10 +367,10 @@
 
       function rejectRequest(reqId) {
         const list = getPaymentRequests();
-        const exists = list.some(item => item.id === reqId);
+        const exists = list.some(function (item) { return item.id === reqId; });
         if (!exists) return;
 
-        const updatedList = list.filter(item => item.id !== reqId);
+        const updatedList = list.filter(function (item) { return item.id !== reqId; });
         savePaymentRequests(updatedList);
 
         renderPaymentRequests();
@@ -351,9 +383,9 @@
         let list = getPaymentRequests();
 
         if (activeReqFilter === '45') {
-          list = list.filter(item => !(item.plan === 'gold' || Number(item.amount) === 99));
+          list = list.filter(function (item) { return !(item.plan === 'gold' || Number(item.amount) === 99); });
         } else if (activeReqFilter === '99') {
-          list = list.filter(item => item.plan === 'gold' || Number(item.amount) === 99);
+          list = list.filter(function (item) { return item.plan === 'gold' || Number(item.amount) === 99; });
         }
 
         if (!list.length) {
@@ -362,7 +394,7 @@
         }
 
         container.innerHTML = list.map(function (item) {
-          const cIdx = typeof item.cIdx === 'number' ? item.cIdx : 0;
+          const cIdx = typeof item.cIdx === 'number' ? item.cIdx : (typeof item.creatorIdx === 'number' ? item.creatorIdx : 0);
           const creatorName = (profiles[cIdx] && profiles[cIdx].name) ? profiles[cIdx].name : (DEFAULT_NAMES[cIdx] || ('Creator ' + (cIdx + 1)));
           const is99 = item.plan === 'gold' || Number(item.amount) === 99;
           const planLabel = is99 ? '₹99 VIP' : '₹45 Silver';
@@ -403,18 +435,21 @@
             rejectRequest(btn.getAttribute('data-reject-id'));
           });
         });
-    }
-                    function populateSelectors(keepIdx) {
+      }
+
+      function populateSelectors(keepIdx) {
         const cSel = document.getElementById('creatorSel');
         const prev = typeof keepIdx === 'number' ? keepIdx : (parseInt(cSel.value, 10) || 0);
         cSel.innerHTML = profiles.map(function (p, i) {
           return '<option value="' + i + '">' + (i + 1) + '. ' + p.name + '</option>';
         }).join('');
         cSel.value = String(prev);
+
         const sSel = document.getElementById('slotSel');
         if (!sSel.options.length) {
-          sSel.innerHTML = Array.from({ length: 20 }, function (_, i) {
-            return '<option value="' + i + '">Slot ' + (i + 1) + ' (' + (i < 3 ? 'Play' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP')) + ')</option>';
+          sSel.innerHTML = Array.from({ length: TOTAL_SLOTS }, function (_, i) {
+            const label = i < 3 ? 'Play' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP');
+            return '<option value="' + i + '">Slot ' + (i + 1) + ' (' + label + ')</option>';
           }).join('');
         }
         document.getElementById('upiInp').value = upiId || DEFAULT_UPI;
@@ -551,22 +586,25 @@
         const title = document.getElementById('vidTitle').value.trim() || ('Creator ' + (cIdx + 1) + ' — Video ' + (slotIdx + 1));
         const url = document.getElementById('vidUrl').value.trim();
         let isLocal = false;
-        let finalUrl = url || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+        let finalUrl = url || '';
 
         if (stagedFile) {
           await saveBlob(id, stagedFile);
           isLocal = true;
-          finalUrl = '';
+          finalUrl = 'local://indexeddb';
         }
 
         const tier = slotIdx < 3 ? 'free' : (slotIdx % 2 === 0 ? 'silver' : 'gold');
         const existing = videos.find(function (v) { return v.id === id; });
         const nextItem = {
           id: id,
+          dbKey: id,
           cIdx: cIdx,
+          slot: slotIdx,
           title: title,
           tier: tier,
           thumb: existing && existing.thumb ? existing.thumb : '',
+          dur: existing && existing.dur ? existing.dur : '12:00',
           url: finalUrl,
           isLocal: isLocal
         };
