@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #09090d; color: #f4f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; }
-    .box { max-width: 540px; margin: 24px auto; background: #14141d; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 18px; }
+    .box { max-width: 560px; margin: 24px auto; background: #14141d; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 18px; }
     h1 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
     .sub { margin: 0 0 14px; font-size: 12px; color: #a1a1aa; }
     label { display: block; font-size: 12px; font-weight: 700; color: #d4d4d8; margin: 10px 0 5px; }
@@ -17,12 +17,35 @@
     .btn-del { background: #27151c; color: #ff6b86; border: 1px solid rgba(255,46,84,0.45); }
     .btn-gold { background: #ffb800; color: #09090d; }
     .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
     .sec-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
     .prof-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
     .avatar-prev { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; background: #0b0b11; border: 2px solid #ffb800; flex-shrink: 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .status { font-size: 11px; color: #34d399; margin-top: 6px; min-height: 16px; }
     .top-link { display: inline-block; margin-top: 12px; font-size: 12px; color: #ffd15c; text-decoration: none; font-weight: 700; }
+
+    .filter-tabs { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .ftab { background: #1f1f2b; color: #d4d4d8; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ftab.active { background: #ffb800; color: #09090d; border-color: #ffb800; }
+
+    .req-card {
+      background: #0d0d14;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .req-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .req-id { font-size: 12px; font-weight: 800; color: #ffd15c; }
+    .req-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .req-badge.pending { background: rgba(255,184,0,0.16); color: #ffd15c; }
+    .req-badge.approved { background: rgba(52,211,153,0.16); color: #34d399; }
+    .req-badge.rejected { background: rgba(255,46,84,0.18); color: #ff6b86; }
+    .req-meta { font-size: 12px; color: #d4d4d8; margin-top: 6px; line-height: 1.5; word-break: break-word; }
+    .req-link { color: #60a5fa; text-decoration: underline; font-weight: 700; }
+    .req-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .req-btn { padding: 8px 10px; border: none; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -33,9 +56,10 @@
     <button id="loginBtn" class="btn btn-gold" type="button">Unlock</button>
     <div id="authMsg" style="font-size:12px;color:#ff6b86;margin-top:8px;"></div>
   </div>
-    <div id="panelCard" class="box" style="display:none;">
+
+  <div id="panelCard" class="box" style="display:none;">
     <h1>All Operator Panel</h1>
-    <p class="sub">Edit profiles, videos (Slots 1–20) &amp; ₹45 / ₹99 QR codes</p>
+    <p class="sub">Edit profiles, videos (Slots 1–20), ₹45 / ₹99 QR codes &amp; payment approvals</p>
 
     <label>1. Select Creator Profile (1–20)</label>
     <select id="creatorSel" class="sel"></select>
@@ -92,15 +116,30 @@
       <div id="qrStatus" class="status"></div>
     </div>
 
-    <a class="top-link" href="./index.html">← Open Main User Site</a>
+    <div class="sec-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="font-size:13px;font-weight:800;color:#34d399;">4. Payment Requests (₹45 &amp; ₹99 URL Approval)</div>
+        <button id="refreshReqBtn" type="button" style="background:#232332;color:#fff;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;">Refresh</button>
+      </div>
+      <div class="filter-tabs">
+        <button type="button" class="ftab active" data-req-filter="all">All</button>
+        <button type="button" class="ftab" data-req-filter="45">₹45 Requests</button>
+        <button type="button" class="ftab" data-req-filter="99">₹99 VIP Requests</button>
+      </div>
+      <div id="requestsList"></div>
+      <div id="reqStatus" class="status"></div>
     </div>
-      <script>
+
+    <a class="top-link" href="./index.html">← Open Main User Site</a>
+  </div>
+    <script>
     (function () {
       const MAX_BYTES = 1024 * 1024 * 1024;
       const DB_NAME = 'ympc_media_db_v1';
       const STORE_NAME = 'videos_store';
       const OPERATOR_PIN = '524678';
       const DEFAULT_UPI = 'puja6489@ptyes';
+      const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
 
       const DEFAULT_NAMES = [
         'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
@@ -118,6 +157,13 @@
       let stagedAvatar = null;
       let stagedQr45 = '';
       let stagedQr99 = '';
+      let activeReqFilter = 'all';
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (m) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+        });
+      }
 
       function defaultAvatarSvg(name) {
         const ch = String(name || 'C').trim().charAt(0).toUpperCase() || 'C';
@@ -171,8 +217,7 @@
           req.onerror = function () { resolve(null); };
         });
       }
-
-      async function saveBlob(id, file) {
+            async function saveBlob(id, file) {
         const db = await openMediaDb();
         if (!db) return false;
         return new Promise(function (resolve) {
@@ -247,8 +292,118 @@
           if (qr45Custom) localStorage.setItem('ympc_qr45_img_v1', qr45Custom);
           if (qr99Custom) localStorage.setItem('ympc_qr99_img_v1', qr99Custom);
         } catch (e) {}
+                                     }
+            function getPaymentRequests() {
+        try {
+          const list = JSON.parse(localStorage.getItem(REQ_STORAGE_KEY) || '[]');
+          return Array.isArray(list) ? list : [];
+        } catch (_) {
+          return [];
+        }
       }
-              function populateSelectors(keepIdx) {
+
+      function savePaymentRequests(list) {
+        try {
+          localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      function approveRequest(reqId) {
+        const list = getPaymentRequests();
+        const target = list.find(item => item.id === reqId);
+        if (!target) return;
+
+        target.status = 'approved';
+        target.decidedAt = new Date().toISOString();
+        savePaymentRequests(list);
+
+        const cIdx = typeof target.cIdx === 'number' ? target.cIdx : 0;
+        const is99 = target.plan === 'gold' || Number(target.amount) === 99;
+
+        if (is99) {
+          localStorage.setItem('ympc_unlock_c' + cIdx + '_gold_v1', '1');
+        } else {
+          localStorage.setItem('ympc_unlock_c' + cIdx + '_silver_v1', '1');
+        }
+
+        renderPaymentRequests();
+        document.getElementById('reqStatus').textContent =
+          'Approved ' + reqId + ' — Creator ' + (cIdx + 1) + ' (' + (is99 ? '₹99 VIP' : '₹45 Silver') + ') unlocked & joined!';
+      }
+
+      function rejectRequest(reqId) {
+        const list = getPaymentRequests();
+        const target = list.find(item => item.id === reqId);
+        if (!target) return;
+
+        target.status = 'rejected';
+        target.decidedAt = new Date().toISOString();
+        savePaymentRequests(list);
+
+        renderPaymentRequests();
+        document.getElementById('reqStatus').textContent = 'Rejected ' + reqId + '.';
+      }
+
+      function renderPaymentRequests() {
+        const container = document.getElementById('requestsList');
+        if (!container) return;
+        let list = getPaymentRequests();
+
+        if (activeReqFilter === '45') {
+          list = list.filter(item => !(item.plan === 'gold' || Number(item.amount) === 99));
+        } else if (activeReqFilter === '99') {
+          list = list.filter(item => item.plan === 'gold' || Number(item.amount) === 99);
+        }
+
+        if (!list.length) {
+          container.innerHTML = '<div style="font-size:12px;color:#a1a1aa;margin-top:8px;">Is filter mein koi payment request nahi hai.</div>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (item) {
+          const cIdx = typeof item.cIdx === 'number' ? item.cIdx : 0;
+          const creatorName = (profiles[cIdx] && profiles[cIdx].name) ? profiles[cIdx].name : (DEFAULT_NAMES[cIdx] || ('Creator ' + (cIdx + 1)));
+          const is99 = item.plan === 'gold' || Number(item.amount) === 99;
+          const planLabel = is99 ? '₹99 VIP' : '₹45 Silver';
+          const safeUrl = /^https?:\/\//i.test(String(item.proofUrl || '')) ? item.proofUrl : '';
+
+          const proofHtml = safeUrl
+            ? ('URL: <a class="req-link" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(safeUrl) + '</a>')
+            : (item.utr ? ('UTR: <strong>' + escapeHtml(item.utr) + '</strong>') : 'No proof');
+
+          const status = item.status || 'pending';
+
+          return `
+            <div class="req-card">
+              <div class="req-top">
+                <span class="req-id">${escapeHtml(item.id)} • ${planLabel}</span>
+                <span class="req-badge ${status}">${status.toUpperCase()}</span>
+              </div>
+              <div class="req-meta">
+                <strong>Profile:</strong> ${escapeHtml(creatorName)} (#${cIdx + 1})<br />
+                <strong>Submission:</strong> ${proofHtml}
+              </div>
+              <div class="req-actions">
+                <button type="button" class="req-btn btn-green" data-approve-id="${escapeHtml(item.id)}">Approve ${is99 ? '₹99' : '₹45'}</button>
+                <button type="button" class="req-btn btn-del" data-reject-id="${escapeHtml(item.id)}">Reject</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-approve-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            approveRequest(btn.getAttribute('data-approve-id'));
+          });
+        });
+
+        container.querySelectorAll('[data-reject-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            rejectRequest(btn.getAttribute('data-reject-id'));
+          });
+        });
+          }
+            function populateSelectors(keepIdx) {
         const cSel = document.getElementById('creatorSel');
         const prev = typeof keepIdx === 'number' ? keepIdx : (parseInt(cSel.value, 10) || 0);
         cSel.innerHTML = profiles.map(function (p, i) {
@@ -302,6 +457,7 @@
           populateSelectors(0);
           loadProfileDetails();
           loadSlotDetails();
+          renderPaymentRequests();
           document.getElementById('authCard').style.display = 'none';
           document.getElementById('panelCard').style.display = 'block';
         } else {
@@ -314,13 +470,27 @@
         if (e.key === 'Enter') handleLogin();
       });
 
+      document.querySelectorAll('[data-req-filter]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeReqFilter = tab.getAttribute('data-req-filter') || 'all';
+          document.querySelectorAll('[data-req-filter]').forEach(function (t) {
+            t.classList.toggle('active', t === tab);
+          });
+          renderPaymentRequests();
+        });
+      });
+
+      document.getElementById('refreshReqBtn').addEventListener('click', function () {
+        renderPaymentRequests();
+        document.getElementById('reqStatus').textContent = 'Requests refreshed.';
+      });
+
       document.getElementById('creatorSel').addEventListener('change', function () {
         loadProfileDetails();
         loadSlotDetails();
       });
       document.getElementById('slotSel').addEventListener('change', loadSlotDetails);
-
-      document.getElementById('profPhotoInp').addEventListener('change', async function (e) {
+            document.getElementById('profPhotoInp').addEventListener('change', async function (e) {
         const f = e.target.files && e.target.files[0];
         if (!f) { stagedAvatar = null; return; }
         try {
@@ -345,6 +515,7 @@
         }
         persistAllState();
         populateSelectors(cIdx);
+        renderPaymentRequests();
         document.getElementById('profStatus').textContent = 'Saved profile: ' + newName + '!';
       });
 
