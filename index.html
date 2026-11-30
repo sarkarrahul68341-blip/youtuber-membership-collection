@@ -24,14 +24,14 @@
       --accent: #ff2e54;
       --accent-hover: #ff4366;
       --accent-soft: #ff6b86;
-      --accent-glow: rgba(255, 46, 84, 0.34);
+      --accent-glow: rgba(255, 46, 84, 0.36);
       --gold: #ffb800;
       --gold-hover: #ffc426;
       --gold-soft: #ffd15c;
-      --gold-glow: rgba(255, 184, 0, 0.28);
+      --gold-glow: rgba(255, 184, 0, 0.30);
       --green: #34d399;
       --green-soft: #6ee7b7;
-      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.5);
       --shadow-modal: 0 24px 54px rgba(0, 0, 0, 0.72);
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -54,7 +54,11 @@
     body {
       margin: 0;
       padding: 0 0 56px 0;
-      background-color: var(--bg);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 46, 84, 0.14), transparent 36%),
+        radial-gradient(circle at 84% 14%, rgba(255, 184, 0, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 62%, rgba(255, 92, 130, 0.06), transparent 48%),
+        var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
@@ -77,31 +81,61 @@
 
     @keyframes gholaOrbit10s {
       0% {
-        transform: translate(0px, 0px) scale(1.24) rotate(0deg);
+        transform: translate(0px, -18px) scale(1.25) rotate(0deg);
       }
       12.5% {
-        transform: translate(18px, -14px) scale(1.28) rotate(45deg);
+        transform: translate(13px, -13px) scale(1.27) rotate(45deg);
       }
       25% {
-        transform: translate(24px, 0px) scale(1.32) rotate(90deg);
+        transform: translate(18px, 0px) scale(1.29) rotate(90deg);
       }
       37.5% {
-        transform: translate(18px, 14px) scale(1.28) rotate(135deg);
+        transform: translate(13px, 13px) scale(1.27) rotate(135deg);
       }
       50% {
-        transform: translate(0px, 20px) scale(1.24) rotate(180deg);
+        transform: translate(0px, 18px) scale(1.25) rotate(180deg);
       }
       62.5% {
-        transform: translate(-18px, 14px) scale(1.28) rotate(225deg);
+        transform: translate(-13px, 13px) scale(1.27) rotate(225deg);
       }
       75% {
-        transform: translate(-24px, 0px) scale(1.32) rotate(270deg);
+        transform: translate(-18px, 0px) scale(1.29) rotate(270deg);
       }
       87.5% {
-        transform: translate(-18px, -14px) scale(1.28) rotate(315deg);
+        transform: translate(-13px, -13px) scale(1.27) rotate(315deg);
       }
       100% {
-        transform: translate(0px, 0px) scale(1.24) rotate(360deg);
+        transform: translate(0px, -18px) scale(1.25) rotate(360deg);
+      }
+    }
+
+    @keyframes gholaRingSpin10s {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.06);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    @keyframes gholaSpotMove10s {
+      0% {
+        transform: rotate(0deg) translateX(26px) rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg) translateX(26px) rotate(-360deg);
+      }
+    }
+
+    @keyframes lightningPulse {
+      0%, 100% {
+        opacity: 0.55;
+      }
+      50% {
+        opacity: 0.95;
       }
     }
 
@@ -109,11 +143,14 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(13, 13, 19, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 46, 84, 0.16), transparent 45%),
+        rgba(13, 13, 19, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .brand-row {
@@ -135,7 +172,7 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #ff2e54 0%, #ff6b4a 100%);
+      background: linear-gradient(135deg, #ff2e54 0%, #ff8a3d 100%);
       color: #ffffff;
       font-weight: 900;
       font-size: 14px;
@@ -143,7 +180,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px var(--accent-glow);
+      box-shadow: 0 0 18px var(--accent-glow), 0 6px 14px rgba(0, 0, 0, 0.4);
       user-select: none;
     }
 
@@ -161,6 +198,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.14);
     }
 
     .site-sub {
@@ -196,7 +234,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
       user-select: none;
     }
 
@@ -210,31 +248,33 @@
     }
 
     .pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #ff2e54 0%, #ff5a76 100%);
+      border-color: rgba(255, 130, 152, 0.65);
       color: #ffffff;
-      box-shadow: 0 4px 12px var(--accent-glow);
+      box-shadow: 0 0 16px var(--accent-glow);
     }
 
     .pill.plans-pill {
-      border-color: rgba(255, 184, 0, 0.45);
+      border-color: rgba(255, 184, 0, 0.52);
       color: var(--gold-soft);
-      background: rgba(255, 184, 0, 0.08);
+      background: radial-gradient(circle at 50% 0%, rgba(255, 184, 0, 0.18), rgba(255, 184, 0, 0.06));
+      box-shadow: 0 0 12px rgba(255, 184, 0, 0.14);
     }
 
     .pill.plans-pill:hover {
-      background: rgba(255, 184, 0, 0.14);
-      border-color: rgba(255, 184, 0, 0.65);
+      background: rgba(255, 184, 0, 0.16);
+      border-color: rgba(255, 184, 0, 0.72);
     }
-
-    .creator-bar {
+        .creator-bar {
       display: flex;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       padding: 10px 14px;
-      background: var(--bg-deep);
+      background:
+        linear-gradient(90deg, rgba(255, 184, 0, 0.06), rgba(255, 46, 84, 0.06), rgba(255, 184, 0, 0.06)),
+        var(--bg-deep);
       border-bottom: 1px solid var(--border);
       scrollbar-width: thin;
       scrollbar-color: var(--surface-3) transparent;
@@ -264,7 +304,7 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .c-btn:hover {
@@ -273,10 +313,10 @@
     }
 
     .c-btn.active {
-      background: var(--gold);
+      background: linear-gradient(135deg, #ffb800 0%, #ffd55c 100%);
       color: #09090d;
-      border-color: var(--gold);
-      box-shadow: 0 4px 14px var(--gold-glow);
+      border-color: rgba(255, 224, 130, 0.85);
+      box-shadow: 0 0 16px var(--gold-glow);
     }
 
     .c-btn-avatar {
@@ -296,11 +336,15 @@
     }
 
     .profiles-card {
-      background: var(--surface);
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(255, 184, 0, 0.11), transparent 45%),
+        radial-gradient(circle at 12% 90%, rgba(255, 46, 84, 0.09), transparent 48%),
+        var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 14px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-card), 0 0 24px rgba(255, 184, 0, 0.05);
     }
 
     .profiles-top-row {
@@ -318,10 +362,11 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
     }
 
     .plans-mini-btn {
-      background: var(--gold);
+      background: linear-gradient(135deg, #ffb800 0%, #ffd24c 100%);
       color: #09090d;
       border: none;
       border-radius: var(--radius-pill);
@@ -330,6 +375,7 @@
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 0 14px var(--gold-glow);
     }
 
     .creators-grid-20 {
@@ -350,7 +396,7 @@
       padding: 6px 3px;
       cursor: pointer;
       color: var(--text-soft);
-      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .grid-profile-item:hover {
@@ -359,7 +405,8 @@
 
     .grid-profile-item.active {
       border-color: var(--gold);
-      background: rgba(255, 184, 0, 0.07);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 184, 0, 0.18), rgba(255, 184, 0, 0.05));
+      box-shadow: 0 0 16px rgba(255, 184, 0, 0.18);
     }
 
     .grid-avatar-ring {
@@ -373,7 +420,8 @@
       font-size: 20px;
       font-weight: 900;
       color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
       flex-shrink: 0;
     }
 
@@ -403,11 +451,14 @@
     }
 
     .channel-banner-card {
-      background: var(--surface);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255, 46, 84, 0.15), transparent 48%),
+        radial-gradient(circle at 88% 25%, rgba(255, 184, 0, 0.11), transparent 44%),
+        var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 14px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-card), 0 0 26px rgba(255, 46, 84, 0.07);
     }
 
     .channel-top-meta {
@@ -444,7 +495,8 @@
       font-size: 26px;
       font-weight: 900;
       color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 18px rgba(255, 46, 84, 0.22);
       flex-shrink: 0;
     }
 
@@ -458,6 +510,7 @@
       font-weight: 900;
       color: #ffffff;
       line-height: 1.25;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.12);
     }
 
     .channel-stats-txt {
@@ -485,9 +538,10 @@
     }
 
     .ch-btn.join-btn {
-      background: var(--gold);
+      background: linear-gradient(135deg, #ffb800 0%, #ffd34e 100%);
       color: #09090d;
-      border-color: var(--gold);
+      border-color: rgba(255, 224, 130, 0.8);
+      box-shadow: 0 0 14px var(--gold-glow);
     }
 
     .ch-tabs-row {
@@ -506,8 +560,8 @@
       font-weight: 800;
       border-bottom: 2px solid #ffffff;
       padding-bottom: 4px;
-    }
-        .feed {
+                        }
+          .feed {
       max-width: 640px;
       margin: 14px auto;
       padding: 0 14px;
@@ -517,17 +571,21 @@
     }
 
     .v-card {
-      background: var(--surface);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 46, 84, 0.08), transparent 45%),
+        radial-gradient(circle at 90% 90%, rgba(255, 184, 0, 0.06), transparent 45%),
+        var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       padding: 10px;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.16s ease, transform 0.14s ease;
+      box-shadow: var(--shadow-card), 0 0 20px rgba(255, 46, 84, 0.05);
+      transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
     }
 
     .v-card:hover {
       border-color: var(--border-strong);
+      box-shadow: var(--shadow-card), 0 0 24px rgba(255, 184, 0, 0.1);
     }
 
     .thumb-wrap {
@@ -538,6 +596,7 @@
       overflow: hidden;
       background: #050508;
       cursor: pointer;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
     }
 
     .card-live-video,
@@ -563,9 +622,51 @@
     .card-live-video.locked-ghola,
     .card-yt-preview.locked-ghola,
     .thumb-img.locked-ghola {
-      filter: blur(11px) brightness(0.68) saturate(1.18);
+      filter: blur(11px) brightness(0.72) saturate(1.24);
       animation: gholaOrbit10s 10s linear infinite;
       will-change: transform;
+    }
+
+    .ghola-lightning-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 184, 0, 0.16), rgba(255, 46, 84, 0.1) 42%, transparent 72%);
+      animation: lightningPulse 3.2s ease-in-out infinite;
+    }
+
+    .ghola-orbit-track {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 82px;
+      height: 82px;
+      margin-left: -41px;
+      margin-top: -41px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 209, 92, 0.58);
+      box-shadow: 0 0 18px rgba(255, 184, 0, 0.25), inset 0 0 12px rgba(255, 46, 84, 0.22);
+      animation: gholaRingSpin10s 10s linear infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .ghola-orbit-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      margin-left: -5.5px;
+      margin-top: -5.5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 10%, #ffd15c 55%, #ff2e54 100%);
+      box-shadow: 0 0 14px #ffd15c, 0 0 22px rgba(255, 46, 84, 0.75);
+      animation: gholaSpotMove10s 10s linear infinite;
+      pointer-events: none;
+      z-index: 3;
     }
 
     .card-yt-preview {
@@ -582,20 +683,21 @@
       left: 8px;
       bottom: 8px;
       z-index: 4;
-      background: rgba(9, 9, 13, 0.82);
+      background: rgba(9, 9, 13, 0.84);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
       padding: 4px 9px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
     }
 
     .lock-center {
       position: absolute;
       inset: 0;
-      z-index: 3;
+      z-index: 4;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -603,31 +705,32 @@
       gap: 8px;
       text-align: center;
       padding: 12px;
-      background: rgba(9, 9, 13, 0.22);
+      background: rgba(9, 9, 13, 0.18);
     }
 
     .lock-ring {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      border: 3px solid var(--gold);
-      background: rgba(9, 9, 13, 0.84);
+      border: 2.5px solid var(--gold);
+      background: rgba(9, 9, 13, 0.86);
       color: var(--gold-soft);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 0 20px var(--gold-glow), 0 6px 18px rgba(0, 0, 0, 0.55);
     }
 
     .lock-text {
       font-size: 12px;
       font-weight: 800;
       color: var(--gold-soft);
-      background: rgba(9, 9, 13, 0.88);
+      background: rgba(9, 9, 13, 0.9);
       padding: 4px 11px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 184, 0, 0.35);
+      border: 1px solid rgba(255, 184, 0, 0.45);
+      box-shadow: 0 0 14px rgba(255, 184, 0, 0.16);
     }
 
     .dur-tag {
@@ -668,7 +771,7 @@
       margin: 0 4px 4px;
       cursor: pointer;
       user-select: none;
-      transition: background-color 0.16s ease, transform 0.12s ease;
+      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
     }
 
     .tier-badge:active {
@@ -683,22 +786,25 @@
     .tier-badge.silver {
       background: rgba(255, 184, 0, 0.14);
       color: var(--gold-soft);
+      box-shadow: 0 0 10px rgba(255, 184, 0, 0.1);
     }
 
     .tier-badge.gold {
       background: rgba(255, 46, 84, 0.16);
       color: var(--accent-soft);
+      box-shadow: 0 0 10px rgba(255, 46, 84, 0.12);
     }
 
     .tier-badge.unlocked {
       background: rgba(52, 211, 153, 0.16);
       color: var(--green);
-        }
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.12);
+    }
         .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -714,11 +820,14 @@
       max-width: 440px;
       max-height: 90vh;
       overflow-y: auto;
-      background: #14141d;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255, 184, 0, 0.12), transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(255, 46, 84, 0.12), transparent 45%),
+        #14141d;
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 16px;
-      box-shadow: var(--shadow-modal);
+      box-shadow: var(--shadow-modal), 0 0 28px rgba(255, 184, 0, 0.08);
     }
 
     .modal-head {
@@ -768,9 +877,10 @@
     }
 
     .plan-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #ff2e54 0%, #ff5c77 100%);
+      border-color: rgba(255, 130, 152, 0.65);
       color: #ffffff;
+      box-shadow: 0 0 14px var(--accent-glow);
     }
 
     .plan-desc {
@@ -867,6 +977,7 @@
     .utr-inp:focus {
       outline: none;
       border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 184, 0, 0.16);
     }
 
     .submit-pay-btn {
@@ -874,12 +985,13 @@
       padding: 11px 12px;
       border: none;
       border-radius: var(--radius-md);
-      background: var(--gold);
+      background: linear-gradient(135deg, #ffb800 0%, #ffd34e 100%);
       color: #09090d;
       font-size: 13px;
       font-weight: 900;
       cursor: pointer;
       margin-top: 12px;
+      box-shadow: 0 0 16px var(--gold-glow);
     }
 
     .pay-msg {
@@ -967,16 +1079,23 @@
   <section id="channelBannerSection" class="channel-banner-wrap" aria-label="Membership Channel Banner">
     <div id="channelBannerCard" class="channel-banner-card"></div>
   </section>
+    <main id="videoFeed" class="feed" aria-label="Creator Video Feed"></main>
 
-  <main id="videoFeed" class="feed" aria-label="Creator Video Feed"></main>
-    <div id="playerModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+  <div id="playerModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="playerTitle">Video Player</h3>
         <button id="closePlayerBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
       </div>
       <div id="playerStageWrap">
-        <video id="mainVideoEl" controls playsinline style="width:100%;border-radius:12px;background:#000;max-height:58vh;"></video>
+        <video
+          id="mainVideoEl"
+          controls
+          playsinline
+          disablePictureInPicture
+          controlsList="nodownload noremoteplayback noplaybackrate"
+          style="width:100%;border-radius:12px;background:#000;max-height:58vh;"
+        ></video>
         <iframe
           id="ytPlayerFrame"
           title="YouTube Video Player"
@@ -1280,6 +1399,258 @@
         const cIdx = typeof video.cIdx === 'number' ? video.cIdx : 0;
         return isCreatorPlanUnlocked(cIdx, video.tier || 'free');
       }
+        <script>
+    (function () {
+      const DB_NAME = 'ympc_media_db_v1';
+      const STORE_NAME = 'videos_store';
+      const DEFAULT_UPI = 'puja6489@ptyes';
+      const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
+
+      const DEFAULT_NAMES = [
+        'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
+        'Creator 6', 'Creator 7', 'Creator 8', 'Creator 9', 'Creator 10',
+        'Creator 11', 'Creator 12', 'Creator 13', 'Creator 14', 'Creator 15',
+        'Creator 16', 'Creator 17', 'Creator 18', 'Creator 19', 'Creator 20'
+      ];
+
+      const AVATAR_COLORS = [
+        '#ff2e54', '#16a34a', '#ea580c', '#db2777', '#7c3aed',
+        '#0891b2', '#dc2626', '#ca8a04', '#2563eb', '#059669',
+        '#e11d48', '#15803d', '#c2410c', '#be185d', '#6d28d9',
+        '#0e7490', '#b91c1c', '#a16207', '#1d4ed8', '#047857'
+      ];
+
+      const DEFAULT_SAMPLE_VIDEO = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+
+      let profiles = DEFAULT_NAMES.map(function (name, i) {
+        return {
+          name: name,
+          handle: i === 0 ? '@pujabhabhi1' : ('@creator' + (i + 1)),
+          subscribers: i === 0 ? '75.3K subscribers' : ((18 + i * 4.2).toFixed(1) + 'K subscribers'),
+          avatar: '',
+          color: AVATAR_COLORS[i % AVATAR_COLORS.length]
+        };
+      });
+
+      let videos = [];
+      let upiId = DEFAULT_UPI;
+      let qr45Custom = '';
+      let qr99Custom = '';
+      let activeCreator = 0;
+      let activeFilter = 'all';
+      let selectedPlan = 'silver';
+      let activeChannelTab = 'Videos';
+      let subscribedMap = {};
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (m) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+        });
+      }
+
+      function isValidMediaSrc(val) {
+        if (typeof val !== 'string') return false;
+        const s = val.trim();
+        if (!s) return false;
+        return s.startsWith('data:image/') || s.startsWith('blob:') || s.startsWith('http://') || s.startsWith('https://') || s.startsWith('./') || s.startsWith('../') || s.startsWith('/');
+      }
+
+      function getInitialLetter(name) {
+        const ch = String(name || 'C').trim().charAt(0).toUpperCase();
+        return ch || 'C';
+      }
+
+      function formatSecondsToDuration(sec) {
+        if (!isFinite(sec) || sec <= 0) return '19:24';
+        const total = Math.floor(sec);
+        const mins = Math.floor(total / 60);
+        const rem = total % 60;
+        return String(mins).padStart(2, '0') + ':' + String(rem).padStart(2, '0');
+      }
+
+      function getDefaultLongDuration(cIdx, slot) {
+        const mins = 19 + ((cIdx + slot) % 3);
+        const secs = 12 + (((cIdx * 9) + (slot * 11)) % 47);
+        return String(mins) + ':' + String(secs).padStart(2, '0');
+      }
+
+      function defaultAvatarSvg(name, color) {
+        const ch = getInitialLetter(name);
+        const bg = color || '#ff2e54';
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140">'
+          + '<rect width="140" height="140" rx="70" fill="' + escapeHtml(bg) + '"/>'
+          + '<text x="70" y="88" text-anchor="middle" font-size="60" font-family="sans-serif" font-weight="900" fill="#ffffff">' + escapeHtml(ch) + '</text>'
+          + '</svg>';
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
+
+      function createDefaultSlotVideo(cIdx, slot) {
+        const isPlay = slot < 3;
+        const tier = isPlay ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
+        const num = slot + 1;
+        return {
+          id: 'c' + (cIdx + 1) + '-v' + num,
+          cIdx: cIdx,
+          slot: slot,
+          title: isPlay ? ('Creator ' + (cIdx + 1) + ' — Play ' + num) : ('Creator ' + (cIdx + 1) + ' — 1080p Clip #' + num),
+          tier: tier,
+          thumb: '',
+          dur: getDefaultLongDuration(cIdx, slot),
+          url: DEFAULT_SAMPLE_VIDEO,
+          isLocal: false
+        };
+      }
+
+      function buildDefaultVideos() {
+        const list = [];
+        for (let cIdx = 0; cIdx < 20; cIdx++) {
+          for (let slot = 0; slot < 20; slot++) {
+            list.push(createDefaultSlotVideo(cIdx, slot));
+          }
+        }
+        return list;
+      }
+
+      function extractPhotoFromEntry(entry) {
+        if (!entry) return '';
+        if (typeof entry === 'string') return isValidMediaSrc(entry) ? entry.trim() : '';
+        const candidates = [
+          entry.avatar, entry.photo, entry.image, entry.img,
+          entry.avatarData, entry.photoData, entry.avatarUrl, entry.photoUrl, entry.src
+        ];
+        for (let i = 0; i < candidates.length; i++) {
+          if (isValidMediaSrc(candidates[i])) return candidates[i].trim();
+        }
+        return '';
+      }
+
+      function loadProfilesFromStorage() {
+        const keys = ['ympc_p4', 'ympc_profiles_v1', 'ympc_profiles', 'ympc_p1', 'ympc_p2', 'ympc_p3', 'ympc_creator_profiles'];
+        for (let k = 0; k < keys.length; k++) {
+          try {
+            const raw = localStorage.getItem(keys[k]);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              for (let i = 0; i < 20; i++) {
+                const item = parsed[i];
+                if (!item) continue;
+                const foundName = (typeof item === 'string') ? item.trim() : String(item.name || item.title || item.creatorName || '').trim();
+                const foundPhoto = extractPhotoFromEntry(item);
+                if (foundName) profiles[i].name = foundName;
+                if (foundPhoto) profiles[i].avatar = foundPhoto;
+                if (item && item.handle) profiles[i].handle = String(item.handle).trim();
+                if (item && item.subscribers) profiles[i].subscribers = String(item.subscribers).trim();
+              }
+            }
+          } catch (_) {}
+        }
+
+        for (let i = 0; i < 20; i++) {
+          const singlePhotoKeys = [
+            'ympc_avatar_' + i + '_v1',
+            'ympc_avatar_c' + i + '_v1',
+            'ympc_photo_' + i + '_v1',
+            'ympc_profile_photo_' + i,
+            'ympc_creator_avatar_' + (i + 1)
+          ];
+          for (let p = 0; p < singlePhotoKeys.length; p++) {
+            const val = localStorage.getItem(singlePhotoKeys[p]);
+            if (isValidMediaSrc(val)) {
+              profiles[i].avatar = val.trim();
+            }
+          }
+          const singleNameKey = localStorage.getItem('ympc_creator_name_' + i);
+          if (singleNameKey && singleNameKey.trim()) {
+            profiles[i].name = singleNameKey.trim();
+          }
+        }
+      }
+
+      function mergeSavedVideosIntoList(baseList, rawItems) {
+        if (!Array.isArray(rawItems) || rawItems.length === 0) return;
+        rawItems.forEach(function (item, idx) {
+          if (!item) return;
+          let cIdx = typeof item.cIdx === 'number' ? item.cIdx : (typeof item.creatorIdx === 'number' ? item.creatorIdx : -1);
+          let slot = typeof item.slot === 'number' ? item.slot : (typeof item.slotIdx === 'number' ? item.slotIdx : -1);
+
+          if ((cIdx < 0 || slot < 0) && item.id) {
+            const match = String(item.id).match(/^c(\d+)-v(\d+)$/i);
+            if (match) {
+              cIdx = Number(match[1]) - 1;
+              slot = Number(match[2]) - 1;
+            }
+          }
+
+          if (cIdx < 0 || cIdx > 19) cIdx = Math.floor(idx / 20);
+          if (slot < 0 || slot > 19) slot = idx % 20;
+          if (cIdx < 0 || cIdx > 19 || slot < 0 || slot > 19) return;
+
+          const targetIdx = cIdx * 20 + slot;
+          const existing = baseList[targetIdx] || createDefaultSlotVideo(cIdx, slot);
+          const nextTitle = (item.title || item.name || '').trim() || existing.title;
+          const nextTier = (item.tier === 'free' || item.tier === 'silver' || item.tier === 'gold')
+            ? item.tier
+            : (slot < 3 ? 'free' : existing.tier);
+          const nextUrl = (typeof item.url === 'string' && item.url.trim())
+            ? item.url.trim()
+            : ((typeof item.videoUrl === 'string' && item.videoUrl.trim()) ? item.videoUrl.trim() : ((typeof item.src === 'string' && item.src.trim()) ? item.src.trim() : existing.url));
+          const nextThumb = isValidMediaSrc(item.thumb) ? item.thumb.trim() : (isValidMediaSrc(item.poster) ? item.poster.trim() : existing.thumb);
+          const nextDur = (item.dur || item.duration || '').trim() || existing.dur;
+          const nextIsLocal = Boolean(item.isLocal || (nextUrl && nextUrl.startsWith('blob:')) || nextUrl === 'local://indexeddb');
+
+          baseList[targetIdx] = {
+            id: item.id || ('c' + (cIdx + 1) + '-v' + (slot + 1)),
+            cIdx: cIdx,
+            slot: slot,
+            title: nextTitle,
+            tier: nextTier,
+            thumb: nextThumb,
+            dur: nextDur,
+            url: nextUrl,
+            isLocal: nextIsLocal
+          };
+        });
+      }
+
+      function loadState() {
+        videos = buildDefaultVideos();
+        loadProfilesFromStorage();
+        try {
+          const videoKeys = ['ympc_v6', 'ympc_videos_v1', 'ympc_videos', 'ympc_slots_v1'];
+          for (let k = 0; k < videoKeys.length; k++) {
+            const raw = localStorage.getItem(videoKeys[k]);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              mergeSavedVideosIntoList(videos, parsed);
+            }
+          }
+          const su = (localStorage.getItem('ympc_u4') || localStorage.getItem('ympc_upi_v1') || '').trim();
+          upiId = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
+          qr45Custom = localStorage.getItem('ympc_qr45_img_v1') || '';
+          qr99Custom = localStorage.getItem('ympc_qr99_img_v1') || '';
+          const subRaw = localStorage.getItem('ympc_subscribed_v1');
+          if (subRaw) {
+            const parsedSub = JSON.parse(subRaw);
+            if (parsedSub && typeof parsedSub === 'object') subscribedMap = parsedSub;
+          }
+        } catch (_) {}
+      }
+
+      function isCreatorPlanUnlocked(cIdx, tier) {
+        const idx = typeof cIdx === 'number' ? cIdx : 0;
+        if (tier === 'free') return true;
+        if (tier === 'gold') return localStorage.getItem('ympc_unlock_c' + idx + '_gold_v1') === '1';
+        if (tier === 'silver') return localStorage.getItem('ympc_unlock_c' + idx + '_silver_v1') === '1';
+        return false;
+      }
+
+      function isVideoUnlocked(video) {
+        if (!video) return false;
+        const cIdx = typeof video.cIdx === 'number' ? video.cIdx : 0;
+        return isCreatorPlanUnlocked(cIdx, video.tier || 'free');
+          }
             function makeFallbackQrDataUrl(amount, upi) {
         const text = 'UPI:' + upi + ' | INR ' + amount;
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">'
@@ -1506,6 +1877,9 @@
           vidEl.autoplay = true;
           vidEl.loop = true;
           vidEl.playsInline = true;
+          vidEl.disablePictureInPicture = true;
+          vidEl.setAttribute('controlsList', 'nodownload noremoteplayback noplaybackrate');
+          vidEl.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
           vidEl.preload = 'metadata';
           if (isValidMediaSrc(video.thumb)) vidEl.poster = video.thumb;
           vidEl.src = src;
@@ -1548,7 +1922,10 @@
           const tier = v.tier || 'free';
           const fallbackSrc = isValidMediaSrc(v.thumb) ? v.thumb : defaultAvatarSvg(cName, profiles[activeCreator] && profiles[activeCreator].color);
           const lockOverlay = unlocked ? '' : (
-            '<div class="lock-center">'
+            '<div class="ghola-lightning-layer"></div>'
+            + '<div class="ghola-orbit-track"></div>'
+            + '<div class="ghola-orbit-dot"></div>'
+            + '<div class="lock-center">'
             + '<div class="lock-ring">&#128274;</div>'
             + '<div class="lock-text">' + (tier === 'gold' ? '&#8377;99 VIP Locked &bull; Tap to Unlock' : '&#8377;45 Silver Locked &bull; Tap to Unlock') + '</div>'
             + '</div>'
@@ -1576,7 +1953,6 @@
         }).join('');
 
         feed.querySelectorAll('.v-card').forEach(function (cardEl, idx) {
-          const vidId = cardEl.getAttribute('data-card-vid');
           const vObj = list[idx];
           if (vObj) {
             hydrateCardMedia(cardEl, vObj, isVideoUnlocked(vObj));
@@ -1611,8 +1987,8 @@
             else openPayModal(el.getAttribute('data-plan') === 'gold' ? 'gold' : 'silver');
           });
         });
-    }
-                function extractYouTubeId(rawUrl) {
+          }
+            function extractYouTubeId(rawUrl) {
         if (!rawUrl || typeof rawUrl !== 'string') return '';
         const u = rawUrl.trim();
         const patterns = [
@@ -1636,6 +2012,10 @@
 
         document.getElementById('playerTitle').textContent = v.title || 'Video Player';
         if (subMeta) subMeta.textContent = cName + ' • Slot ' + ((typeof v.slot === 'number' ? v.slot : 0) + 1) + ' • 1080p';
+
+        videoEl.disablePictureInPicture = true;
+        videoEl.setAttribute('controlsList', 'nodownload noremoteplayback noplaybackrate');
+        videoEl.oncontextmenu = function (ev) { ev.preventDefault(); };
 
         let src = (v.url || '').trim();
         if (v.isLocal || src.startsWith('blob:') || src === 'local://indexeddb' || !src) {
@@ -1718,8 +2098,9 @@
 
       function writeRequests(arr) {
         localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(arr));
-            }
-            document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (btn) {
+      }
+
+      document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('.nav-pills .pill[data-filter]').forEach(function (b) { b.classList.remove('active'); });
           btn.classList.add('active');
