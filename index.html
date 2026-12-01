@@ -295,7 +295,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .channel-top-tag {
@@ -315,18 +315,19 @@
     .channel-user-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .channel-big-avatar {
-      width: 58px;
-      height: 58px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      border: 2px solid var(--gold);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 28px;
       font-weight: 900;
       color: #fff;
       overflow: hidden;
@@ -342,7 +343,7 @@
     }
 
     .channel-name {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
       color: #fff;
     }
@@ -350,14 +351,14 @@
     .channel-meta {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .channel-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .ch-btn {
@@ -428,12 +429,22 @@
       cursor: pointer;
     }
 
-    .preview-video {
+    .preview-video,
+    .modal-video-player {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       background: #07070b;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .modal-video-player {
+      border-radius: 12px;
+      background: #000;
+      max-height: 58vh;
+      object-fit: contain;
     }
 
     .preview-video.locked-ghola {
@@ -582,7 +593,7 @@
     .action-unlock {
       background: var(--gold);
       color: #09090d;
-    }
+                       }
         .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -792,7 +803,16 @@
         <div class="modal-title" id="playerTitle">Video Player</div>
         <button type="button" class="close-btn" id="closePlayerBtn">&times;</button>
       </div>
-      <video id="modalVideoEl" controls autoplay playsinline style="width:100%;border-radius:12px;background:#000;max-height:58vh;"></video>
+      <video
+        id="modalVideoEl"
+        class="modal-video-player"
+        controls
+        controlsList="nodownload noplaybackrate"
+        disablePictureInPicture
+        autoplay
+        playsinline
+        oncontextmenu="return false;"
+      ></video>
       <div id="playerMeta" style="font-size:12px;color:#a1a1aa;margin-top:8px;"></div>
     </div>
   </div>
@@ -1297,12 +1317,16 @@
 
           const thumbWrap = document.createElement('div');
           thumbWrap.className = 'thumb-wrap';
+          thumbWrap.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
 
           const vidEl = document.createElement('video');
           vidEl.className = 'preview-video' + (isLockedPreview ? ' locked-ghola' : '');
           vidEl.muted = true;
           vidEl.playsInline = true;
           vidEl.preload = 'metadata';
+          vidEl.disablePictureInPicture = true;
+          vidEl.setAttribute('controlsList', 'nodownload noplaybackrate');
+          vidEl.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
           if (vid.thumb) vidEl.poster = vid.thumb;
 
           const centerBtn = document.createElement('button');
@@ -1417,6 +1441,9 @@
 
         titleEl.textContent = vid.title || 'Video Player';
         metaEl.textContent = (prof.name || '') + ' • Slot ' + ((vid.slot || 0) + 1) + ' / ' + TOTAL_SLOTS;
+
+        videoEl.disablePictureInPicture = true;
+        videoEl.setAttribute('controlsList', 'nodownload noplaybackrate');
 
         const src = await resolveVideoPlayableSrc(vid);
         videoEl.pause();
@@ -1549,3 +1576,4 @@
   </script>
 </body>
 </html>
+  
