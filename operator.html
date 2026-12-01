@@ -162,9 +162,39 @@
     .act-btn { border: none; border-radius: 10px; padding: 9px 10px; font-size: 12px; font-weight: 900; cursor: pointer; }
     .btn-approve { background: var(--green); color: #052e16; }
     .btn-reject { background: var(--red); color: #fff; }
+
+    #opLockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #09090d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
   </style>
 </head>
 <body>
+  <div id="opLockScreen">
+    <div class="lock-box">
+      <div class="sec-title" style="margin-bottom:6px;">Operator Lock</div>
+      <div style="font-size:12px;color:#a1a1aa;margin-bottom:12px;">Enter operator password</div>
+      <input type="password" id="opPassInp" class="inp" placeholder="Password" autocomplete="off" />
+      <button type="button" class="btn btn-gold" id="opUnlockBtn">Unlock</button>
+      <div id="opPassErr" style="font-size:12px;color:#f87171;margin-top:8px;min-height:16px;"></div>
+    </div>
+  </div>
+
   <div class="wrap">
     <div class="top-bar">
       <div>
@@ -185,6 +215,7 @@
       <label class="lbl" for="profAvatarFile">Profile Photo (Optional)</label>
       <input type="file" id="profAvatarFile" class="inp" accept="image/*" />
       <img id="profAvatarPreview" class="qr-preview" alt="Avatar preview" />
+      <button type="button" class="btn btn-dark" id="deletePhotoBtn" style="max-width:160px;">Delete Photo</button>
 
       <button type="button" class="btn btn-gold" id="saveProfBtn">Save Profile</button>
       <div id="profStatus" class="status-msg"></div>
@@ -260,9 +291,10 @@
 
       <div id="reqList"></div>
     </section>
-  </div>
+        </div>
     <script>
     (function () {
+      const OP_PASS = '524678';
       const TOTAL_PROFILES = 20;
       const TOTAL_SLOTS = 30;
       const DEFAULT_UPI = 'puja6489@ptyes';
@@ -466,7 +498,7 @@
           reader.readAsDataURL(file);
         });
       }
-        function populateProfileSelects() {
+            function populateProfileSelects() {
         const pSel = document.getElementById('profSelect');
         const vSel = document.getElementById('vidCreatorSelect');
         const prevP = pSel.value || '0';
@@ -635,15 +667,47 @@
           });
 
           card.querySelector('.btn-reject').addEventListener('click', function () {
-            req.status = 'rejected';
             revokeMembershipLeave(cIdx, plan);
-            saveRequests(allReqs);
+            const nextList = allReqs.filter(function (item) {
+              return item !== req;
+            });
+            saveRequests(nextList);
             renderRequests();
           });
 
           container.appendChild(card);
         });
+     }
+            const lockEl = document.getElementById('opLockScreen');
+      const passInp = document.getElementById('opPassInp');
+      const passErr = document.getElementById('opPassErr');
+
+      function tryUnlockOperator() {
+        const val = (passInp.value || '').trim();
+        if (val === OP_PASS) {
+          if (lockEl) lockEl.style.display = 'none';
+          if (passErr) passErr.textContent = '';
+        } else if (passErr) {
+          passErr.textContent = 'Wrong password! Try again.';
+        }
       }
+
+      document.getElementById('opUnlockBtn').addEventListener('click', tryUnlockOperator);
+      passInp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') tryUnlockOperator();
+      });
+
+      document.getElementById('deletePhotoBtn').addEventListener('click', function () {
+        pendingAvatarDataUrl = '';
+        const fileInp = document.getElementById('profAvatarFile');
+        if (fileInp) fileInp.value = '';
+        const prev = document.getElementById('profAvatarPreview');
+        if (prev) {
+          prev.removeAttribute('src');
+          prev.style.display = 'none';
+        }
+        document.getElementById('profStatus').textContent = 'Photo removed. Click "Save Profile" to apply.';
+      });
 
       document.getElementById('profSelect').addEventListener('change', syncProfileForm);
       document.getElementById('vidCreatorSelect').addEventListener('change', syncSlotForm);
