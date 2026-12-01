@@ -333,6 +333,7 @@
       overflow: hidden;
       background: var(--surface-3);
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .channel-big-avatar img {
@@ -593,7 +594,7 @@
     .action-unlock {
       background: var(--gold);
       color: #09090d;
-                       }
+      }
         .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -847,7 +848,18 @@
       <div id="planStatusMsg" style="font-size:12px;color:#34d399;margin-top:8px;"></div>
     </div>
   </div>
-    <script>
+
+  <div class="modal-backdrop" id="photoZoomModal">
+    <div class="modal-box" style="max-width:340px;text-align:center;">
+      <div class="modal-head">
+        <div class="modal-title" id="photoZoomTitle">Creator Profile</div>
+        <button type="button" class="close-btn" id="closePhotoZoomBtn">&times;</button>
+      </div>
+      <div id="photoZoomBody" style="display:flex;align-items:center;justify-content:center;padding:8px 0;"></div>
+      <div id="photoZoomSub" style="font-size:12px;color:#a1a1aa;margin-top:8px;"></div>
+    </div>
+  </div>
+          <script>
     (function () {
       const TOTAL_PROFILES = 20;
       const TOTAL_SLOTS = 30;
@@ -1145,7 +1157,28 @@
 
         previewTimers.set(cardId, timer);
       }
-            function renderQuickCreatorBar() {
+                  function openCreatorPhotoZoom(idx) {
+        const prof = profiles[idx] || buildDefaultProfiles()[idx];
+        const modal = document.getElementById('photoZoomModal');
+        const titleEl = document.getElementById('photoZoomTitle');
+        const bodyEl = document.getElementById('photoZoomBody');
+        const subEl = document.getElementById('photoZoomSub');
+        if (!modal || !prof) return;
+
+        titleEl.textContent = prof.name || ('Creator ' + (idx + 1));
+        subEl.textContent = (prof.handle || '') + ' • ' + (prof.subs || '');
+
+        if (prof.avatar) {
+          bodyEl.innerHTML = '<img src="' + escapeHtml(prof.avatar) + '" alt="' + escapeHtml(prof.name) + '" style="width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid #ffb800;box-shadow:0 8px 28px rgba(0,0,0,0.65);" />';
+        } else {
+          const initChar = (prof.name || 'C').trim().charAt(0).toUpperCase() || 'C';
+          bodyEl.innerHTML = '<div style="width:220px;height:220px;border-radius:50%;background:' + escapeHtml(prof.color || '#222232') + ';display:flex;align-items:center;justify-content:center;font-size:78px;font-weight:900;color:#fff;border:3px solid #ffb800;">' + escapeHtml(initChar) + '</div>';
+        }
+
+        modal.classList.add('open');
+      }
+
+      function renderQuickCreatorBar() {
         const bar = document.getElementById('quickCreatorBar');
         if (!bar) return;
         bar.innerHTML = '';
@@ -1191,6 +1224,7 @@
           item.addEventListener('click', function () {
             activeCreatorIdx = idx;
             renderAll();
+            openCreatorPhotoZoom(idx);
           });
 
           const av = document.createElement('div');
@@ -1247,7 +1281,7 @@
             <div class="channel-stats-right">${playCount} Play &bull; ${lockedCount} Locked</div>
           </div>
           <div class="channel-user-row">
-            <div class="channel-big-avatar" style="background:${escapeHtml(prof.color || '#222232')};">${avatarHtml}</div>
+            <div class="channel-big-avatar" id="bannerBigAvatar" style="background:${escapeHtml(prof.color || '#222232')};">${avatarHtml}</div>
             <div style="min-width:0;flex:1;">
               <div class="channel-name">${escapeHtml(prof.name)}</div>
               <div class="channel-meta">${escapeHtml(prof.handle)} &bull; ${escapeHtml(prof.subs)} &bull; ${TOTAL_SLOTS} videos</div>
@@ -1260,6 +1294,10 @@
             <button type="button" class="ch-btn play-all-btn" id="playFirstBtn">&#9654; Play</button>
           </div>
         `;
+
+        document.getElementById('bannerBigAvatar').addEventListener('click', function () {
+          openCreatorPhotoZoom(activeCreatorIdx);
+        });
 
         document.getElementById('subChannelBtn').addEventListener('click', function () {
           subscribedMap[activeCreatorIdx] = !subscribedMap[activeCreatorIdx];
@@ -1530,6 +1568,13 @@
       document.getElementById('closePlansBtn').addEventListener('click', closePlansModal);
       document.getElementById('plansModal').addEventListener('click', function (ev) {
         if (ev.target === this) closePlansModal();
+      });
+
+      document.getElementById('closePhotoZoomBtn').addEventListener('click', function () {
+        document.getElementById('photoZoomModal').classList.remove('open');
+      });
+      document.getElementById('photoZoomModal').addEventListener('click', function (ev) {
+        if (ev.target === this) this.classList.remove('open');
       });
 
       document.querySelectorAll('.plan-card').forEach(function (card) {
