@@ -2,332 +2,555 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operator Console</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Operator Panel — Creator & Payment Manager</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #09090d; color: #f4f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; }
-    .box { max-width: 560px; margin: 24px auto; background: #14141d; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 18px; }
-    h1 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
-    .sub { margin: 0 0 14px; font-size: 12px; color: #a1a1aa; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #d4d4d8; margin: 10px 0 5px; }
-    .inp, .sel { width: 100%; padding: 10px 12px; border-radius: 12px; background: #0b0b11; border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 13px; }
-    .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; }
-    .btn-red { background: #ff2e54; color: #fff; }
-    .btn-del { background: #27151c; color: #ff6b86; border: 1px solid rgba(255,46,84,0.45); }
-    .btn-gold { background: #ffb800; color: #09090d; }
-    .btn-blue { background: #2563eb; color: #fff; }
-    .btn-green { background: #16a34a; color: #fff; }
-    .sec-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
-    .prof-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-    .avatar-prev { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: center top; background: #0b0b11; border: 2px solid #ffb800; flex-shrink: 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .status { font-size: 11px; color: #34d399; margin-top: 6px; min-height: 16px; }
-    .top-link { display: inline-block; margin-top: 12px; font-size: 12px; color: #ffd15c; text-decoration: none; font-weight: 700; }
+    :root {
+      --bg: #09090d;
+      --surface: #13131c;
+      --surface-2: #191925;
+      --surface-3: #222232;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --accent: #ff2e54;
+      --gold: #ffb800;
+      --gold-soft: #ffd15c;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
 
-    .filter-tabs { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .ftab { background: #1f1f2b; color: #d4d4d8; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .ftab.active { background: #ffb800; color: #09090d; border-color: #ffb800; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px 14px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .wrap { max-width: 780px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .page-title { font-size: 18px; font-weight: 900; color: #fff; margin: 0; }
+    .page-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .back-link {
+      background: var(--surface-2);
+      color: var(--gold-soft);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sec-title { font-size: 14px; font-weight: 900; color: var(--gold-soft); margin: 0 0 12px; }
+
+    .lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d4d4d8;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    .inp, .sel {
+      width: 100%;
+      background: var(--surface-2);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .btn-pink { background: var(--accent); color: #fff; }
+    .btn-gold { background: var(--gold); color: #09090d; }
+    .btn-dark {
+      background: var(--surface-3);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      margin-top: 8px;
+    }
+
+    .status-msg { font-size: 12px; color: #34d399; margin-top: 8px; min-height: 16px; }
+
+    .qr-preview {
+      margin-top: 8px;
+      max-width: 120px;
+      max-height: 120px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+      display: none;
+    }
+
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    .ftab {
+      background: var(--surface-2);
+      color: #e4e4e7;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ftab.active { background: var(--gold); color: #09090d; border-color: var(--gold); }
 
     .req-card {
-      background: #0d0d14;
-      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
-      margin-top: 10px;
+      margin-bottom: 10px;
     }
-    .req-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .req-id { font-size: 12px; font-weight: 800; color: #ffd15c; }
-    .req-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-    .req-badge.pending { background: rgba(255,184,0,0.16); color: #ffd15c; }
-    .req-badge.approved { background: rgba(52,211,153,0.16); color: #34d399; }
-    .req-badge.rejected { background: rgba(255,46,84,0.18); color: #ff6b86; }
-    .req-meta { font-size: 12px; color: #d4d4d8; margin-top: 6px; line-height: 1.5; word-break: break-word; }
-    .req-link { color: #60a5fa; text-decoration: underline; font-weight: 700; }
-    .req-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .req-btn { padding: 8px 10px; border: none; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+    .req-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 900; }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .b-pending { background: rgba(255, 184, 0, 0.18); color: var(--gold-soft); }
+    .b-approved { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .b-rejected { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+
+    .req-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .req-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+    .act-btn { border: none; border-radius: 10px; padding: 9px 10px; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .btn-approve { background: var(--green); color: #052e16; }
+    .btn-reject { background: var(--red); color: #fff; }
   </style>
 </head>
 <body>
-  <div id="authCard" class="box" style="max-width:380px;">
-    <h1>Operator Login</h1>
-    <p class="sub">Enter secret password to open console</p>
-    <input id="passInp" class="inp" type="password" autocomplete="off" placeholder="Enter password" />
-    <button id="loginBtn" class="btn btn-gold" type="button">Unlock</button>
-    <div id="authMsg" style="font-size:12px;color:#ff6b86;margin-top:8px;"></div>
-  </div>
-
-  <div id="panelCard" class="box" style="display:none;">
-    <h1>All Operator Panel</h1>
-    <p class="sub">Edit profiles, videos (Slots 1–30), &#8377;45 / &#8377;99 QR codes &amp; payment approvals</p>
-
-    <label>1. Select Creator Profile (1–20)</label>
-    <select id="creatorSel" class="sel"></select>
-
-    <div class="sec-box">
-      <div style="font-size:13px;font-weight:800;color:#60a5fa;">Profile Name &amp; Photo Settings</div>
-      <label>Creator Name</label>
-      <input id="profNameInp" class="inp" type="text" placeholder="Enter creator name..." />
-      <div class="prof-row">
-        <img id="avatarPreview" class="avatar-prev" alt="Avatar" />
-        <div style="flex:1;">
-          <label style="margin-top:0;">Profile Photo (Gallery Image)</label>
-          <input id="profPhotoInp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
-        </div>
+  <div class="wrap">
+    <div class="top-bar">
+      <div>
+        <h1 class="page-title">Operator Control Panel</h1>
+        <div class="page-sub">20 Profiles &bull; 30 Slots/Creator &bull; UPI/QR &bull; Membership Approvals</div>
       </div>
-      <div class="grid-2">
-        <button id="saveProfBtn" class="btn btn-blue" type="button">Save Name &amp; Photo</button>
-        <button id="removePhotoBtn" class="btn btn-del" type="button">Remove Photo</button>
-      </div>
-      <div id="profStatus" class="status"></div>
+      <a href="./index.html" class="back-link">&larr; Open Main User Site</a>
     </div>
 
-    <div class="sec-box">
-      <label>2. Select Video Slot (1–30 &bull; Slots 1–3 Play, 4–30 Locked)</label>
-      <select id="slotSel" class="sel"></select>
+    <section class="card">
+      <h2 class="sec-title">1. Creator Profile Settings (20 Profiles)</h2>
+      <label class="lbl" for="profSelect">Select Creator Profile</label>
+      <select id="profSelect" class="sel"></select>
 
-      <label>Video Title</label>
-      <input id="vidTitle" class="inp" type="text" placeholder="Enter video title..." />
+      <label class="lbl" for="profNameInp">Creator Name</label>
+      <input type="text" id="profNameInp" class="inp" placeholder="Enter creator name" />
 
-      <label>Video Link (.mp4 / YouTube) OR Local File</label>
-      <input id="vidUrl" class="inp" type="text" placeholder="https://.../video.mp4 or https://youtu.be/..." />
-      <input id="vidFile" type="file" accept="video/*" style="margin-top:8px;font-size:12px;color:#a1a1aa;width:100%;" />
+      <label class="lbl" for="profAvatarFile">Profile Photo (Optional)</label>
+      <input type="file" id="profAvatarFile" class="inp" accept="image/*" />
+      <img id="profAvatarPreview" class="qr-preview" alt="Avatar preview" />
 
-      <button id="saveVidBtn" class="btn btn-red" type="button">Save Video For Selected Slot</button>
-      <button id="delVidBtn" class="btn btn-del" type="button">Delete Video For Selected Slot</button>
-      <div id="vidStatus" class="status"></div>
-    </div>
+      <button type="button" class="btn btn-gold" id="saveProfBtn">Save Profile</button>
+      <div id="profStatus" class="status-msg"></div>
+    </section>
 
-    <div class="sec-box">
-      <div style="font-size:13px;font-weight:800;color:#ffb800;">3. QR Code &amp; UPI Settings (&#8377;45 &amp; &#8377;99)</div>
-      <label>UPI ID (Both &#8377;45 &amp; &#8377;99)</label>
-      <input id="upiInp" class="inp" type="text" placeholder="puja6489@ptyes" />
-      <div class="grid-2">
+    <section class="card">
+      <h2 class="sec-title">2. Video Slot Manager (30 Slots per Creator)</h2>
+      <div class="row-2">
         <div>
-          <label>&#8377;45 Custom QR (Optional)</label>
-          <input id="qr45Inp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
+          <label class="lbl" for="vidCreatorSelect">Creator</label>
+          <select id="vidCreatorSelect" class="sel"></select>
         </div>
         <div>
-          <label>&#8377;99 VIP Custom QR (Optional)</label>
-          <input id="qr99Inp" type="file" accept="image/*" style="font-size:11px;color:#a1a1aa;width:100%;" />
+          <label class="lbl" for="vidSlotSelect">Slot (1 - 30)</label>
+          <select id="vidSlotSelect" class="sel"></select>
         </div>
       </div>
-      <button id="saveQrBtn" class="btn btn-gold" type="button">Save UPI &amp; Both QR Codes</button>
-      <div id="qrStatus" class="status"></div>
-    </div>
 
-    <div class="sec-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div style="font-size:13px;font-weight:800;color:#34d399;">4. Payment Requests (&#8377;45 &amp; &#8377;99 URL Approval)</div>
-        <button id="refreshReqBtn" type="button" style="background:#232332;color:#fff;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;">Refresh</button>
+      <label class="lbl" for="vidTitleInp">Video Title</label>
+      <input type="text" id="vidTitleInp" class="inp" placeholder="Episode title" />
+
+      <label class="lbl" for="vidTierSelect">Access Tier</label>
+      <select id="vidTierSelect" class="sel">
+        <option value="free">Free Play</option>
+        <option value="silver">&#8377;45 Silver</option>
+        <option value="gold">&#8377;99 VIP</option>
+      </select>
+
+      <label class="lbl" for="vidUrlInp">Video Link (.mp4 / Stream URL) OR Local File</label>
+      <input type="text" id="vidUrlInp" class="inp" placeholder="https://.../video.mp4 (optional if uploading local file)" />
+
+      <label class="lbl" for="vidFileInp">Local Video File (Saved in IndexedDB)</label>
+      <input type="file" id="vidFileInp" class="inp" accept="video/*" />
+
+      <button type="button" class="btn btn-pink" id="saveSlotBtn">Save Video For Selected Slot</button>
+      <button type="button" class="btn btn-dark" id="deleteSlotBtn">Delete Video For Selected Slot</button>
+      <div id="slotStatus" class="status-msg"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">3. QR Code &amp; UPI Settings (&#8377;45 &amp; &#8377;99)</h2>
+      <label class="lbl" for="upiInp">UPI ID (Both &#8377;45 &amp; &#8377;99)</label>
+      <input type="text" id="upiInp" class="inp" placeholder="example@upi" />
+
+      <div class="row-2">
+        <div>
+          <label class="lbl" for="qrSilverFile">&#8377;45 Custom QR (Optional)</label>
+          <input type="file" id="qrSilverFile" class="inp" accept="image/*" />
+          <img id="qrSilverPreview" class="qr-preview" alt="Silver QR" />
+        </div>
+        <div>
+          <label class="lbl" for="qrGoldFile">&#8377;99 VIP Custom QR (Optional)</label>
+          <input type="file" id="qrGoldFile" class="inp" accept="image/*" />
+          <img id="qrGoldPreview" class="qr-preview" alt="Gold QR" />
+        </div>
       </div>
+
+      <button type="button" class="btn btn-gold" id="savePayBtn">Save UPI &amp; Both QR Codes</button>
+      <div id="payStatus" class="status-msg"></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <h2 class="sec-title" style="margin:0;">4. Payment Requests (&#8377;45 &amp; &#8377;99 Approval)</h2>
+        <button type="button" class="ftab" id="refreshReqBtn">Refresh</button>
+      </div>
+
       <div class="filter-tabs">
-        <button type="button" class="ftab active" data-req-filter="all">All</button>
-        <button type="button" class="ftab" data-req-filter="45">&#8377;45 Requests</button>
-        <button type="button" class="ftab" data-req-filter="99">&#8377;99 VIP Requests</button>
+        <button type="button" class="ftab active" data-reqfilter="all">All</button>
+        <button type="button" class="ftab" data-reqfilter="silver">&#8377;45 Requests</button>
+        <button type="button" class="ftab" data-reqfilter="gold">&#8377;99 VIP Requests</button>
       </div>
-      <div id="requestsList"></div>
-      <div id="reqStatus" class="status"></div>
-    </div>
 
-    <a class="top-link" href="./index.html">&larr; Open Main User Site</a>
+      <div id="reqList"></div>
+    </section>
   </div>
     <script>
     (function () {
-      const MAX_BYTES = 1024 * 1024 * 1024;
-      const DB_NAME = 'ympc_media_db_v1';
-      const STORE_NAME = 'videos_store';
-      const OPERATOR_PIN = '524678';
-      const DEFAULT_UPI = 'puja6489@ptyes';
-      const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
       const TOTAL_PROFILES = 20;
       const TOTAL_SLOTS = 30;
+      const DEFAULT_UPI = 'puja6489@ptyes';
+      const DB_NAME = 'ympc_media_db_v1';
+      const STORE_NAMES = ['videos_store', 'videos'];
+      const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
 
-      const DEFAULT_NAMES = [
-        'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
-        'Creator 6', 'Creator 7', 'Creator 8', 'Creator 9', 'Creator 10',
-        'Creator 11', 'Creator 12', 'Creator 13', 'Creator 14', 'Creator 15',
-        'Creator 16', 'Creator 17', 'Creator 18', 'Creator 19', 'Creator 20'
-      ];
-
-      let profiles = DEFAULT_NAMES.map(function (name, i) {
-        return { name: name || ('Creator ' + (i + 1)), avatar: '' };
-      });
+      let profiles = [];
       let videos = [];
-      let upiId = DEFAULT_UPI;
-      let qr45Custom = '';
-      let qr99Custom = '';
-      let stagedFile = null;
-      let stagedAvatar = null;
-      let stagedQr45 = '';
-      let stagedQr99 = '';
-      let activeReqFilter = 'all';
+      let reqFilter = 'all';
+      let pendingAvatarDataUrl = '';
+      let pendingQrSilverDataUrl = '';
+      let pendingQrGoldDataUrl = '';
 
       function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, function (m) {
-          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
-        });
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      function defaultAvatarSvg(name) {
-        const ch = String(name || 'C').trim().charAt(0).toUpperCase() || 'C';
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#ff2e54"/><text x="60" y="74" text-anchor="middle" font-size="52" font-family="sans-serif" font-weight="bold" fill="#fff">' + ch + '</text></svg>';
-        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      function defaultTierForSlot(slot) {
+        if (slot < 3) return 'free';
+        return slot % 2 === 0 ? 'gold' : 'silver';
       }
 
-      function compressImage(file, maxSize) {
-        return new Promise(function (resolve, reject) {
-          const reader = new FileReader();
-          reader.onload = function () {
-            const img = new Image();
-            img.onload = function () {
-              const size = maxSize || 240;
-              const canvas = document.createElement('canvas');
-              canvas.width = size;
-              canvas.height = size;
-              const ctx = canvas.getContext('2d');
-              const minSide = Math.min(img.width, img.height);
-              const sx = (img.width - minSide) / 2;
-              const sy = (img.height - minSide) / 2;
-              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-              resolve(canvas.toDataURL('image/jpeg', 0.82));
-            };
-            img.onerror = reject;
-            img.src = reader.result;
+      function buildDefaultProfiles() {
+        const names = [
+          'Puja bhabhi', 'Creator 2', 'Creator 3', 'Creator 4', 'Creator 5',
+          'Creator 6', 'Creator 7', 'Creator 8', 'Creator 9', 'Creator 10',
+          'Creator 11', 'Creator 12', 'Creator 13', 'Creator 14', 'Creator 15',
+          'Creator 16', 'Creator 17', 'Creator 18', 'Creator 19', 'Creator 20'
+        ];
+        return names.map(function (name, i) {
+          return {
+            name: name,
+            handle: '@' + name.toLowerCase().replace(/[^a-z0-9]/g, '') + (i + 1),
+            subs: (35 + ((i * 7) % 60)) + '.' + ((i * 3) % 9) + 'K subscribers',
+            avatar: ''
           };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
         });
-      }
-
-      function readFileDataUrl(file) {
-        return new Promise(function (resolve, reject) {
-          const reader = new FileReader();
-          reader.onload = function () { resolve(reader.result); };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function openMediaDb() {
-        return new Promise(function (resolve) {
-          if (!('indexedDB' in window)) return resolve(null);
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = function () {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-            }
-          };
-          req.onsuccess = function () { resolve(req.result); };
-          req.onerror = function () { resolve(null); };
-        });
-      }
-
-      async function saveBlob(id, file) {
-        const db = await openMediaDb();
-        if (!db) return false;
-        return new Promise(function (resolve) {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put({ id: id, blob: file, type: file.type || 'video/mp4', name: file.name });
-          tx.oncomplete = function () { resolve(true); };
-          tx.onerror = function () { resolve(false); };
-        });
-      }
-
-      async function deleteBlob(id) {
-        const db = await openMediaDb();
-        if (!db) return false;
-        return new Promise(function (resolve) {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).delete(id);
-          tx.oncomplete = function () { resolve(true); };
-          tx.onerror = function () { resolve(false); };
-        });
-      }
-
-      function createDefaultSlotVideo(cIdx, slot) {
-        const isPlay = slot < 3;
-        const tier = isPlay ? 'free' : (slot % 2 === 0 ? 'silver' : 'gold');
-        const num = slot + 1;
-        const label = isPlay ? ('Play ' + num) : ('Member Episode ' + num);
-        const mins = 12 + ((cIdx * 3 + slot) % 14);
-        const secs = ((cIdx * 17 + slot * 11) % 59) + 1;
-        return {
-          id: 'c' + (cIdx + 1) + '-v' + num,
-          dbKey: 'c' + (cIdx + 1) + '-v' + num,
-          cIdx: cIdx,
-          slot: slot,
-          title: 'Creator ' + (cIdx + 1) + ' — ' + label,
-          tier: tier,
-          thumb: '',
-          dur: mins + ':' + (secs < 10 ? '0' : '') + secs,
-          url: '',
-          isLocal: false
-        };
       }
 
       function buildDefaultVideos() {
         const list = [];
-        for (let cIdx = 0; cIdx < TOTAL_PROFILES; cIdx++) {
-          for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
-            list.push(createDefaultSlotVideo(cIdx, slot));
+        for (let c = 0; c < TOTAL_PROFILES; c++) {
+          for (let s = 0; s < TOTAL_SLOTS; s++) {
+            const isPlay = s < 3;
+            const id = 'c' + (c + 1) + '-v' + (s + 1);
+            list.push({
+              id: id,
+              dbKey: id,
+              cIdx: c,
+              slot: s,
+              title: 'Creator ' + (c + 1) + ' — ' + (isPlay ? ('Play ' + (s + 1)) : ('Member Episode ' + (s + 1))),
+              tier: defaultTierForSlot(s),
+              dur: '',
+              url: '',
+              isLocal: false
+            });
           }
         }
         return list;
       }
 
-      function loadAllState() {
+      function loadAllData() {
+        profiles = buildDefaultProfiles();
         videos = buildDefaultVideos();
+
         try {
-          const sp = JSON.parse(localStorage.getItem('ympc_p4') || 'null');
-          if (Array.isArray(sp) && sp.length > 0) {
-            profiles = profiles.map(function (def, i) {
-              const p = sp[i];
-              return {
-                name: (p && p.name) ? p.name : def.name,
-                avatar: (p && p.avatar) ? p.avatar : ''
-              };
-            });
-          }
-          const sv = JSON.parse(localStorage.getItem('ympc_v6') || 'null');
-          if (Array.isArray(sv) && sv.length > 0) {
-            sv.forEach(function (item, idx) {
-              if (!item || typeof item !== 'object') return;
-              let cIdx = typeof item.cIdx === 'number' ? item.cIdx : parseInt(item.cIdx, 10);
-              let slot = typeof item.slot === 'number' ? item.slot : parseInt(item.slot, 10);
-              if (isNaN(cIdx) || cIdx < 0 || cIdx >= TOTAL_PROFILES) cIdx = Math.floor(idx / TOTAL_SLOTS);
-              if (isNaN(slot) || slot < 0 || slot >= TOTAL_SLOTS) slot = idx % TOTAL_SLOTS;
-              if (cIdx < 0 || cIdx >= TOTAL_PROFILES || slot < 0 || slot >= TOTAL_SLOTS) return;
-              const pos = cIdx * TOTAL_SLOTS + slot;
-              const def = videos[pos];
-              const id = 'c' + (cIdx + 1) + '-v' + (slot + 1);
-              videos[pos] = Object.assign({}, def, item, {
-                id: id,
-                dbKey: id,
-                cIdx: cIdx,
-                slot: slot,
-                isLocal: Boolean(item.isLocal || item.url === 'local://indexeddb')
+          const rawP = localStorage.getItem('ympc_p4') || localStorage.getItem('ympc_profiles_v1');
+          if (rawP) {
+            const parsedP = JSON.parse(rawP);
+            if (Array.isArray(parsedP)) {
+              profiles = profiles.map(function (def, i) {
+                const it = parsedP[i];
+                if (!it || typeof it !== 'object') return def;
+                const nm = (typeof it.name === 'string' && it.name.trim()) ? it.name.trim() : def.name;
+                return {
+                  name: nm,
+                  handle: '@' + nm.toLowerCase().replace(/[^a-z0-9]/g, '') + (i + 1),
+                  subs: def.subs,
+                  avatar: typeof it.avatar === 'string' ? it.avatar : ''
+                };
               });
-            });
+            }
           }
-          const su = (localStorage.getItem('ympc_u4') || '').trim();
-          upiId = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
-          qr45Custom = localStorage.getItem('ympc_qr45_img_v1') || '';
-          qr99Custom = localStorage.getItem('ympc_qr99_img_v1') || '';
-        } catch (e) {}
+        } catch (_) {}
+
+        try {
+          const rawV = localStorage.getItem('ympc_v6') || localStorage.getItem('ympc_videos_v1');
+          if (rawV) {
+            const parsedV = JSON.parse(rawV);
+            if (Array.isArray(parsedV)) {
+              parsedV.forEach(function (sv, idx) {
+                if (!sv || typeof sv !== 'object') return;
+                let cIdx = typeof sv.cIdx === 'number' ? sv.cIdx : parseInt(sv.cIdx, 10);
+                let slot = typeof sv.slot === 'number' ? sv.slot : parseInt(sv.slot, 10);
+                if (isNaN(cIdx) || cIdx < 0 || cIdx >= TOTAL_PROFILES) {
+                  const m = String(sv.id || '').match(/^c(\d+)-v(\d+)$/i);
+                  cIdx = m ? (parseInt(m[1], 10) - 1) : Math.floor(idx / TOTAL_SLOTS);
+                }
+                if (isNaN(slot) || slot < 0 || slot >= TOTAL_SLOTS) {
+                  const m = String(sv.id || '').match(/^c(\d+)-v(\d+)$/i);
+                  slot = m ? (parseInt(m[2], 10) - 1) : (idx % TOTAL_SLOTS);
+                }
+                if (cIdx < 0 || cIdx >= TOTAL_PROFILES || slot < 0 || slot >= TOTAL_SLOTS) return;
+                const pos = cIdx * TOTAL_SLOTS + slot;
+                const id = 'c' + (cIdx + 1) + '-v' + (slot + 1);
+                videos[pos] = Object.assign({}, videos[pos], sv, {
+                  id: id,
+                  dbKey: sv.dbKey || id,
+                  cIdx: cIdx,
+                  slot: slot,
+                  isLocal: Boolean(sv.isLocal || sv.url === 'local://indexeddb')
+                });
+              });
+            }
+          }
+        } catch (_) {}
+
+        const su = (localStorage.getItem('ympc_u4') || '').trim();
+        document.getElementById('upiInp').value = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
+
+        pendingQrSilverDataUrl = localStorage.getItem('ympc_qr45_img_v1') || '';
+        pendingQrGoldDataUrl = localStorage.getItem('ympc_qr99_img_v1') || '';
+        renderQrPreviews();
       }
 
-      function persistAllState() {
+      function saveProfilesToStorage() {
         try {
           localStorage.setItem('ympc_p4', JSON.stringify(profiles));
-          localStorage.setItem('ympc_v6', JSON.stringify(videos));
-          localStorage.setItem('ympc_u4', upiId || DEFAULT_UPI);
-          if (qr45Custom) localStorage.setItem('ympc_qr45_img_v1', qr45Custom);
-          if (qr99Custom) localStorage.setItem('ympc_qr99_img_v1', qr99Custom);
-        } catch (e) {}
+          localStorage.setItem('ympc_profiles_v1', JSON.stringify(profiles));
+        } catch (_) {}
       }
-            function getPaymentRequests() {
+
+      function saveVideosToStorage() {
+        try {
+          localStorage.setItem('ympc_v6', JSON.stringify(videos));
+          localStorage.setItem('ympc_videos_v1', JSON.stringify(videos));
+        } catch (_) {}
+      }
+
+      function openMediaDb() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) return reject(new Error('IndexedDB not supported'));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function (ev) {
+            const db = ev.target.result;
+            STORE_NAMES.forEach(function (stName) {
+              if (!db.objectStoreNames.contains(stName)) {
+                db.createObjectStore(stName, { keyPath: 'id' });
+              }
+            });
+          };
+          req.onsuccess = function (ev) { resolve(ev.target.result); };
+          req.onerror = function (ev) { reject(ev.target.error); };
+        });
+      }
+
+      async function saveBlobToDb(key, file) {
+        const db = await openMediaDb();
+        for (let s = 0; s < STORE_NAMES.length; s++) {
+          const stName = STORE_NAMES[s];
+          if (!db.objectStoreNames.contains(stName)) continue;
+          await new Promise(function (resolve, reject) {
+            const tx = db.transaction(stName, 'readwrite');
+            const store = tx.objectStore(stName);
+            const r = store.put({ id: key, blob: file, updatedAt: Date.now() });
+            r.onsuccess = resolve;
+            r.onerror = function () { reject(r.error); };
+          });
+        }
+      }
+
+      async function deleteBlobFromDb(key) {
+        const db = await openMediaDb();
+        for (let s = 0; s < STORE_NAMES.length; s++) {
+          const stName = STORE_NAMES[s];
+          if (!db.objectStoreNames.contains(stName)) continue;
+          await new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(stName, 'readwrite');
+              const r = tx.objectStore(stName).delete(key);
+              r.onsuccess = resolve;
+              r.onerror = resolve;
+            } catch (_) {
+              resolve();
+            }
+          });
+        }
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(String(reader.result || '')); };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+        function populateProfileSelects() {
+        const pSel = document.getElementById('profSelect');
+        const vSel = document.getElementById('vidCreatorSelect');
+        const prevP = pSel.value || '0';
+        const prevV = vSel.value || '0';
+        pSel.innerHTML = '';
+        vSel.innerHTML = '';
+
+        profiles.forEach(function (prof, idx) {
+          const label = '#' + (idx + 1) + ' — ' + (prof.name || ('Creator ' + (idx + 1)));
+          const o1 = document.createElement('option');
+          o1.value = String(idx);
+          o1.textContent = label;
+          pSel.appendChild(o1);
+
+          const o2 = document.createElement('option');
+          o2.value = String(idx);
+          o2.textContent = label;
+          vSel.appendChild(o2);
+        });
+
+        pSel.value = prevP;
+        vSel.value = prevV;
+        syncProfileForm();
+      }
+
+      function populateSlotSelect() {
+        const sSel = document.getElementById('vidSlotSelect');
+        const prevS = sSel.value || '0';
+        sSel.innerHTML = '';
+        for (let s = 0; s < TOTAL_SLOTS; s++) {
+          const opt = document.createElement('option');
+          opt.value = String(s);
+          opt.textContent = 'Slot ' + (s + 1) + (s < 3 ? ' (Play)' : ' (Locked)');
+          sSel.appendChild(opt);
+        }
+        sSel.value = prevS;
+        syncSlotForm();
+      }
+
+      function syncProfileForm() {
+        const idx = parseInt(document.getElementById('profSelect').value, 10) || 0;
+        const prof = profiles[idx] || buildDefaultProfiles()[idx];
+        document.getElementById('profNameInp').value = prof.name || '';
+        pendingAvatarDataUrl = prof.avatar || '';
+        const prev = document.getElementById('profAvatarPreview');
+        if (pendingAvatarDataUrl) {
+          prev.src = pendingAvatarDataUrl;
+          prev.style.display = 'block';
+        } else {
+          prev.removeAttribute('src');
+          prev.style.display = 'none';
+        }
+      }
+
+      function syncSlotForm() {
+        const cIdx = parseInt(document.getElementById('vidCreatorSelect').value, 10) || 0;
+        const slot = parseInt(document.getElementById('vidSlotSelect').value, 10) || 0;
+        const pos = cIdx * TOTAL_SLOTS + slot;
+        const vid = videos[pos] || buildDefaultVideos()[pos];
+        document.getElementById('vidTitleInp').value = vid.title || '';
+        document.getElementById('vidTierSelect').value = vid.tier || defaultTierForSlot(slot);
+        document.getElementById('vidUrlInp').value = (vid.url && vid.url !== 'local://indexeddb') ? vid.url : '';
+      }
+
+      function renderQrPreviews() {
+        const sImg = document.getElementById('qrSilverPreview');
+        const gImg = document.getElementById('qrGoldPreview');
+        if (pendingQrSilverDataUrl) {
+          sImg.src = pendingQrSilverDataUrl;
+          sImg.style.display = 'block';
+        } else {
+          sImg.removeAttribute('src');
+          sImg.style.display = 'none';
+        }
+        if (pendingQrGoldDataUrl) {
+          gImg.src = pendingQrGoldDataUrl;
+          gImg.style.display = 'block';
+        } else {
+          gImg.removeAttribute('src');
+          gImg.style.display = 'none';
+        }
+      }
+
+      function getRequests() {
         try {
           const list = JSON.parse(localStorage.getItem(REQ_STORAGE_KEY) || '[]');
           return Array.isArray(list) ? list : [];
@@ -336,329 +559,229 @@
         }
       }
 
-      function savePaymentRequests(list) {
+      function saveRequests(list) {
         try {
           localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(list));
         } catch (_) {}
       }
 
-      function approveRequest(reqId) {
-        const list = getPaymentRequests();
-        const target = list.find(function (item) { return item.id === reqId; });
-        if (!target) return;
-
-        target.status = 'approved';
-        target.decidedAt = new Date().toISOString();
-        savePaymentRequests(list);
-
-        const cIdx = typeof target.cIdx === 'number' ? target.cIdx : (typeof target.creatorIdx === 'number' ? target.creatorIdx : 0);
-        const is99 = target.plan === 'gold' || Number(target.amount) === 99;
-
-        if (is99) {
-          localStorage.setItem('ympc_unlock_c' + cIdx + '_gold_v1', '1');
-        } else {
-          localStorage.setItem('ympc_unlock_c' + cIdx + '_silver_v1', '1');
-        }
-
-        renderPaymentRequests();
-        document.getElementById('reqStatus').textContent =
-          'Approved ' + reqId + ' — Creator ' + (cIdx + 1) + ' (' + (is99 ? '₹99 VIP' : '₹45 Silver') + ') unlocked & kept in list!';
+      function applyMembershipUnlock(cIdx, plan) {
+        try {
+          if (plan === 'gold') {
+            localStorage.setItem('ympc_unlock_c' + cIdx + '_gold_v1', '1');
+            localStorage.setItem('ympc_unlock_c' + cIdx + '_silver_v1', '1');
+          } else {
+            localStorage.setItem('ympc_unlock_c' + cIdx + '_silver_v1', '1');
+          }
+        } catch (_) {}
       }
 
-      function rejectRequest(reqId) {
-        const list = getPaymentRequests();
-        const exists = list.some(function (item) { return item.id === reqId; });
-        if (!exists) return;
-
-        const updatedList = list.filter(function (item) { return item.id !== reqId; });
-        savePaymentRequests(updatedList);
-
-        renderPaymentRequests();
-        document.getElementById('reqStatus').textContent = 'Rejected & removed ' + reqId + ' from list.';
+      function revokeMembershipLeave(cIdx, plan) {
+        try {
+          if (plan === 'gold') {
+            localStorage.removeItem('ympc_unlock_c' + cIdx + '_gold_v1');
+          } else {
+            localStorage.removeItem('ympc_unlock_c' + cIdx + '_silver_v1');
+          }
+        } catch (_) {}
       }
 
-      function renderPaymentRequests() {
-        const container = document.getElementById('requestsList');
-        if (!container) return;
-        let list = getPaymentRequests();
+      function renderRequests() {
+        const container = document.getElementById('reqList');
+        const allReqs = getRequests();
+        const filtered = allReqs.filter(function (r) {
+          if (!r) return false;
+          if (reqFilter === 'all') return true;
+          return (r.plan === 'gold' ? 'gold' : 'silver') === reqFilter;
+        });
 
-        if (activeReqFilter === '45') {
-          list = list.filter(function (item) { return !(item.plan === 'gold' || Number(item.amount) === 99); });
-        } else if (activeReqFilter === '99') {
-          list = list.filter(function (item) { return item.plan === 'gold' || Number(item.amount) === 99; });
-        }
-
-        if (!list.length) {
-          container.innerHTML = '<div style="font-size:12px;color:#a1a1aa;margin-top:8px;">Is filter mein koi payment request nahi hai.</div>';
+        if (!filtered.length) {
+          container.innerHTML = '<div style="font-size:12px;color:#a1a1aa;">No payment requests found.</div>';
           return;
         }
 
-        container.innerHTML = list.map(function (item) {
-          const cIdx = typeof item.cIdx === 'number' ? item.cIdx : (typeof item.creatorIdx === 'number' ? item.creatorIdx : 0);
-          const creatorName = (profiles[cIdx] && profiles[cIdx].name) ? profiles[cIdx].name : (DEFAULT_NAMES[cIdx] || ('Creator ' + (cIdx + 1)));
-          const is99 = item.plan === 'gold' || Number(item.amount) === 99;
-          const planLabel = is99 ? '₹99 VIP' : '₹45 Silver';
-          const safeUrl = /^https?:\/\//i.test(String(item.proofUrl || '')) ? item.proofUrl : '';
+        container.innerHTML = '';
+        filtered.forEach(function (req) {
+          const cIdx = typeof req.cIdx === 'number' ? req.cIdx : 0;
+          const prof = profiles[cIdx] || buildDefaultProfiles()[cIdx];
+          const plan = req.plan === 'gold' ? 'gold' : 'silver';
+          const planLabel = plan === 'gold' ? '&#8377;99 VIP' : '&#8377;45 Silver';
+          const status = req.status || 'pending';
+          const badgeClass = status === 'approved' ? 'b-approved' : (status === 'rejected' ? 'b-rejected' : 'b-pending');
+          const subText = req.utr ? ('UTR: ' + req.utr) : (req.proofUrl ? ('Proof: ' + req.proofUrl) : 'No proof');
 
-          const proofHtml = safeUrl
-            ? ('URL: <a class="req-link" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(safeUrl) + '</a>')
-            : (item.utr ? ('UTR: <strong>' + escapeHtml(item.utr) + '</strong>') : 'No proof');
-
-          const status = item.status || 'pending';
-
-          return `
-            <div class="req-card">
-              <div class="req-top">
-                <span class="req-id">${escapeHtml(item.id)} • ${planLabel}</span>
-                <span class="req-badge ${status}">${status.toUpperCase()}</span>
-              </div>
-              <div class="req-meta">
-                <strong>Profile:</strong> ${escapeHtml(creatorName)} (#${cIdx + 1})<br />
-                <strong>Submission:</strong> ${proofHtml}
-              </div>
-              <div class="req-actions">
-                <button type="button" class="req-btn btn-green" data-approve-id="${escapeHtml(item.id)}">Approve ${is99 ? '₹99' : '₹45'}</button>
-                <button type="button" class="req-btn btn-del" data-reject-id="${escapeHtml(item.id)}">Reject</button>
-              </div>
+          const card = document.createElement('div');
+          card.className = 'req-card';
+          card.innerHTML = `
+            <div class="req-head">
+              <span>${escapeHtml(req.id || 'REQ')} &bull; ${planLabel}</span>
+              <span class="badge ${badgeClass}">${escapeHtml(status)}</span>
+            </div>
+            <div class="req-meta">
+              Profile: ${escapeHtml(prof.name)} (#${cIdx + 1})<br/>
+              Submission: ${escapeHtml(subText)}
+            </div>
+            <div class="req-actions">
+              <button type="button" class="act-btn btn-approve">Approve ${plan === 'gold' ? '&#8377;99' : '&#8377;45'}</button>
+              <button type="button" class="act-btn btn-reject">Reject</button>
             </div>
           `;
-        }).join('');
 
-        container.querySelectorAll('[data-approve-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            approveRequest(btn.getAttribute('data-approve-id'));
+          card.querySelector('.btn-approve').addEventListener('click', function () {
+            req.status = 'approved';
+            applyMembershipUnlock(cIdx, plan);
+            saveRequests(allReqs);
+            renderRequests();
           });
-        });
 
-        container.querySelectorAll('[data-reject-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            rejectRequest(btn.getAttribute('data-reject-id'));
+          card.querySelector('.btn-reject').addEventListener('click', function () {
+            req.status = 'rejected';
+            revokeMembershipLeave(cIdx, plan);
+            saveRequests(allReqs);
+            renderRequests();
           });
+
+          container.appendChild(card);
         });
       }
 
-      function populateSelectors(keepIdx) {
-        const cSel = document.getElementById('creatorSel');
-        const prev = typeof keepIdx === 'number' ? keepIdx : (parseInt(cSel.value, 10) || 0);
-        cSel.innerHTML = profiles.map(function (p, i) {
-          return '<option value="' + i + '">' + (i + 1) + '. ' + p.name + '</option>';
-        }).join('');
-        cSel.value = String(prev);
+      document.getElementById('profSelect').addEventListener('change', syncProfileForm);
+      document.getElementById('vidCreatorSelect').addEventListener('change', syncSlotForm);
+      document.getElementById('vidSlotSelect').addEventListener('change', syncSlotForm);
 
-        const sSel = document.getElementById('slotSel');
-        if (!sSel.options.length) {
-          sSel.innerHTML = Array.from({ length: TOTAL_SLOTS }, function (_, i) {
-            const label = i < 3 ? 'Play' : (i % 2 === 0 ? '₹45 Silver' : '₹99 VIP');
-            return '<option value="' + i + '">Slot ' + (i + 1) + ' (' + label + ')</option>';
-          }).join('');
-        }
-        document.getElementById('upiInp').value = upiId || DEFAULT_UPI;
-      }
-
-      function loadProfileDetails() {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const prof = profiles[cIdx] || { name: DEFAULT_NAMES[cIdx], avatar: '' };
-        document.getElementById('profNameInp').value = prof.name || DEFAULT_NAMES[cIdx];
-        document.getElementById('avatarPreview').src = prof.avatar || defaultAvatarSvg(prof.name);
-        document.getElementById('profPhotoInp').value = '';
-        stagedAvatar = null;
-        document.getElementById('profStatus').textContent = prof.avatar ? 'Custom profile photo active' : 'Default avatar active';
-      }
-
-      function loadSlotDetails() {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
-        const item = videos.find(function (v) { return v.id === id; });
-        document.getElementById('vidTitle').value = item ? item.title : ('Creator ' + (cIdx + 1) + ' — Video ' + (slotIdx + 1));
-        document.getElementById('vidUrl').value = item && !item.isLocal ? (item.url || '') : '';
-        document.getElementById('vidFile').value = '';
-        stagedFile = null;
-        document.getElementById('vidStatus').textContent = item && item.isLocal ? 'Saved: Local video in IndexedDB' : 'Saved: URL / Default';
-      }
-
-      function handleLogin() {
-        const inp = document.getElementById('passInp');
-        const msg = document.getElementById('authMsg');
-        const raw = (inp.value || '').trim();
-        inp.value = '';
-        inp.type = 'password';
-        if (!raw) {
-          msg.textContent = 'Please enter password';
-          return;
-        }
-        if (raw === OPERATOR_PIN) {
-          msg.textContent = '';
-          loadAllState();
-          populateSelectors(0);
-          loadProfileDetails();
-          loadSlotDetails();
-          renderPaymentRequests();
-          document.getElementById('authCard').style.display = 'none';
-          document.getElementById('panelCard').style.display = 'block';
-        } else {
-          msg.textContent = 'Invalid password';
-        }
-      }
-
-      document.getElementById('loginBtn').addEventListener('click', handleLogin);
-      document.getElementById('passInp').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') handleLogin();
-      });
-
-      document.querySelectorAll('[data-req-filter]').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          activeReqFilter = tab.getAttribute('data-req-filter') || 'all';
-          document.querySelectorAll('[data-req-filter]').forEach(function (t) {
-            t.classList.toggle('active', t === tab);
-          });
-          renderPaymentRequests();
-        });
-      });
-
-      document.getElementById('refreshReqBtn').addEventListener('click', function () {
-        renderPaymentRequests();
-        document.getElementById('reqStatus').textContent = 'Requests refreshed.';
-      });
-
-      document.getElementById('creatorSel').addEventListener('change', function () {
-        loadProfileDetails();
-        loadSlotDetails();
-      });
-      document.getElementById('slotSel').addEventListener('change', loadSlotDetails);
-
-      document.getElementById('profPhotoInp').addEventListener('change', async function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) { stagedAvatar = null; return; }
-        try {
-          stagedAvatar = await compressImage(f, 240);
-          document.getElementById('avatarPreview').src = stagedAvatar;
-          document.getElementById('profStatus').textContent = 'Photo ready — tap "Save Name & Photo"';
-        } catch (err) {
-          document.getElementById('profStatus').textContent = 'Image load error';
-        }
+      document.getElementById('profAvatarFile').addEventListener('change', async function (ev) {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        pendingAvatarDataUrl = await readFileAsDataUrl(f);
+        const prev = document.getElementById('profAvatarPreview');
+        prev.src = pendingAvatarDataUrl;
+        prev.style.display = 'block';
       });
 
       document.getElementById('saveProfBtn').addEventListener('click', function () {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const newName = document.getElementById('profNameInp').value.trim() || (DEFAULT_NAMES[cIdx] || ('Creator ' + (cIdx + 1)));
-        profiles[cIdx].name = newName;
-        if (stagedAvatar) {
-          profiles[cIdx].avatar = stagedAvatar;
-          stagedAvatar = null;
-        }
-        if (!profiles[cIdx].avatar) {
-          document.getElementById('avatarPreview').src = defaultAvatarSvg(newName);
-        }
-        persistAllState();
-        populateSelectors(cIdx);
-        renderPaymentRequests();
-        document.getElementById('profStatus').textContent = 'Saved profile: ' + newName + '!';
+        const idx = parseInt(document.getElementById('profSelect').value, 10) || 0;
+        const nameVal = (document.getElementById('profNameInp').value || '').trim() || ('Creator ' + (idx + 1));
+        profiles[idx] = Object.assign({}, profiles[idx], {
+          name: nameVal,
+          handle: '@' + nameVal.toLowerCase().replace(/[^a-z0-9]/g, '') + (idx + 1),
+          avatar: pendingAvatarDataUrl || ''
+        });
+        saveProfilesToStorage();
+        populateProfileSelects();
+        document.getElementById('profSelect').value = String(idx);
+        syncProfileForm();
+        document.getElementById('profStatus').textContent = 'Saved profile #' + (idx + 1) + ' (' + nameVal + ').';
       });
 
-      document.getElementById('removePhotoBtn').addEventListener('click', function () {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        profiles[cIdx].avatar = '';
-        stagedAvatar = null;
-        document.getElementById('profPhotoInp').value = '';
-        document.getElementById('avatarPreview').src = defaultAvatarSvg(profiles[cIdx].name);
-        persistAllState();
-        document.getElementById('profStatus').textContent = 'Profile photo removed!';
+      document.getElementById('saveSlotBtn').addEventListener('click', async function () {
+        const cIdx = parseInt(document.getElementById('vidCreatorSelect').value, 10) || 0;
+        const slot = parseInt(document.getElementById('vidSlotSelect').value, 10) || 0;
+        const pos = cIdx * TOTAL_SLOTS + slot;
+        const id = 'c' + (cIdx + 1) + '-v' + (slot + 1);
+        const titleVal = (document.getElementById('vidTitleInp').value || '').trim() || ('Creator ' + (cIdx + 1) + ' — Slot ' + (slot + 1));
+        const tierVal = document.getElementById('vidTierSelect').value || defaultTierForSlot(slot);
+        const urlVal = (document.getElementById('vidUrlInp').value || '').trim();
+        const fileObj = document.getElementById('vidFileInp').files && document.getElementById('vidFileInp').files[0];
+
+        const statusEl = document.getElementById('slotStatus');
+        try {
+          if (fileObj) {
+            statusEl.textContent = 'Saving local video to IndexedDB...';
+            await saveBlobToDb(id, fileObj);
+            videos[pos] = Object.assign({}, videos[pos], {
+              id: id,
+              dbKey: id,
+              cIdx: cIdx,
+              slot: slot,
+              title: titleVal,
+              tier: tierVal,
+              url: 'local://indexeddb',
+              isLocal: true
+            });
+            saveVideosToStorage();
+            statusEl.textContent = 'Saved: Local video in IndexedDB (' + id + ').';
+          } else {
+            videos[pos] = Object.assign({}, videos[pos], {
+              id: id,
+              dbKey: id,
+              cIdx: cIdx,
+              slot: slot,
+              title: titleVal,
+              tier: tierVal,
+              url: urlVal,
+              isLocal: false
+            });
+            saveVideosToStorage();
+            statusEl.textContent = 'Saved slot ' + (slot + 1) + ' for Creator #' + (cIdx + 1) + '.';
+          }
+        } catch (err) {
+          statusEl.textContent = 'Error saving video: ' + (err && err.message ? err.message : 'Storage limit reached');
+        }
       });
 
-      document.getElementById('vidFile').addEventListener('change', function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) { stagedFile = null; return; }
-        if (f.size > MAX_BYTES) {
-          alert('Size limit exceed ho gayi.');
-          e.target.value = '';
-          stagedFile = null;
-          return;
-        }
-        stagedFile = f;
-        document.getElementById('vidStatus').textContent = 'Selected file: ' + f.name;
-      });
+      document.getElementById('deleteSlotBtn').addEventListener('click', async function () {
+        const cIdx = parseInt(document.getElementById('vidCreatorSelect').value, 10) || 0;
+        const slot = parseInt(document.getElementById('vidSlotSelect').value, 10) || 0;
+        const pos = cIdx * TOTAL_SLOTS + slot;
+        const id = 'c' + (cIdx + 1) + '-v' + (slot + 1);
 
-      document.getElementById('saveVidBtn').addEventListener('click', async function () {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
-        const title = document.getElementById('vidTitle').value.trim() || ('Creator ' + (cIdx + 1) + ' — Video ' + (slotIdx + 1));
-        const url = document.getElementById('vidUrl').value.trim();
-        let isLocal = false;
-        let finalUrl = url || '';
-
-        if (stagedFile) {
-          await saveBlob(id, stagedFile);
-          isLocal = true;
-          finalUrl = 'local://indexeddb';
-        }
-
-        const tier = slotIdx < 3 ? 'free' : (slotIdx % 2 === 0 ? 'silver' : 'gold');
-        const existing = videos.find(function (v) { return v.id === id; });
-        const nextItem = {
+        await deleteBlobFromDb(id);
+        videos[pos] = {
           id: id,
           dbKey: id,
           cIdx: cIdx,
-          slot: slotIdx,
-          title: title,
-          tier: tier,
-          thumb: existing && existing.thumb ? existing.thumb : '',
-          dur: existing && existing.dur ? existing.dur : '12:00',
-          url: finalUrl,
-          isLocal: isLocal
+          slot: slot,
+          title: 'Creator ' + (cIdx + 1) + ' — ' + (slot < 3 ? ('Play ' + (slot + 1)) : ('Member Episode ' + (slot + 1))),
+          tier: defaultTierForSlot(slot),
+          dur: '',
+          url: '',
+          isLocal: false
         };
-        const idx = videos.findIndex(function (v) { return v.id === id; });
-        if (idx !== -1) videos[idx] = nextItem;
-        else videos.push(nextItem);
-
-        persistAllState();
-        document.getElementById('vidStatus').textContent = isLocal
-          ? ('Saved: Local video in IndexedDB (Slot ' + (slotIdx + 1) + ')')
-          : ('Saved Slot ' + (slotIdx + 1) + ' for ' + profiles[cIdx].name + '!');
+        saveVideosToStorage();
+        syncSlotForm();
+        document.getElementById('slotStatus').textContent = 'Deleted video for Creator #' + (cIdx + 1) + ', Slot ' + (slot + 1) + '.';
       });
 
-      document.getElementById('delVidBtn').addEventListener('click', async function () {
-        const cIdx = parseInt(document.getElementById('creatorSel').value, 10) || 0;
-        const slotIdx = parseInt(document.getElementById('slotSel').value, 10) || 0;
-        const id = 'c' + (cIdx + 1) + '-v' + (slotIdx + 1);
-        await deleteBlob(id);
-        const fresh = createDefaultSlotVideo(cIdx, slotIdx);
-        const idx = videos.findIndex(function (v) { return v.id === id; });
-        if (idx !== -1) videos[idx] = fresh;
-        persistAllState();
-        loadSlotDetails();
-        document.getElementById('vidStatus').textContent = 'Deleted video for Slot ' + (slotIdx + 1) + '!';
+      document.getElementById('qrSilverFile').addEventListener('change', async function (ev) {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        pendingQrSilverDataUrl = await readFileAsDataUrl(f);
+        renderQrPreviews();
       });
 
-      document.getElementById('qr45Inp').addEventListener('change', async function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) { stagedQr45 = ''; return; }
-        stagedQr45 = await readFileDataUrl(f);
-        document.getElementById('qrStatus').textContent = '₹45 QR ready — tap Save';
+      document.getElementById('qrGoldFile').addEventListener('change', async function (ev) {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        pendingQrGoldDataUrl = await readFileAsDataUrl(f);
+        renderQrPreviews();
       });
 
-      document.getElementById('qr99Inp').addEventListener('change', async function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) { stagedQr99 = ''; return; }
-        stagedQr99 = await readFileDataUrl(f);
-        document.getElementById('qrStatus').textContent = '₹99 QR ready — tap Save';
+      document.getElementById('savePayBtn').addEventListener('click', function () {
+        const upiVal = (document.getElementById('upiInp').value || '').trim() || DEFAULT_UPI;
+        try {
+          localStorage.setItem('ympc_u4', upiVal);
+          if (pendingQrSilverDataUrl) localStorage.setItem('ympc_qr45_img_v1', pendingQrSilverDataUrl);
+          if (pendingQrGoldDataUrl) localStorage.setItem('ympc_qr99_img_v1', pendingQrGoldDataUrl);
+        } catch (_) {}
+        document.getElementById('payStatus').textContent = 'Saved UPI (' + upiVal + ') and QR codes.';
       });
 
-      document.getElementById('saveQrBtn').addEventListener('click', function () {
-        const nextUpi = (document.getElementById('upiInp').value || '').trim();
-        upiId = nextUpi || DEFAULT_UPI;
-        if (stagedQr45) {
-          qr45Custom = stagedQr45;
-          stagedQr45 = '';
-        }
-        if (stagedQr99) {
-          qr99Custom = stagedQr99;
-          stagedQr99 = '';
-        }
-        persistAllState();
-        document.getElementById('qrStatus').textContent = 'Saved UPI (' + upiId + ') & QR codes!';
+      document.getElementById('refreshReqBtn').addEventListener('click', renderRequests);
+
+      document.querySelectorAll('.ftab[data-reqfilter]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          reqFilter = tab.getAttribute('data-reqfilter') || 'all';
+          document.querySelectorAll('.ftab[data-reqfilter]').forEach(function (t) {
+            t.classList.toggle('active', t === tab);
+          });
+          renderRequests();
+        });
       });
+
+      loadAllData();
+      populateProfileSelects();
+      populateSlotSelect();
+      renderRequests();
     })();
   </script>
 </body>
