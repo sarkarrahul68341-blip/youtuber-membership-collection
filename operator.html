@@ -87,6 +87,16 @@
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
 
+    .slot-info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #d4d4d8;
+      margin-top: 10px;
+    }
+
     .btn {
       width: 100%;
       border: none;
@@ -224,7 +234,7 @@
       <h2 class="sec-title">2. Video Slot Manager (30 Slots per Creator • Max 1 GB/Video)</h2>
       <div class="row-2">
         <div>
-          <label class="lbl" for="vidCreatorSelect">Creator</label>
+          <label class="lbl" for="vidCreatorSelect">Creator (1 - 20)</label>
           <select id="vidCreatorSelect" class="sel"></select>
         </div>
         <div>
@@ -232,6 +242,8 @@
           <select id="vidSlotSelect" class="sel"></select>
         </div>
       </div>
+
+      <div id="slotCurrentInfo" class="slot-info-box">Slot status loading...</div>
 
       <label class="lbl" for="vidTitleInp">Video Title</label>
       <input type="text" id="vidTitleInp" class="inp" placeholder="Episode title" />
@@ -426,7 +438,7 @@
             }
           }
         } catch (_) {}
-            const su = (localStorage.getItem('ympc_u4') || '').trim();
+          const su = (localStorage.getItem('ympc_u4') || '').trim();
         document.getElementById('upiInp').value = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
 
         pendingQrSilverDataUrl = localStorage.getItem('ympc_qr45_img_v1') || '';
@@ -435,15 +447,15 @@
       }
 
       function saveProfilesToStorage() {
+        localStorage.setItem('ympc_p4', JSON.stringify(profiles));
         try {
-          localStorage.setItem('ympc_p4', JSON.stringify(profiles));
           localStorage.setItem('ympc_profiles_v1', JSON.stringify(profiles));
         } catch (_) {}
       }
 
       function saveVideosToStorage() {
+        localStorage.setItem('ympc_v6', JSON.stringify(videos));
         try {
-          localStorage.setItem('ympc_v6', JSON.stringify(videos));
           localStorage.setItem('ympc_videos_v1', JSON.stringify(videos));
         } catch (_) {}
       }
@@ -576,6 +588,7 @@
         pSel.value = prevP;
         vSel.value = prevV;
         syncProfileForm();
+        syncSlotForm();
       }
 
       function populateSlotSelect() {
@@ -612,9 +625,25 @@
         const slot = parseInt(document.getElementById('vidSlotSelect').value, 10) || 0;
         const pos = cIdx * TOTAL_SLOTS + slot;
         const vid = videos[pos] || buildDefaultVideos()[pos];
+        const prof = profiles[cIdx] || buildDefaultProfiles()[cIdx];
+        const id = 'c' + (cIdx + 1) + '-v' + (slot + 1);
+
         document.getElementById('vidTitleInp').value = vid.title || '';
         document.getElementById('vidTierSelect').value = vid.tier || defaultTierForSlot(slot);
         document.getElementById('vidUrlInp').value = (vid.url && vid.url !== 'local://indexeddb') ? vid.url : '';
+
+        let srcLabel = 'Empty (Default slot)';
+        if (vid.isLocal || vid.url === 'local://indexeddb') {
+          srcLabel = 'Local Video in IndexedDB (' + id + ')';
+        } else if (vid.url && vid.url.trim()) {
+          srcLabel = 'External URL (' + vid.url.trim() + ')';
+        }
+
+        const infoEl = document.getElementById('slotCurrentInfo');
+        if (infoEl) {
+          infoEl.textContent =
+            'Target: ' + prof.name + ' (#' + (cIdx + 1) + ') • Slot ' + (slot + 1) + '/30 [' + id + '] — Current: ' + srcLabel;
+        }
       }
 
       function renderQrPreviews() {
@@ -670,7 +699,7 @@
             localStorage.removeItem('ympc_unlock_c' + cIdx + '_silver_v1');
           }
         } catch (_) {}
-              }
+    }
           function renderRequests() {
         const container = document.getElementById('reqList');
         const allReqs = getRequests();
@@ -779,16 +808,21 @@
       document.getElementById('saveProfBtn').addEventListener('click', function () {
         const idx = parseInt(document.getElementById('profSelect').value, 10) || 0;
         const nameVal = (document.getElementById('profNameInp').value || '').trim() || ('Creator ' + (idx + 1));
-        profiles[idx] = Object.assign({}, profiles[idx], {
-          name: nameVal,
-          handle: '@' + nameVal.toLowerCase().replace(/[^a-z0-9]/g, '') + (idx + 1),
-          avatar: pendingAvatarDataUrl || ''
-        });
-        saveProfilesToStorage();
-        populateProfileSelects();
-        document.getElementById('profSelect').value = String(idx);
-        syncProfileForm();
-        document.getElementById('profStatus').textContent = 'Saved profile #' + (idx + 1) + ' (' + nameVal + ') in HD.';
+        const statusEl = document.getElementById('profStatus');
+        try {
+          profiles[idx] = Object.assign({}, profiles[idx], {
+            name: nameVal,
+            handle: '@' + nameVal.toLowerCase().replace(/[^a-z0-9]/g, '') + (idx + 1),
+            avatar: pendingAvatarDataUrl || ''
+          });
+          saveProfilesToStorage();
+          populateProfileSelects();
+          document.getElementById('profSelect').value = String(idx);
+          syncProfileForm();
+          statusEl.textContent = 'Saved profile #' + (idx + 1) + ' (' + nameVal + ') in HD.';
+        } catch (err) {
+          statusEl.textContent = 'Error saving profile: localStorage quota full. Try smaller photo.';
+        }
       });
 
       document.getElementById('saveSlotBtn').addEventListener('click', async function () {
@@ -796,6 +830,7 @@
         const slot = parseInt(document.getElementById('vidSlotSelect').value, 10) || 0;
         const pos = cIdx * TOTAL_SLOTS + slot;
         const id = 'c' + (cIdx + 1) + '-v' + (slot + 1);
+        const prof = profiles[cIdx] || buildDefaultProfiles()[cIdx];
         const titleVal = (document.getElementById('vidTitleInp').value || '').trim() || ('Creator ' + (cIdx + 1) + ' — Slot ' + (slot + 1));
         const tierVal = document.getElementById('vidTierSelect').value || defaultTierForSlot(slot);
         const urlVal = (document.getElementById('vidUrlInp').value || '').trim();
@@ -808,7 +843,7 @@
               statusEl.textContent = 'Error: Video size (' + formatSize(fileObj.size) + ') exceeds maximum 1 GB limit.';
               return;
             }
-            statusEl.textContent = 'Saving video (' + formatSize(fileObj.size) + ') to IndexedDB...';
+            statusEl.textContent = 'Saving video (' + formatSize(fileObj.size) + ') to IndexedDB for ' + prof.name + ' Slot ' + (slot + 1) + '...';
             await saveBlobToDb(id, fileObj);
             videos[pos] = Object.assign({}, videos[pos], {
               id: id,
@@ -821,7 +856,8 @@
               isLocal: true
             });
             saveVideosToStorage();
-            statusEl.textContent = 'Saved: Local video (' + formatSize(fileObj.size) + ') in IndexedDB (' + id + ').';
+            syncSlotForm();
+            statusEl.textContent = 'Saved: Local video (' + formatSize(fileObj.size) + ') in IndexedDB for ' + prof.name + ' Slot ' + (slot + 1) + ' (' + id + ').';
           } else {
             videos[pos] = Object.assign({}, videos[pos], {
               id: id,
@@ -834,7 +870,8 @@
               isLocal: false
             });
             saveVideosToStorage();
-            statusEl.textContent = 'Saved slot ' + (slot + 1) + ' for Creator #' + (cIdx + 1) + '.';
+            syncSlotForm();
+            statusEl.textContent = 'Saved Slot ' + (slot + 1) + ' for ' + prof.name + ' (#' + (cIdx + 1) + ').';
           }
         } catch (err) {
           const isQuota = err && (err.name === 'QuotaExceededError' || /quota|storage/i.test(err.message || ''));
@@ -851,6 +888,7 @@
         const slot = parseInt(document.getElementById('vidSlotSelect').value, 10) || 0;
         const pos = cIdx * TOTAL_SLOTS + slot;
         const id = 'c' + (cIdx + 1) + '-v' + (slot + 1);
+        const prof = profiles[cIdx] || buildDefaultProfiles()[cIdx];
 
         await deleteBlobFromDb(id);
         videos[pos] = {
@@ -866,7 +904,7 @@
         };
         saveVideosToStorage();
         syncSlotForm();
-        document.getElementById('slotStatus').textContent = 'Deleted video for Creator #' + (cIdx + 1) + ', Slot ' + (slot + 1) + '.';
+        document.getElementById('slotStatus').textContent = 'Deleted video for ' + prof.name + ' (#' + (cIdx + 1) + '), Slot ' + (slot + 1) + '.';
       });
 
       document.getElementById('qrSilverFile').addEventListener('change', async function (ev) {
