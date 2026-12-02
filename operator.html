@@ -194,8 +194,7 @@
       <div id="opPassErr" style="font-size:12px;color:#f87171;margin-top:8px;min-height:16px;"></div>
     </div>
   </div>
-
-  <div class="wrap">
+    <div class="wrap">
     <div class="top-bar">
       <div>
         <h1 class="page-title">Operator Control Panel</h1>
@@ -212,7 +211,7 @@
       <label class="lbl" for="profNameInp">Creator Name</label>
       <input type="text" id="profNameInp" class="inp" placeholder="Enter creator name" />
 
-      <label class="lbl" for="profAvatarFile">Profile Photo (Optional)</label>
+      <label class="lbl" for="profAvatarFile">Profile Photo (HD / Original Quality)</label>
       <input type="file" id="profAvatarFile" class="inp" accept="image/*" />
       <img id="profAvatarPreview" class="qr-preview" alt="Avatar preview" />
       <button type="button" class="btn btn-dark" id="deletePhotoBtn" style="max-width:160px;">Delete Photo</button>
@@ -222,7 +221,7 @@
     </section>
 
     <section class="card">
-      <h2 class="sec-title">2. Video Slot Manager (30 Slots per Creator)</h2>
+      <h2 class="sec-title">2. Video Slot Manager (30 Slots per Creator • Max 1 GB/Video)</h2>
       <div class="row-2">
         <div>
           <label class="lbl" for="vidCreatorSelect">Creator</label>
@@ -247,7 +246,7 @@
       <label class="lbl" for="vidUrlInp">Video Link (.mp4 / Stream URL) OR Local File</label>
       <input type="text" id="vidUrlInp" class="inp" placeholder="https://.../video.mp4 (optional if uploading local file)" />
 
-      <label class="lbl" for="vidFileInp">Local Video File (Saved in IndexedDB)</label>
+      <label class="lbl" for="vidFileInp">Local Video File (Max 1 GB • Saved in IndexedDB)</label>
       <input type="file" id="vidFileInp" class="inp" accept="video/*" />
 
       <button type="button" class="btn btn-pink" id="saveSlotBtn">Save Video For Selected Slot</button>
@@ -291,8 +290,9 @@
 
       <div id="reqList"></div>
     </section>
-        </div>
-    <script>
+  </div>
+
+  <script>
     (function () {
       const OP_PASS = '524678';
       const TOTAL_PROFILES = 20;
@@ -301,6 +301,7 @@
       const DB_NAME = 'ympc_media_db_v1';
       const STORE_NAMES = ['videos_store', 'videos'];
       const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
+      const MAX_VIDEO_BYTES = 1024 * 1024 * 1024; // 1 GB max per video
 
       let profiles = [];
       let videos = [];
@@ -316,6 +317,14 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function formatSize(bytes) {
+        const n = Number(bytes || 0);
+        if (n >= 1024 * 1024 * 1024) {
+          return (n / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+        }
+        return (n / (1024 * 1024)).toFixed(1) + ' MB';
       }
 
       function defaultTierForSlot(slot) {
@@ -417,8 +426,7 @@
             }
           }
         } catch (_) {}
-
-        const su = (localStorage.getItem('ympc_u4') || '').trim();
+            const su = (localStorage.getItem('ympc_u4') || '').trim();
         document.getElementById('upiInp').value = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
 
         pendingQrSilverDataUrl = localStorage.getItem('ympc_qr45_img_v1') || '';
@@ -458,6 +466,9 @@
       }
 
       async function saveBlobToDb(key, file) {
+        if (file && file.size > MAX_VIDEO_BYTES) {
+          throw new Error('Video size (' + formatSize(file.size) + ') exceeds 1 GB limit.');
+        }
         const db = await openMediaDb();
         for (let s = 0; s < STORE_NAMES.length; s++) {
           const stName = STORE_NAMES[s];
@@ -498,7 +509,50 @@
           reader.readAsDataURL(file);
         });
       }
-            function populateProfileSelects() {
+
+      async function readHdAvatarDataUrl(file) {
+        if (!file) return '';
+        if (file.size <= 4 * 1024 * 1024) {
+          return await readFileAsDataUrl(file);
+        }
+
+        const rawUrl = await readFileAsDataUrl(file);
+        return await new Promise(function (resolve) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 1600;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, w, h);
+              try {
+                resolve(canvas.toDataURL('image/jpeg', 0.92));
+                return;
+              } catch (_) {}
+            }
+            resolve(rawUrl);
+          };
+          img.onerror = function () { resolve(rawUrl); };
+          img.src = rawUrl;
+        });
+      }
+
+      function populateProfileSelects() {
         const pSel = document.getElementById('profSelect');
         const vSel = document.getElementById('vidCreatorSelect');
         const prevP = pSel.value || '0';
@@ -616,9 +670,8 @@
             localStorage.removeItem('ympc_unlock_c' + cIdx + '_silver_v1');
           }
         } catch (_) {}
-      }
-
-      function renderRequests() {
+              }
+          function renderRequests() {
         const container = document.getElementById('reqList');
         const allReqs = getRequests();
         const filtered = allReqs.filter(function (r) {
@@ -677,8 +730,9 @@
 
           container.appendChild(card);
         });
-     }
-            const lockEl = document.getElementById('opLockScreen');
+      }
+
+      const lockEl = document.getElementById('opLockScreen');
       const passInp = document.getElementById('opPassInp');
       const passErr = document.getElementById('opPassErr');
 
@@ -716,7 +770,7 @@
       document.getElementById('profAvatarFile').addEventListener('change', async function (ev) {
         const f = ev.target.files && ev.target.files[0];
         if (!f) return;
-        pendingAvatarDataUrl = await readFileAsDataUrl(f);
+        pendingAvatarDataUrl = await readHdAvatarDataUrl(f);
         const prev = document.getElementById('profAvatarPreview');
         prev.src = pendingAvatarDataUrl;
         prev.style.display = 'block';
@@ -734,7 +788,7 @@
         populateProfileSelects();
         document.getElementById('profSelect').value = String(idx);
         syncProfileForm();
-        document.getElementById('profStatus').textContent = 'Saved profile #' + (idx + 1) + ' (' + nameVal + ').';
+        document.getElementById('profStatus').textContent = 'Saved profile #' + (idx + 1) + ' (' + nameVal + ') in HD.';
       });
 
       document.getElementById('saveSlotBtn').addEventListener('click', async function () {
@@ -750,7 +804,11 @@
         const statusEl = document.getElementById('slotStatus');
         try {
           if (fileObj) {
-            statusEl.textContent = 'Saving local video to IndexedDB...';
+            if (fileObj.size > MAX_VIDEO_BYTES) {
+              statusEl.textContent = 'Error: Video size (' + formatSize(fileObj.size) + ') exceeds maximum 1 GB limit.';
+              return;
+            }
+            statusEl.textContent = 'Saving video (' + formatSize(fileObj.size) + ') to IndexedDB...';
             await saveBlobToDb(id, fileObj);
             videos[pos] = Object.assign({}, videos[pos], {
               id: id,
@@ -763,7 +821,7 @@
               isLocal: true
             });
             saveVideosToStorage();
-            statusEl.textContent = 'Saved: Local video in IndexedDB (' + id + ').';
+            statusEl.textContent = 'Saved: Local video (' + formatSize(fileObj.size) + ') in IndexedDB (' + id + ').';
           } else {
             videos[pos] = Object.assign({}, videos[pos], {
               id: id,
@@ -779,7 +837,12 @@
             statusEl.textContent = 'Saved slot ' + (slot + 1) + ' for Creator #' + (cIdx + 1) + '.';
           }
         } catch (err) {
-          statusEl.textContent = 'Error saving video: ' + (err && err.message ? err.message : 'Storage limit reached');
+          const isQuota = err && (err.name === 'QuotaExceededError' || /quota|storage/i.test(err.message || ''));
+          statusEl.textContent = 'Error saving video: ' + (
+            isQuota
+              ? 'Browser/device storage limit reached for this file size. Delete old videos or use a Video Link.'
+              : (err && err.message ? err.message : 'Storage limit reached')
+          );
         }
       });
 
