@@ -203,12 +203,12 @@
       <button type="button" class="btn btn-gold" id="opUnlockBtn">Unlock</button>
       <div id="opPassErr" style="font-size:12px;color:#f87171;margin-top:8px;min-height:16px;"></div>
     </div>
-        </div>
-          <div class="wrap">
+  </div>
+    <div class="wrap">
     <div class="top-bar">
       <div>
         <h1 class="page-title">Operator Control Panel</h1>
-        <div class="page-sub">20 Profiles &bull; 30 Slots/Creator &bull; Local Video (Max 1 GB) &bull; UPI/QR</div>
+        <div class="page-sub">20 Profiles &bull; 30 Slots/Creator &bull; Local Video (No Size Cap) &bull; UPI/QR</div>
       </div>
       <a href="./index.html" class="back-link">&larr; Open Main User Site</a>
     </div>
@@ -231,7 +231,7 @@
     </section>
 
     <section class="card">
-      <h2 class="sec-title">2. Video Slot Manager (30 Slots per Creator • Local Video Max 1 GB)</h2>
+      <h2 class="sec-title">2. Video Slot Manager (30 Slots per Creator • Local Video)</h2>
       <div class="row-2">
         <div>
           <label class="lbl" for="vidCreatorSelect">Creator (1 - 20)</label>
@@ -246,7 +246,7 @@
       <div id="slotCurrentInfo" class="slot-info-box">Slot status loading...</div>
 
       <label class="lbl" for="vidTitleInp">Video Title</label>
-      <input type="text" id="vidTitleInp" class="inp" placeholder="Episode / reel title" />
+      <input type="text" id="vidTitleInp" class="inp" placeholder="Episode / movie / reel title" />
 
       <label class="lbl" for="vidTierSelect">Access Tier</label>
       <select id="vidTierSelect" class="sel">
@@ -255,7 +255,7 @@
         <option value="gold">&#8377;99 VIP</option>
       </select>
 
-      <label class="lbl" for="vidFileInp">Select Local Video File (Max 1 GB • Saved in IndexedDB)</label>
+      <label class="lbl" for="vidFileInp">Select Local Video File (Saved in IndexedDB)</label>
       <input type="file" id="vidFileInp" class="inp" accept="video/*" />
 
       <button type="button" class="btn btn-pink" id="saveSlotBtn">Save Local Video For Selected Slot</button>
@@ -309,9 +309,9 @@
       const TOTAL_SLOTS = 30;
       const DEFAULT_UPI = 'puja6489@ptyes';
       const DB_NAME = 'ympc_media_db_v1';
+      const PRIMARY_STORE = 'videos_store';
       const STORE_NAMES = ['videos_store', 'videos'];
       const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
-      const MAX_VIDEO_BYTES = 1024 * 1024 * 1024; // 1 GB max per video
 
       let profiles = [];
       let videos = [];
@@ -440,7 +440,7 @@
             }
           }
         } catch (_) {}
-            const su = (localStorage.getItem('ympc_u4') || '').trim();
+                const su = (localStorage.getItem('ympc_u4') || '').trim();
         document.getElementById('upiInp').value = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
 
         pendingQrSilverDataUrl = localStorage.getItem('ympc_qr45_img_v1') || '';
@@ -513,22 +513,22 @@
         });
       }
 
+      // Writes to a single store to avoid duplicating large video blobs in IndexedDB
       async function saveBlobToDb(key, file) {
-        if (file && file.size > MAX_VIDEO_BYTES) {
-          throw new Error('Video size (' + formatSize(file.size) + ') exceeds 1 GB limit.');
-        }
         const db = await openMediaDb();
-        for (let s = 0; s < STORE_NAMES.length; s++) {
-          const stName = STORE_NAMES[s];
-          if (!db.objectStoreNames.contains(stName)) continue;
-          await new Promise(function (resolve, reject) {
-            const tx = db.transaction(stName, 'readwrite');
-            const store = tx.objectStore(stName);
-            const r = store.put({ id: key, blob: file, updatedAt: Date.now() });
-            r.onsuccess = resolve;
-            r.onerror = function () { reject(r.error); };
-          });
+        const targetStore = db.objectStoreNames.contains(PRIMARY_STORE)
+          ? PRIMARY_STORE
+          : STORE_NAMES.find(function (name) { return db.objectStoreNames.contains(name); });
+        if (!targetStore) {
+          throw new Error('No media object store available in IndexedDB');
         }
+        await new Promise(function (resolve, reject) {
+          const tx = db.transaction(targetStore, 'readwrite');
+          const store = tx.objectStore(targetStore);
+          const r = store.put({ id: key, blob: file, updatedAt: Date.now() });
+          r.onsuccess = resolve;
+          r.onerror = function () { reject(r.error); };
+        });
       }
 
       async function deleteBlobFromDb(key) {
@@ -750,7 +750,7 @@
             localStorage.removeItem('ympc_unlock_c' + cIdx + '_silver_v1');
           }
         } catch (_) {}
-    }
+     }
           function renderRequests() {
         const container = document.getElementById('reqList');
         const allReqs = getRequests();
@@ -890,10 +890,6 @@
         const statusEl = document.getElementById('slotStatus');
         try {
           if (fileObj) {
-            if (fileObj.size > MAX_VIDEO_BYTES) {
-              statusEl.textContent = 'Error: Video size (' + formatSize(fileObj.size) + ') exceeds maximum 1 GB limit.';
-              return;
-            }
             statusEl.textContent = 'Saving local video (' + formatSize(fileObj.size) + ') to IndexedDB for ' + prof.name + ' Slot ' + (slot + 1) + '...';
             await saveBlobToDb(id, fileObj);
             videos[pos] = Object.assign({}, videos[pos], {
