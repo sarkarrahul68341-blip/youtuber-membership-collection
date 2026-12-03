@@ -40,20 +40,7 @@
       </section>
 
       <section id="channelBanner" class="channel-card"></section>
-            <section id="inlinePlayerPanel" class="inline-player-card">
-        <div class="inline-stage-wrap" id="inlineStageWrap">
-          <video id="inlineVideoEl" playsinline preload="metadata"></video>
-          <button type="button" id="inlineCenterPlayBtn" class="center-play-btn" aria-label="Play or Pause">&#9654;</button>
-          <div class="inline-bottom-bar">
-            <button type="button" id="inlineMuteBtn" class="mini-pill-btn">Mute</button>
-            <input type="range" id="inlineSeekBar" min="0" max="100" value="0" aria-label="Seek video" />
-            <span id="inlineTimeLabel" class="time-readout">--:--</span>
-          </div>
-        </div>
-        <div id="inlinePlayerMeta" class="inline-player-meta">Select a slot to play preview or full video.</div>
-      </section>
-
-      <section class="slots-panel">
+            <section class="slots-panel">
         <div id="videoGrid" class="video-grid"></div>
       </section>
     </main>
@@ -202,8 +189,8 @@
           <div id="zoomProfileFallback" class="zoom-fallback" style="display:none;">C1</div>
         </div>
       </div>
-  </div>
-                    <style>
+                </div>
+      <style>
       :root {
         --bg: #0b0c10;
         --panel: #14161d;
@@ -378,8 +365,8 @@
         height: 100%;
         object-fit: cover;
       }
-        </style>
-            <style>
+          </style>
+              <style>
       .page-shell {
         max-width: 960px;
         margin: 0 auto;
@@ -390,8 +377,7 @@
       }
 
       .profiles-panel,
-      .channel-card,
-      .inline-player-card {
+      .channel-card {
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: 16px;
@@ -629,45 +615,6 @@
         cursor: pointer;
       }
 
-      .inline-stage-wrap {
-        position: relative;
-        aspect-ratio: 16 / 9;
-        background: #07080b;
-        border-radius: 12px;
-        overflow: hidden;
-      }
-
-      .inline-stage-wrap video {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-
-      .center-play-btn {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        background: var(--red);
-        color: #fff;
-        border: none;
-        font-size: 1.05rem;
-        cursor: pointer;
-      }
-
-      .inline-bottom-bar {
-        position: absolute;
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
       .mini-pill-btn {
         background: rgba(15, 17, 23, 0.85);
         color: var(--text);
@@ -677,25 +624,6 @@
         font-size: 0.72rem;
         font-weight: 600;
         cursor: pointer;
-      }
-
-      #inlineSeekBar {
-        flex: 1;
-        accent-color: var(--red);
-      }
-
-      .time-readout {
-        background: rgba(15, 17, 23, 0.85);
-        color: var(--text);
-        font-size: 0.72rem;
-        padding: 3px 8px;
-        border-radius: 6px;
-      }
-
-      .inline-player-meta {
-        margin-top: 8px;
-        font-size: 0.78rem;
-        color: var(--muted);
       }
         </style>
             <style>
@@ -1154,7 +1082,6 @@
         filter: 'all',
         selectedPlan: 'silver',
         activeSlot: null,
-        activeObjectUrl: null,
         previewTimer: null,
         mutedSlots: new Set(),
         cardPreviewUrls: new Map(),
@@ -1640,6 +1567,7 @@
 
           const card = document.createElement('article');
           card.className = 'slot-card' + (unlocked ? '' : ' is-locked');
+          card.setAttribute('data-slot-key', slot.key);
 
           const thumbBox = document.createElement('div');
           thumbBox.className = 'slot-thumb-box';
@@ -1650,7 +1578,7 @@
 
           const vid = document.createElement('video');
           vid.className = 'slot-thumb-video';
-          vid.preload = 'metadata';
+          vid.preload = 'auto';
           vid.playsInline = true;
           vid.muted = isMuted;
           vid.style.display = 'none';
@@ -1798,9 +1726,19 @@
         return { url: '', isObjectUrl: false, label: 'No Media Assigned' };
       }
 
+      function findSlotVideoElement(slot) {
+        const cards = document.querySelectorAll('#videoGrid .slot-card');
+        for (let i = 0; i < cards.length; i++) {
+          if (cards[i].getAttribute('data-slot-key') === slot.key) {
+            return cards[i].querySelector('.slot-thumb-video');
+          }
+        }
+        return null;
+      }
+
       async function attachSlotCardMedia(slot, vidEl) {
         const resolved = await resolveSlotSourceUrl(slot);
-        if (!resolved.url) return;
+        if (!resolved.url || !vidEl) return;
 
         if (resolved.isObjectUrl) {
           state.cardPreviewUrls.set(slot.key, resolved.url);
@@ -1809,16 +1747,16 @@
         vidEl.src = resolved.url;
         vidEl.loop = true;
         vidEl.playsInline = true;
+        vidEl.preload = 'auto';
         vidEl.style.display = 'block';
+        vidEl.load();
 
         const card = vidEl.closest('.slot-card');
         const durTag = card ? card.querySelector('.slot-dur-tag') : null;
 
         const applyRealDuration = function () {
-          if (isFinite(vidEl.duration) && vidEl.duration > 0) {
-            if (durTag) {
-              durTag.textContent = formatClock(vidEl.duration);
-            }
+          if (isFinite(vidEl.duration) && vidEl.duration > 0 && durTag) {
+            durTag.textContent = formatClock(vidEl.duration);
           }
         };
 
@@ -1846,6 +1784,9 @@
               ? 'scale(1.13) translateX(-1.5%)'
               : 'scale(1.07) translateX(1.5%)';
           }, 2800);
+        } else {
+          vidEl.muted = state.mutedSlots.has(slot.key);
+          vidEl.play().catch(function () {});
         }
       }
 
@@ -1856,72 +1797,33 @@
         }
       }
 
-      function clearActiveObjectUrl() {
-        if (state.activeObjectUrl) {
-          URL.revokeObjectURL(state.activeObjectUrl);
-          state.activeObjectUrl = null;
-        }
-      }
-
       async function playSlotMedia(slot, opts) {
-        const vid = document.getElementById('inlineVideoEl');
-        const metaEl = document.getElementById('inlinePlayerMeta');
-        const centerBtn = document.getElementById('inlineCenterPlayBtn');
+        clearPreviewTimer();
+        const previewSeconds = opts && opts.previewSeconds ? opts.previewSeconds : null;
+
+        document.querySelectorAll('#videoGrid .slot-thumb-video').forEach(function (otherVid) {
+          const otherCard = otherVid.closest('.slot-card');
+          if (otherCard && otherCard.getAttribute('data-slot-key') !== slot.key) {
+            if (!otherCard.classList.contains('is-locked')) {
+              otherVid.pause();
+            }
+          }
+        });
+
+        let vid = findSlotVideoElement(slot);
         if (!vid) return;
 
-        clearPreviewTimer();
-        clearActiveObjectUrl();
-        vid.pause();
-
-        const previewSeconds = opts && opts.previewSeconds ? opts.previewSeconds : null;
-        const resolved = await resolveSlotSourceUrl(slot);
-        const creatorInfo = getCreatorInfo(slot.creatorId);
-
-        if (resolved.isObjectUrl) {
-          state.activeObjectUrl = resolved.url;
+        if (!vid.src) {
+          await attachSlotCardMedia(slot, vid);
         }
 
-        if (metaEl) {
-          if (previewSeconds) {
-            metaEl.textContent =
-              '10s Preview \u2022 ' +
-              slot.title +
-              ' (' +
-              creatorInfo.name +
-              ') \u2014 Unlock to watch full video';
-          } else {
-            metaEl.textContent =
-              slot.title +
-              ' \u2022 ' +
-              creatorInfo.name +
-              ' \u2022 Slot ' +
-              slot.slotNum +
-              '/' +
-              SLOTS_PER_CREATOR;
-          }
-        }
-
-        if (!resolved.url) {
-          vid.removeAttribute('src');
-          vid.load();
-          if (previewSeconds) {
-            state.previewTimer = setTimeout(function () {
-              openPayModal(slot.creatorId, slot.tier);
-            }, previewSeconds * 1000);
-          }
-          return;
-        }
-
-        vid.src = resolved.url;
         vid.currentTime = 0;
-        vid.load();
+        vid.muted = state.mutedSlots.has(slot.key);
         vid.play().catch(function () {});
-        if (centerBtn) centerBtn.innerHTML = '&#10074;&#10074;';
 
         if (previewSeconds) {
           state.previewTimer = setTimeout(function () {
             vid.pause();
-            if (centerBtn) centerBtn.innerHTML = '&#9654;';
             openPayModal(slot.creatorId, slot.tier);
           }, previewSeconds * 1000);
         }
@@ -2390,51 +2292,6 @@
               r.readAsDataURL(qrFile.files[0]);
             } else {
               commitUpi('');
-            }
-          });
-        }
-
-        const vid = document.getElementById('inlineVideoEl');
-        const centerBtn = document.getElementById('inlineCenterPlayBtn');
-        const muteBtn = document.getElementById('inlineMuteBtn');
-        const seekBar = document.getElementById('inlineSeekBar');
-        const timeLbl = document.getElementById('inlineTimeLabel');
-
-        if (centerBtn && vid) {
-          centerBtn.addEventListener('click', function () {
-            if (vid.paused) {
-              vid.play().catch(function () {});
-              centerBtn.innerHTML = '&#10074;&#10074;';
-            } else {
-              vid.pause();
-              centerBtn.innerHTML = '&#9654;';
-            }
-          });
-        }
-
-        if (muteBtn && vid) {
-          muteBtn.addEventListener('click', function () {
-            vid.muted = !vid.muted;
-            muteBtn.textContent = vid.muted ? 'Unmute' : 'Mute';
-          });
-        }
-
-        if (vid) {
-          vid.addEventListener('timeupdate', function () {
-            if (seekBar && isFinite(vid.duration) && vid.duration > 0) {
-              seekBar.value = String(Math.round((vid.currentTime / vid.duration) * 100));
-            }
-            if (timeLbl) {
-              timeLbl.textContent =
-                formatClock(vid.currentTime) + ' / ' + formatClock(vid.duration);
-            }
-          });
-        }
-
-        if (seekBar && vid) {
-          seekBar.addEventListener('input', function () {
-            if (isFinite(vid.duration) && vid.duration > 0) {
-              vid.currentTime = (Number(seekBar.value) / 100) * vid.duration;
             }
           });
         }
