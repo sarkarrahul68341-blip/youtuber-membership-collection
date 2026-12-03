@@ -497,8 +497,8 @@
       color: #fff;
       border-color: var(--accent);
     }
-  </style>
-    <style>
+      </style>
+        <style>
     .video-feed {
       display: grid;
       grid-template-columns: 1fr;
@@ -544,7 +544,30 @@
       object-fit: contain;
     }
 
+    @keyframes lockGlowPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(255, 209, 92, 0.25);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 209, 92, 0.28);
+      }
+    }
+
+    @keyframes blurAmbientShift {
+      0%, 100% {
+        filter: blur(18px) saturate(1.25) brightness(0.76);
+        transform: scale(1.08);
+      }
+      50% {
+        filter: blur(21px) saturate(1.4) brightness(0.84);
+        transform: scale(1.13);
+      }
+    }
+
     .locked-card-box {
+      position: relative;
       width: 100%;
       height: 100%;
       display: flex;
@@ -552,25 +575,50 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: radial-gradient(circle at top, rgba(255, 184, 0, 0.14), rgba(14, 14, 22, 0.96));
+      background: radial-gradient(circle at 30% 25%, rgba(255, 46, 84, 0.34), rgba(255, 184, 0, 0.22) 52%, rgba(12, 12, 20, 0.96) 100%);
       text-align: center;
       padding: 16px;
+      overflow: hidden;
+    }
+
+    .locked-blur-layer {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255, 46, 84, 0.48), transparent 55%),
+        radial-gradient(circle at 78% 68%, rgba(255, 184, 0, 0.38), transparent 58%),
+        linear-gradient(135deg, rgba(24, 24, 38, 0.92), rgba(10, 10, 16, 0.96));
+      animation: blurAmbientShift 4.2s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .locked-content-layer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
     }
 
     .lock-badge {
       background: rgba(9, 9, 13, 0.92);
       color: var(--gold-soft);
-      border: 1px solid rgba(255, 209, 92, 0.45);
+      border: 1px solid rgba(255, 209, 92, 0.5);
       border-radius: 999px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       font-size: 11px;
       font-weight: 900;
+      animation: lockGlowPulse 2.6s ease-in-out infinite;
     }
 
     .lock-sub {
       font-size: 11px;
-      font-weight: 700;
-      color: #e4e4e7;
+      font-weight: 800;
+      color: #f4f4f6;
+      background: rgba(9, 9, 13, 0.72);
+      border-radius: 999px;
+      padding: 3px 10px;
     }
 
     .center-play-btn {
@@ -604,6 +652,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      z-index: 2;
     }
 
     .dur-pill {
@@ -616,6 +665,7 @@
       padding: 4px 8px;
       font-size: 11px;
       font-weight: 800;
+      z-index: 2;
     }
 
     .card-body {
@@ -682,8 +732,8 @@
       background: var(--gold);
       color: #09090d;
     }
-    </style>
-      <style>
+        </style>
+          <style>
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -855,7 +905,7 @@
             <div class="brand-title">YouTuber Membership Premium Collection</div>
             <span class="daily-latest-badge">Daily Update &bull; New &bull; Latest</span>
           </div>
-          <div class="brand-sub">1080p &bull; 20 Profiles &bull; 30 Slots/Creator &bull; 1 Month &bull; &#8377;45 / &#8377;99</div>
+          <div class="brand-sub">1080p &bull; 20 Profiles &bull; 30 Slots/Creator &bull; 1 Month Subscription &bull; &#8377;45 / &#8377;99</div>
         </div>
       </div>
       <a href="./operator.html" class="op-btn" title="Open Creator Operator Panel">
@@ -868,7 +918,7 @@
       <button type="button" class="f-pill" data-filter="free">Play</button>
       <button type="button" class="f-pill gold-pill" data-filter="silver">&#128274; &#8377;45</button>
       <button type="button" class="f-pill gold-pill" data-filter="gold">&#128274; &#8377;99 VIP</button>
-      <button type="button" class="f-pill" id="openPlansTopBtn">Plans (1M)</button>
+      <button type="button" class="f-pill" id="openPlansTopBtn">Plans (1 Month Subscription)</button>
     </div>
   </header>
 
@@ -878,7 +928,7 @@
     <section class="creator-grid-card">
       <div class="grid-head-row">
         <div class="grid-title">&#128101; 20 Creator Profiles</div>
-        <button type="button" class="grid-plans-btn" id="openPlansGridBtn">1 Month Plans &#8377;45 / &#8377;99</button>
+        <button type="button" class="grid-plans-btn" id="openPlansGridBtn">1 Month Subscription &#8377;45 / &#8377;99</button>
       </div>
       <div id="creatorGrid" class="creator-grid"></div>
     </section>
@@ -915,24 +965,25 @@
   <div class="modal-backdrop" id="plansModal">
     <div class="modal-box">
       <div class="modal-head">
-        <div class="modal-title" id="plansModalTitle">Creator Membership Plans (1 Month)</div>
+        <div class="modal-title" id="plansModalTitle">Creator Membership Plans (1 Month Subscription)</div>
         <button type="button" class="close-btn" id="closePlansBtn">&times;</button>
       </div>
 
       <div class="plan-grid">
         <div class="plan-card selected" data-plan="silver">
-          <div class="plan-price">&#8377;45 / 1M</div>
+          <div class="plan-price">&#8377;45 / 1 Month Subscription</div>
           <div class="plan-name">Silver Membership</div>
-          <div class="plan-desc">1 Month validity &bull; Silver episodes</div>
+          <div class="plan-desc">1 Month Subscription &bull; Silver episodes</div>
         </div>
         <div class="plan-card" data-plan="gold">
-          <div class="plan-price">&#8377;99 / 1M</div>
+          <div class="plan-price">&#8377;99 / 1 Month Subscription</div>
           <div class="plan-name">VIP Membership</div>
-          <div class="plan-desc">1 Month validity &bull; All locked episodes</div>
+          <div class="plan-desc">1 Month Subscription &bull; All locked episodes</div>
         </div>
       </div>
 
       <div class="qr-box">
+        <div id="qrTopLabel" style="font-size:12px;font-weight:900;color:#ffd15c;margin-bottom:8px;">1 Month Subscription</div>
         <img id="qrPreviewImg" alt="UPI QR Code" />
         <div><span class="upi-chip" id="upiDisplayText">UPI: puja6489@ptyes</span></div>
       </div>
@@ -1358,7 +1409,7 @@
         if (!modal || !prof) return;
 
         titleEl.textContent = (prof.name || ('Creator ' + (idx + 1))) + (prof.live ? ' • LIVE' : '');
-        subEl.textContent = (prof.handle || '') + ' • ' + (prof.subs || '') + ' • 1 Month Plan';
+        subEl.textContent = (prof.handle || '') + ' • ' + (prof.subs || '') + ' • 1 Month Subscription';
 
         if (prof.avatar) {
           bodyEl.innerHTML = '<img src="' + escapeHtml(prof.avatar) + '" alt="' + escapeHtml(prof.name) + '" style="width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid #ffb800;box-shadow:0 8px 28px rgba(0,0,0,0.65);" />';
@@ -1479,11 +1530,15 @@
           ? 'VIP Joined'
           : (silverUnlocked ? 'Silver Active' : 'Join');
 
+        const leaveBtnHtml = isJoined
+          ? '<button type="button" class="ch-btn leave-btn" id="leaveChannelBtn">Leave</button>'
+          : '';
+
         banner.innerHTML = `
           <div class="channel-top-bar">
             <div class="channel-top-left">
               <div class="channel-top-tag">MEMBERSHIP CHANNEL</div>
-              <span class="plan-1m-pill">1 Month</span>
+              <span class="plan-1m-pill">1 Month Subscription</span>
             </div>
             <div class="channel-stats-right">${playCount} Play &bull; ${lockedCount} Locked</div>
           </div>
@@ -1491,13 +1546,13 @@
             <div class="channel-big-avatar" id="bannerBigAvatar" style="background:${escapeHtml(prof.color || '#222232')};">${avatarHtml}</div>
             <div style="min-width:0;flex:1;">
               <div class="channel-name">${escapeHtml(prof.name)}${liveHtml}</div>
-              <div class="channel-meta">${escapeHtml(prof.handle)} &bull; ${escapeHtml(prof.subs)} &bull; 1 Month &bull; ${TOTAL_SLOTS} videos</div>
+              <div class="channel-meta">${escapeHtml(prof.handle)} &bull; ${escapeHtml(prof.subs)} &bull; 1 Month Subscription &bull; ${TOTAL_SLOTS} videos</div>
             </div>
           </div>
           <div class="channel-actions">
             <button type="button" class="ch-btn ${isSub ? 'sub-active' : ''}" id="subChannelBtn">${isSub ? 'Subscribed' : 'Subscribe'}</button>
             <button type="button" class="ch-btn join-btn ${isJoined ? 'join-active' : ''}" id="joinChannelBtn">&#9733; ${joinText}</button>
-            <button type="button" class="ch-btn leave-btn" id="leaveChannelBtn">Leave</button>
+            ${leaveBtnHtml}
             <button type="button" class="ch-btn play-all-btn" id="playFirstBtn">&#9654; Play</button>
           </div>
         `;
@@ -1516,10 +1571,13 @@
           openPlansModal(goldUnlocked ? 'gold' : 'silver');
         });
 
-        document.getElementById('leaveChannelBtn').addEventListener('click', function () {
-          leaveCreatorMembership(activeCreatorIdx);
-          renderAll();
-        });
+        const leaveBtnEl = document.getElementById('leaveChannelBtn');
+        if (leaveBtnEl) {
+          leaveBtnEl.addEventListener('click', function () {
+            leaveCreatorMembership(activeCreatorIdx);
+            renderAll();
+          });
+        }
 
         document.getElementById('playFirstBtn').addEventListener('click', function () {
           const firstFree = videos.find(function (v) {
@@ -1563,11 +1621,22 @@
           if (!unlocked) {
             const lockedBox = document.createElement('div');
             lockedBox.className = 'locked-card-box';
+
+            const blurLayer = document.createElement('div');
+            blurLayer.className = 'locked-blur-layer';
+
+            const contentLayer = document.createElement('div');
+            contentLayer.className = 'locked-content-layer';
+
             const badgeText = vid.tier === 'gold'
-              ? '\ud83d\udd12 \u20b999 VIP Locked (1 Month)'
-              : '\ud83d\udd12 \u20b945 Silver Locked (1 Month)';
-            lockedBox.innerHTML = '<div class="lock-badge">' + badgeText + '</div>'
+              ? '\ud83d\udd12 \u20b999 VIP Locked (1 Month Subscription)'
+              : '\ud83d\udd12 \u20b945 Silver Locked (1 Month Subscription)';
+
+            contentLayer.innerHTML = '<div class="lock-badge">' + badgeText + '</div>'
               + '<div class="lock-sub">Tap to unlock ' + escapeHtml(prof.name) + '</div>';
+
+            lockedBox.appendChild(blurLayer);
+            lockedBox.appendChild(contentLayer);
             thumbWrap.appendChild(lockedBox);
             thumbWrap.appendChild(durPill);
 
@@ -1647,7 +1716,7 @@
             : (vid.tier === 'gold' ? 'tier-gold' : 'tier-silver');
           const tierLabel = vid.tier === 'free'
             ? 'Free Play'
-            : (vid.tier === 'gold' ? '\u20b999 VIP (1M)' : '\u20b945 Silver (1M)');
+            : (vid.tier === 'gold' ? '\u20b999 VIP (1 Month Subscription)' : '\u20b945 Silver (1 Month Subscription)');
 
           body.innerHTML = `
             <h3 class="card-title">${escapeHtml(vid.title)}</h3>
@@ -1718,7 +1787,7 @@
           + '<rect x="148" y="18" width="54" height="54" rx="8" fill="#111118"/>'
           + '<rect x="18" y="148" width="54" height="54" rx="8" fill="#111118"/>'
           + '<rect x="88" y="88" width="44" height="44" rx="8" fill="#ff2e54"/>'
-          + '<text x="110" y="166" text-anchor="middle" font-size="18" font-family="sans-serif" font-weight="bold" fill="#111118">' + amountText + '</text>'
+          + '<text x="110" y="166" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="bold" fill="#111118">' + amountText + '</text>'
           + '<text x="110" y="192" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#333344">' + upiText + '</text>'
           + '</svg>';
         return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
@@ -1726,16 +1795,24 @@
 
       function refreshPlansModalUi() {
         const prof = profiles[activeCreatorIdx] || buildDefaultProfiles()[activeCreatorIdx];
-        document.getElementById('plansModalTitle').textContent = (prof.name || 'Creator') + ' — 1 Month Membership';
+        document.getElementById('plansModalTitle').textContent = (prof.name || 'Creator') + ' — 1 Month Subscription';
         document.querySelectorAll('.plan-card').forEach(function (card) {
-          card.classList.toggle('selected', card.getAttribute('data-plan') === selectedPlan);
+          const p = card.getAttribute('data-plan');
+          card.classList.toggle('selected', p === selectedPlan);
+          const priceEl = card.querySelector('.plan-price');
+          if (priceEl) {
+            priceEl.textContent = p === 'gold' ? '\u20b999 / 1 Month Subscription' : '\u20b945 / 1 Month Subscription';
+          }
         });
 
         const upi = payCfg.upiId || DEFAULT_UPI;
         document.getElementById('upiDisplayText').textContent = 'UPI: ' + upi;
 
+        const qrTopLabel = document.getElementById('qrTopLabel');
+        if (qrTopLabel) qrTopLabel.textContent = '1 Month Subscription';
+
         const customQr = selectedPlan === 'gold' ? payCfg.qrGold : payCfg.qrSilver;
-        const amtLabel = selectedPlan === 'gold' ? '\u20b999 VIP (1M)' : '\u20b945 Silver (1M)';
+        const amtLabel = selectedPlan === 'gold' ? '\u20b999 VIP (1 Month)' : '\u20b945 Silver (1 Month)';
         document.getElementById('qrPreviewImg').src = customQr || buildDefaultQrSvg(amtLabel, upi);
         document.getElementById('planStatusMsg').textContent = '';
       }
