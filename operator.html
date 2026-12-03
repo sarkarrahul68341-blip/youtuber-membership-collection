@@ -63,7 +63,8 @@
       margin: 0 auto;
       display: none;
     }
-        header {
+
+    header {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -109,11 +110,6 @@
     button {
       cursor: pointer;
       font-weight: 600;
-      transition: transform 0.08s ease, opacity 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
     }
 
     .btn-primary {
@@ -184,6 +180,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
+      margin-bottom: 16px;
     }
 
     .card h2 {
@@ -259,6 +256,18 @@
       gap: 10px;
     }
 
+    .live-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -302,7 +311,7 @@
       color: var(--muted);
     }
 
-    .badge.set, .badge.approved {
+    .badge.set, .badge.approved, .badge.live {
       background: rgba(16, 185, 129, 0.2);
       color: #6ee7b7;
     }
@@ -392,11 +401,12 @@
       <div id="loginStatus" class="status-box" style="display: none;"></div>
     </form>
   </div>
-    <div id="appContainer" class="container">
+
+  <div id="appContainer" class="container">
     <header>
       <div>
         <h1>Creator Operator Panel</h1>
-        <div class="subtitle">20 Profiles × 30 Slots • Max 1 GB (1024 MB) • Name &amp; HD Photo • ₹45 &amp; ₹99 QR • UTR Approve/Reject</div>
+        <div class="subtitle">20 Profiles × 30 Slots • Max 1 GB (1024 MB) • Name, HD Photo &amp; Live • ₹45 &amp; ₹99 QR • UTR</div>
       </div>
       <div class="top-actions">
         <select id="profileSelect" aria-label="Select Creator Profile"></select>
@@ -426,10 +436,16 @@
 
     <div class="settings-grid">
       <section class="card">
-        <h2>Profile Name &amp; HD Photo</h2>
+        <h2>Profile Name, HD Photo &amp; Live</h2>
         <div class="field">
           <label for="profileNameInput">Creator Display Name</label>
           <input type="text" id="profileNameInput" placeholder="Enter creator name" maxlength="60" />
+        </div>
+        <div class="field">
+          <label class="live-check">
+            <input type="checkbox" id="profileLiveInput" />
+            <span>Set Profile as Live</span>
+          </label>
         </div>
         <div class="field">
           <label for="profilePhotoInput">Select HD Profile Photo</label>
@@ -440,7 +456,7 @@
           <button type="button" id="saveProfileBtn" class="btn-success">Save Profile Info</button>
           <button type="button" id="clearPhotoBtn" class="btn-danger">Remove Photo</button>
         </div>
-        <div id="profileStatus" class="status-box">Change name or HD photo for any profile (1–20).</div>
+        <div id="profileStatus" class="status-box">Change name, HD photo, or Live status for any profile (1–20).</div>
       </section>
 
       <section class="card">
@@ -553,8 +569,8 @@
       <div id="utrStatus" class="status-box">Approve keeps UTR shown; Reject deletes it from the list.</div>
       <div id="utrList" class="utr-list"></div>
     </section>
-          </div>
-            <script>
+  </div>
+    <script>
     const TOTAL_PROFILES = 20;
     const SLOTS_PER_PROFILE = 30;
     const MAX_BYTES = 1024 * 1024 * 1024; // 1 GB
@@ -583,6 +599,7 @@
     const profileSelect = document.getElementById("profileSelect");
     const slotSelect = document.getElementById("slotSelect");
     const profileNameInput = document.getElementById("profileNameInput");
+    const profileLiveInput = document.getElementById("profileLiveInput");
     const profilePhotoInput = document.getElementById("profilePhotoInput");
     const profilePhotoPreview = document.getElementById("profilePhotoPreview");
     const saveProfileBtn = document.getElementById("saveProfileBtn");
@@ -637,11 +654,38 @@
       return localStorage.getItem(PASS_STORAGE_KEY) || DEFAULT_PASS;
     }
 
-    function fileToDataUrl(file) {
+    function fileToCompressedDataUrl(file, maxSize = 640, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
         reader.onerror = () => reject(new Error("Could not read image file"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file"));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSize || h > maxSize) {
+              if (w > h) {
+                h = Math.round((h * maxSize) / w);
+                w = maxSize;
+              } else {
+                w = Math.round((w * maxSize) / h);
+                h = maxSize;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, w);
+            canvas.height = Math.max(1, h);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            try {
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            } catch (_) {
+              resolve(reader.result);
+            }
+          };
+          img.src = reader.result;
+        };
         reader.readAsDataURL(file);
       });
     }
@@ -653,15 +697,20 @@
           const parsed = JSON.parse(raw);
           return {
             name: parsed.name || `Creator ${profile}`,
-            photo: parsed.photo || ""
+            photo: parsed.photo || "",
+            live: Boolean(parsed.live)
           };
         }
       } catch (_) {}
-      return { name: `Creator ${profile}`, photo: "" };
+      return { name: `Creator ${profile}`, photo: "", live: false };
     }
 
     function saveProfileInfo(profile, info) {
-      localStorage.setItem(`${PROFILE_INFO_PREFIX}${profile}`, JSON.stringify(info));
+      localStorage.setItem(`${PROFILE_INFO_PREFIX}${profile}`, JSON.stringify({
+        name: info.name || `Creator ${profile}`,
+        photo: info.photo || "",
+        live: Boolean(info.live)
+      }));
     }
 
     function getQrInfo() {
@@ -779,7 +828,7 @@
         req.onerror = () => reject(req.error || new Error("Failed to clear IndexedDB"));
       });
     }
-                  function isValidDirectVideoUrl(rawUrl) {
+          function isValidDirectVideoUrl(rawUrl) {
       try {
         const parsed = new URL(rawUrl.trim());
         if (!["http:", "https:"].includes(parsed.protocol)) return false;
@@ -817,7 +866,7 @@
         const opt = profileSelect.options[p - 1];
         if (opt) {
           const info = getProfileInfo(p);
-          opt.textContent = `${p}. ${info.name}`;
+          opt.textContent = `${p}. ${info.name}${info.live ? " [LIVE]" : ""}`;
         }
       }
     }
@@ -825,6 +874,7 @@
     function loadProfileAndQrUI() {
       const info = getProfileInfo(currentProfile);
       profileNameInput.value = info.name;
+      profileLiveInput.checked = Boolean(info.live);
       profilePhotoPreview.src = info.photo || "";
       profilePhotoPreview.style.display = info.photo ? "block" : "none";
 
@@ -926,7 +976,7 @@
     async function renderUI() {
       refreshProfileDropdownLabels();
       const info = getProfileInfo(currentProfile);
-      statCreator.textContent = info.name;
+      statCreator.textContent = info.live ? `${info.name} (LIVE)` : info.name;
       gridHeading.textContent = `${info.name} — All ${SLOTS_PER_PROFILE} Video Slots`;
       editorHeading.textContent = `Edit Slot ${currentSlot} (${info.name})`;
       slotSelect.value = String(currentSlot);
@@ -1021,19 +1071,16 @@
     }
 
     async function handleSaveProfile() {
-      const cleanName = (profileNameInput.value || "").trim();
-      if (!cleanName) {
-        setBoxStatus(profileStatus, `Please enter a name for Creator ${currentProfile}.`, "err");
-        return;
-      }
-
+      const cleanName = (profileNameInput.value || "").trim() || `Creator ${currentProfile}`;
+      const isLive = Boolean(profileLiveInput.checked);
       const existing = getProfileInfo(currentProfile);
       let photo = existing.photo || "";
 
       const file = profilePhotoInput.files && profilePhotoInput.files[0];
       if (file) {
         try {
-          photo = await fileToDataUrl(file);
+          setBoxStatus(profileStatus, "Processing HD photo...");
+          photo = await fileToCompressedDataUrl(file, 640, 0.82);
         } catch (err) {
           setBoxStatus(profileStatus, `Photo read failed: ${err.message}`, "err");
           return;
@@ -1041,11 +1088,15 @@
       }
 
       try {
-        saveProfileInfo(currentProfile, { name: cleanName, photo });
+        saveProfileInfo(currentProfile, { name: cleanName, photo, live: isLive });
         profilePhotoInput.value = "";
         loadProfileAndQrUI();
         await renderUI();
-        setBoxStatus(profileStatus, `Creator ${currentProfile} name set to "${cleanName}".`, "ok");
+        setBoxStatus(
+          profileStatus,
+          `Saved "${cleanName}"${photo ? " + Photo" : ""}${isLive ? " (LIVE)" : ""}.`,
+          "ok"
+        );
       } catch (err) {
         setBoxStatus(profileStatus, `Save failed: ${err.message}`, "err");
       }
@@ -1053,7 +1104,11 @@
 
     async function handleRemovePhoto() {
       const existing = getProfileInfo(currentProfile);
-      saveProfileInfo(currentProfile, { name: existing.name, photo: "" });
+      saveProfileInfo(currentProfile, {
+        name: existing.name,
+        photo: "",
+        live: existing.live
+      });
       profilePhotoInput.value = "";
       loadProfileAndQrUI();
       setBoxStatus(profileStatus, "Profile photo removed.", "ok");
@@ -1066,10 +1121,10 @@
 
       try {
         if (qr45Input.files && qr45Input.files[0]) {
-          qr45 = await fileToDataUrl(qr45Input.files[0]);
+          qr45 = await fileToCompressedDataUrl(qr45Input.files[0], 720, 0.88);
         }
         if (qr99Input.files && qr99Input.files[0]) {
-          qr99 = await fileToDataUrl(qr99Input.files[0]);
+          qr99 = await fileToCompressedDataUrl(qr99Input.files[0], 720, 0.88);
         }
         saveQrInfo({ qr45, qr99 });
         qr45Input.value = "";
@@ -1261,6 +1316,36 @@
           loginPasswordInput.value = "";
           setBoxStatus(loginStatus, "Incorrect password.", "err");
         }
+      });
+
+      profilePhotoInput.addEventListener("change", async () => {
+        const file = profilePhotoInput.files && profilePhotoInput.files[0];
+        if (!file) return;
+        try {
+          const previewUrl = await fileToCompressedDataUrl(file, 640, 0.82);
+          profilePhotoPreview.src = previewUrl;
+          profilePhotoPreview.style.display = "block";
+        } catch (_) {}
+      });
+
+      qr45Input.addEventListener("change", async () => {
+        const file = qr45Input.files && qr45Input.files[0];
+        if (!file) return;
+        try {
+          const previewUrl = await fileToCompressedDataUrl(file, 720, 0.88);
+          qr45Preview.src = previewUrl;
+          qr45Preview.style.display = "block";
+        } catch (_) {}
+      });
+
+      qr99Input.addEventListener("change", async () => {
+        const file = qr99Input.files && qr99Input.files[0];
+        if (!file) return;
+        try {
+          const previewUrl = await fileToCompressedDataUrl(file, 720, 0.88);
+          qr99Preview.src = previewUrl;
+          qr99Preview.style.display = "block";
+        } catch (_) {}
       });
 
       lockBtn.addEventListener("click", lockPanel);
