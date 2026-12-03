@@ -12,7 +12,7 @@
           <div class="brand-mark">&#9654;</div>
           <div class="brand-texts">
             <h1 class="brand-title">YouTuber Membership Premium Collection</h1>
-            <div class="brand-sub">1080p &bull; 20 Profiles &bull; 30 Slots/Creator &bull; &#8377;45 / &#8377;99</div>
+            <div class="brand-sub">Daily Update &bull; New &bull; Latest</div>
           </div>
         </div>
         <button type="button" id="openOperatorBtn" class="operator-btn">&#9889; Operator</button>
@@ -24,7 +24,7 @@
         <button type="button" class="top-pill" data-filter="play">Play</button>
         <button type="button" class="top-pill" data-filter="silver">&#128274; &#8377;45</button>
         <button type="button" class="top-pill" data-filter="gold">&#128274; &#8377;99 VIP</button>
-        <button type="button" class="top-pill" id="openPlansTopBtn">Plans (1M)</button>
+        <button type="button" class="top-pill" id="openPlansTopBtn">1 Month Subscription</button>
       </div>
 
       <div id="quickCreatorBar" class="quick-creator-bar" aria-label="Quick Creators"></div>
@@ -50,27 +50,27 @@
       <div class="modal-card pay-card">
         <div class="modal-head">
           <div>
-            <h3 id="payModalTitle">Join Membership</h3>
-            <p id="payModalSub" class="sub-meta">1 Month Subscription &bull; Silver (&#8377;45) or Gold VIP (&#8377;99)</p>
+            <h3 id="payModalTitle">Join Membership &bull; 1 Month Subscription</h3>
+            <p id="payModalSub" class="sub-meta">1 Month Subscription &bull; &#8377;45 Silver or &#8377;99 VIP Gold</p>
           </div>
           <button type="button" id="closePayModalBtn" class="icon-btn" aria-label="Close">&times;</button>
         </div>
 
         <div class="sub-banner-box">
           <span class="sub-banner-pill">1 MONTH SUBSCRIPTION</span>
-          <span class="sub-banner-text">Instant access for 30 days after UTR verification</span>
+          <span class="sub-banner-text">30 days membership access after UTR verification</span>
         </div>
 
         <div class="plan-grid">
           <div class="plan-card selected" data-plan="silver">
             <div class="plan-name">&#8377;45 Silver Plan</div>
             <div class="plan-price">&#8377;45 <span>/ 1 Month</span></div>
-            <div class="plan-desc">Unlocks Free + all &#8377;45 Silver slots</div>
+            <div class="plan-desc">Unlocks Free + &#8377;45 Silver slots</div>
           </div>
           <div class="plan-card" data-plan="gold">
             <div class="plan-name">&#8377;99 VIP Gold Plan</div>
             <div class="plan-price">&#8377;99 <span>/ 1 Month</span></div>
-            <div class="plan-desc">Unlocks all 30 slots (Free + &#8377;45 + &#8377;99 VIP)</div>
+            <div class="plan-desc">Unlocks all 30 slots</div>
           </div>
         </div>
 
@@ -79,14 +79,14 @@
           <div>
             <div class="upi-label">Scan QR or Pay via UPI ID</div>
             <div id="payUpiIdText" class="upi-value">creatorhub@upi</div>
-            <div class="upi-label" style="margin-top:4px;">QR &amp; UPI synced from Operator settings. Submit 12-digit UTR below:</div>
+            <div class="upi-label" style="margin-top:4px;">1 Month plan payment ke baad UTR ID niche daalein:</div>
           </div>
         </div>
 
         <div class="utr-form">
           <label for="utrInput">Enter UTR / Transaction Reference ID</label>
           <input type="text" id="utrInput" placeholder="e.g. 432198765432" maxlength="32" />
-          <button type="button" id="submitUtrBtn" class="primary-btn">Send UTR ID &amp; Request Unlock</button>
+          <button type="button" id="submitUtrBtn" class="primary-btn">Send UTR ID</button>
           <div id="utrStatusMsg" class="status-text"></div>
         </div>
       </div>
@@ -283,8 +283,8 @@
         height: 100%;
         object-fit: cover;
       }
-          </style>
-              <style>
+        </style>
+            <style>
       .page-shell {
         max-width: 960px;
         margin: 0 auto;
@@ -544,8 +544,8 @@
         font-weight: 600;
         cursor: pointer;
       }
-              </style>
-                  <style>
+            </style>
+                <style>
       .video-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -620,12 +620,6 @@
         font-size: 0.78rem;
         font-weight: 800;
         color: #fff;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-      }
-
-      .lock-sub-overlay {
-        font-size: 0.68rem;
-        color: #e5e7eb;
         text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
       }
 
@@ -708,13 +702,8 @@
       }
 
       .slot-cta.free-btn {
-        background: var(--red);
-        color: #fff;
-      }
-
-      .slot-cta.unlock-btn {
-        background: var(--gold);
-        color: #111318;
+        background: var(--green);
+        color: #ffffff;
       }
 
       .modal {
@@ -930,8 +919,8 @@
         font-weight: 800;
         color: #fff;
       }
-                  </style>
-                      <script>
+                </style>
+                    <script>
       const CREATOR_COUNT = 20;
       const SLOTS_PER_CREATOR = 30;
       const OP_META_KEY = 'ympc_op_meta_v2';
@@ -1097,8 +1086,8 @@
           }
         });
       }
-                      </script>
-                          <script>
+        </script>
+            <script>
       function getCreatorInfo(creatorId) {
         const id = Math.max(1, Math.min(CREATOR_COUNT, Number(creatorId) || 1));
         const custom = state.opMeta.creators[String(id)] || {};
@@ -1273,7 +1262,7 @@
         const topMeta = document.createElement('div');
         topMeta.className = 'channel-top-meta';
         topMeta.innerHTML =
-          '<div class="channel-kicker">MEMBERSHIP CHANNEL <span class="month-badge">1 Month</span></div>' +
+          '<div class="channel-kicker">MEMBERSHIP CHANNEL <span class="month-badge">1 Month Subscription</span></div>' +
           '<div class="slot-summary-count">' +
           playableCount +
           ' Play &bull; ' +
@@ -1299,7 +1288,7 @@
           info.handle +
           ' &bull; ' +
           info.subs +
-          ' &bull; 1 Month &bull; ' +
+          ' &bull; 1 Month Subscription &bull; ' +
           SLOTS_PER_CREATOR +
           ' videos</div>';
 
@@ -1359,8 +1348,8 @@
         banner.appendChild(profileRow);
         banner.appendChild(btnRow);
       }
-                          </script>
-                              <script>
+            </script>
+                <script>
       function renderVideoGrid() {
         const grid = document.getElementById('videoGrid');
         if (!grid) return;
@@ -1407,9 +1396,8 @@
             overlay.innerHTML =
               '<div class="lock-circle">&#128274;</div>' +
               '<div class="lock-title-overlay">' +
-              (slot.tier === 'gold' ? '&#8377;99 VIP Gold Locked' : '&#8377;45 Silver Locked') +
-              '</div>' +
-              '<div class="lock-sub-overlay">Tap for 10s preview or 1-Month Join</div>';
+              (slot.tier === 'gold' ? '\u20B999 VIP Locked' : '\u20B945 Silver Locked') +
+              '</div>';
             thumbBox.appendChild(overlay);
           }
 
@@ -1446,7 +1434,7 @@
             if (unlocked) {
               playSlotMedia(slot, { previewSeconds: null });
             } else {
-              playSlotMedia(slot, { previewSeconds: 10 });
+              openPayModal(slot.creatorId, slot.tier);
             }
           });
 
@@ -1460,7 +1448,12 @@
           const metaEl = document.createElement('div');
           metaEl.className = 'slot-meta';
           metaEl.textContent =
-            slot.creatorName + ' \u2022 Slot ' + slot.slotNum + ' / ' + SLOTS_PER_CREATOR + ' \u2022 1080p HD';
+            slot.creatorName +
+            ' \u2022 Slot ' +
+            slot.slotNum +
+            ' / ' +
+            SLOTS_PER_CREATOR +
+            ' \u2022 1080p HD';
 
           const footer = document.createElement('div');
           footer.className = 'slot-footer';
@@ -1469,25 +1462,23 @@
           tierBadge.className = 'tier-pill ' + slot.tier;
           tierBadge.textContent =
             slot.tier === 'gold'
-              ? '&#8377;99 VIP'
+              ? '\u20B999 VIP'
               : slot.tier === 'silver'
-              ? '&#8377;45 Silver'
+              ? '\u20B945 Silver'
               : 'Free Play';
 
-          const ctaBtn = document.createElement('button');
-          ctaBtn.type = 'button';
-          ctaBtn.className = 'slot-cta ' + (unlocked ? 'free-btn' : 'unlock-btn');
-          ctaBtn.textContent = unlocked ? '\u25B6 Free Play' : '10s Preview / Join';
-          ctaBtn.addEventListener('click', function () {
-            if (unlocked) {
-              playSlotMedia(slot, { previewSeconds: null });
-            } else {
-              playSlotMedia(slot, { previewSeconds: 10 });
-            }
-          });
-
           footer.appendChild(tierBadge);
-          footer.appendChild(ctaBtn);
+
+          if (unlocked) {
+            const freeBtn = document.createElement('button');
+            freeBtn.type = 'button';
+            freeBtn.className = 'slot-cta free-btn';
+            freeBtn.textContent = 'Free Play';
+            freeBtn.addEventListener('click', function () {
+              playSlotMedia(slot, { previewSeconds: null });
+            });
+            footer.appendChild(freeBtn);
+          }
 
           body.appendChild(titleEl);
           body.appendChild(metaEl);
@@ -1500,8 +1491,8 @@
           attachSlotCardMedia(slot, vid);
         }
       }
-                              </script>
-                                  <script>
+                </script>
+                    <script>
       function formatClock(sec) {
         if (!isFinite(sec) || sec < 0) return '00:00';
         const total = Math.floor(sec);
@@ -1691,7 +1682,7 @@
       }
 
       function buildFallbackQrDataUrl(upiId, amount) {
-        const label = 'UPI: ' + upiId + ' | INR ' + amount + ' (1M)';
+        const label = 'UPI: ' + upiId + ' | INR ' + amount + ' | 1 Month Subscription';
         const svg =
           '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">' +
           '<rect width="140" height="140" fill="#ffffff"/>' +
@@ -1699,7 +1690,7 @@
           '<rect x="96" y="12" width="32" height="32" fill="#111827"/>' +
           '<rect x="12" y="96" width="32" height="32" fill="#111827"/>' +
           '<rect x="56" y="56" width="28" height="28" fill="#111827"/>' +
-          '<text x="70" y="135" font-size="7.5" text-anchor="middle" fill="#374151">' +
+          '<text x="70" y="135" font-size="6.5" text-anchor="middle" fill="#374151">' +
           label.replace(/[<>&"]/g, '') +
           '</text></svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -1737,7 +1728,9 @@
         const utrInput = document.getElementById('utrInput');
         const statusEl = document.getElementById('utrStatusMsg');
 
-        if (titleEl) titleEl.textContent = 'Join ' + info.name + ' (1 Month)';
+        if (titleEl) {
+          titleEl.textContent = 'Join ' + info.name + ' \u2022 1 Month Subscription';
+        }
         if (utrInput) utrInput.value = '';
         if (statusEl) statusEl.textContent = '';
 
@@ -1772,7 +1765,7 @@
           id: 'utr_' + Date.now(),
           creatorId: cId,
           plan: plan,
-          duration: '1 Month',
+          duration: '1 Month Subscription',
           utr: utrVal,
           status: 'pending'
         });
@@ -1782,9 +1775,9 @@
         renderChannelBanner();
 
         statusEl.textContent =
-          '1-Month ' +
+          '1 Month Subscription (' +
           plan.toUpperCase() +
-          ' UTR sent (' +
+          ') UTR sent (' +
           utrVal +
           '). Waiting for Operator verification.';
       }
