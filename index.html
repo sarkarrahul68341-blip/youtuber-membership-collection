@@ -17,7 +17,8 @@
         </div>
         <button type="button" id="openOperatorBtn" class="operator-btn">&#9889; Operator</button>
       </div>
-
+    </header>
+        <nav class="filter-bar" aria-label="Slot filters">
       <div class="filter-pills-row" id="topFilterBar">
         <button type="button" class="top-pill active" data-filter="all">All</button>
         <button type="button" class="top-pill" data-filter="play">Play</button>
@@ -27,8 +28,9 @@
       </div>
 
       <div id="quickCreatorBar" class="quick-creator-bar" aria-label="Quick Creators"></div>
-    </header>
-        <main class="page-shell">
+    </nav>
+
+    <main class="page-shell">
       <section class="profiles-panel">
         <div class="panel-head">
           <div class="panel-title">&#128101; 20 Creator Profiles</div>
@@ -38,8 +40,7 @@
       </section>
 
       <section id="channelBanner" class="channel-card"></section>
-
-      <section id="inlinePlayerPanel" class="inline-player-card">
+            <section id="inlinePlayerPanel" class="inline-player-card">
         <div class="inline-stage-wrap" id="inlineStageWrap">
           <video id="inlineVideoEl" playsinline preload="metadata"></video>
           <button type="button" id="inlineCenterPlayBtn" class="center-play-btn" aria-label="Play or Pause">&#9654;</button>
@@ -55,8 +56,9 @@
       <section class="slots-panel">
         <div id="videoGrid" class="video-grid"></div>
       </section>
-        </main>
-        <!-- Plans & UPI Payment Modal -->
+    </main>
+
+    <!-- Plans & UPI Payment Modal -->
     <div id="payModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
       <div class="modal-card pay-card">
         <div class="modal-head">
@@ -175,7 +177,8 @@
         <div id="opStatusMsg" class="status-text"></div>
       </div>
     </div>
-        <!-- Profile Avatar Zoom Modal -->
+
+    <!-- Profile Avatar Zoom Modal -->
     <div id="profileZoomModal" class="modal" role="dialog" aria-modal="true">
       <div class="modal-card zoom-card">
         <div class="modal-head">
@@ -190,9 +193,8 @@
           <div id="zoomProfileFallback" class="zoom-fallback" style="display:none;">C1</div>
         </div>
       </div>
-    </div>
-
-    <style>
+  </div>
+                                                  <style>
       :root {
         --bg: #0b0c10;
         --panel: #14161d;
@@ -228,9 +230,6 @@
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--border);
         padding: 10px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
       }
 
       .top-bar-row {
@@ -293,6 +292,13 @@
         flex-shrink: 0;
       }
 
+      .filter-bar {
+        padding: 10px 14px 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
       .filter-pills-row {
         display: flex;
         align-items: center;
@@ -322,7 +328,7 @@
         display: flex;
         gap: 8px;
         overflow-x: auto;
-        padding-bottom: 2px;
+        padding-bottom: 4px;
       }
 
       .q-chip {
@@ -363,7 +369,7 @@
         height: 100%;
         object-fit: cover;
       }
-    </style>
+        </style>
         <style>
       .page-shell {
         max-width: 960px;
@@ -1982,7 +1988,8 @@
           plan.toUpperCase() +
           ' UTR. Open Operator panel to approve or reject.';
       }
-
+                            </script>
+                                <script>
       function renderOpUtrList() {
         const box = document.getElementById('opUtrList');
         if (!box) return;
@@ -2295,4 +2302,42 @@
         if (submitUtrBtn) submitUtrBtn.addEventListener('click', handleUtrSubmit);
 
         const closePayBtn = document.getElementById('closePayModalBtn');
-        if (closePayBtn) closeP
+        if (closePayBtn) closePayBtn.addEventListener('click', closePayModal);
+
+        const closeZoomBtn = document.getElementById('closeProfileZoomBtn');
+        if (closeZoomBtn) closeZoomBtn.addEventListener('click', closeProfileZoom);
+
+        document.querySelectorAll('.modal').forEach(function (modalEl) {
+          modalEl.addEventListener('click', function (ev) {
+            if (ev.target === modalEl) {
+              if (modalEl.id === 'payModal') closePayModal();
+              else if (modalEl.id === 'operatorModal') closeOperatorModal();
+              else if (modalEl.id === 'profileZoomModal') closeProfileZoom();
+            }
+          });
+        });
+      }
+
+      function safeRun(fn, label) {
+        try {
+          fn();
+        } catch (err) {
+          console.error('Error in ' + label + ':', err);
+        }
+      }
+
+      function renderAll() {
+        safeRun(renderQuickCreatorBar, 'renderQuickCreatorBar');
+        safeRun(renderCreatorGrid, 'renderCreatorGrid');
+        safeRun(renderChannelBanner, 'renderChannelBanner');
+        safeRun(renderVideoGrid, 'renderVideoGrid');
+      }
+
+      (function initApp() {
+        safeRun(loadPersistedState, 'loadPersistedState');
+        safeRun(bindEvents, 'bindEvents');
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
