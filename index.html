@@ -111,67 +111,76 @@
           <button type="button" id="closeOperatorBtn" class="icon-btn" aria-label="Close">&times;</button>
         </div>
 
-        <div class="op-tabs">
-          <button type="button" class="op-tab active" data-optab="utrs">UTR Requests</button>
-          <button type="button" class="op-tab" data-optab="creators">Creator Profile</button>
-          <button type="button" class="op-tab" data-optab="slots">Video Slots (1-30)</button>
-          <button type="button" class="op-tab" data-optab="upi">UPI Settings</button>
+        <div id="opAuthBox" class="op-form" style="margin-bottom:12px;">
+          <label for="opPassInput">Enter Operator Password</label>
+          <input type="password" id="opPassInput" placeholder="Enter operator password" />
+          <button type="button" id="opUnlockBtn" class="primary-btn">Unlock Operator Panel</button>
+          <div id="opAuthMsg" class="status-text"></div>
         </div>
 
-        <div id="opTabUtrs" class="op-pane">
-          <div id="opUtrList" class="op-utr-list"></div>
-        </div>
-
-        <div id="opTabCreators" class="op-pane" style="display:none;">
-          <div class="op-form">
-            <label>Creator ID (1 - 20)</label>
-            <input type="number" id="opCreatorId" min="1" max="20" value="1" />
-            <label>Creator Display Name</label>
-            <input type="text" id="opCreatorName" placeholder="e.g. Puja bhabhi" />
-            <label>Handle</label>
-            <input type="text" id="opCreatorHandle" placeholder="e.g. @pujabhabhi1" />
-            <label>Subscribers Label</label>
-            <input type="text" id="opCreatorSubs" placeholder="e.g. 35.0K subscribers" />
-            <label>Avatar Image URL or Upload</label>
-            <input type="text" id="opCreatorAvatar" placeholder="https://..." />
-            <input type="file" id="opCreatorAvatarFile" accept="image/*" />
-            <label class="check-row"><input type="checkbox" id="opCreatorLive" /> Show LIVE Badge</label>
-            <button type="button" id="saveOpCreatorBtn" class="primary-btn">Save Creator Info</button>
+        <div id="opProtectedBody" style="display:none;">
+          <div class="op-tabs">
+            <button type="button" class="op-tab active" data-optab="utrs">UTR Requests</button>
+            <button type="button" class="op-tab" data-optab="creators">Creator Profile</button>
+            <button type="button" class="op-tab" data-optab="slots">Video Slots (1-30)</button>
+            <button type="button" class="op-tab" data-optab="upi">UPI Settings</button>
           </div>
-        </div>
 
-        <div id="opTabSlots" class="op-pane" style="display:none;">
-          <div class="op-form">
-            <label>Creator ID (1 - 20) &amp; Slot (1 - 30)</label>
-            <div class="row-2">
-              <input type="number" id="opSlotCreatorId" min="1" max="20" value="1" />
-              <input type="number" id="opSlotNum" min="1" max="30" value="1" />
+          <div id="opTabUtrs" class="op-pane">
+            <div id="opUtrList" class="op-utr-list"></div>
+          </div>
+
+          <div id="opTabCreators" class="op-pane" style="display:none;">
+            <div class="op-form">
+              <label>Creator ID (1 - 20)</label>
+              <input type="number" id="opCreatorId" min="1" max="20" value="1" />
+              <label>Creator Display Name</label>
+              <input type="text" id="opCreatorName" placeholder="e.g. Puja bhabhi" />
+              <label>Handle</label>
+              <input type="text" id="opCreatorHandle" placeholder="e.g. @pujabhabhi1" />
+              <label>Subscribers Label</label>
+              <input type="text" id="opCreatorSubs" placeholder="e.g. 35.0K subscribers" />
+              <label>Avatar Image URL or Upload</label>
+              <input type="text" id="opCreatorAvatar" placeholder="https://..." />
+              <input type="file" id="opCreatorAvatarFile" accept="image/*" />
+              <label class="check-row"><input type="checkbox" id="opCreatorLive" /> Show LIVE Badge</label>
+              <button type="button" id="saveOpCreatorBtn" class="primary-btn">Save Creator Info</button>
             </div>
-            <label>Slot Title</label>
-            <input type="text" id="opSlotTitle" placeholder="e.g. Member Episode 4" />
-            <label>Access Tier</label>
-            <select id="opSlotTier">
-              <option value="free">Free Play</option>
-              <option value="silver">&#8377;45 Silver</option>
-              <option value="gold">&#8377;99 VIP Gold</option>
-            </select>
-            <label>Duration Text (e.g. 21:30)</label>
-            <input type="text" id="opSlotDuration" placeholder="21:30" />
-            <label>Remote MP4 URL (optional)</label>
-            <input type="text" id="opSlotUrl" placeholder="https://..." />
-            <label>Or Upload Local Video to IndexedDB</label>
-            <input type="file" id="opSlotVideoFile" accept="video/*" />
-            <button type="button" id="saveOpSlotBtn" class="primary-btn">Save Video Slot</button>
           </div>
-        </div>
 
-        <div id="opTabUpi" class="op-pane" style="display:none;">
-          <div class="op-form">
-            <label>Merchant UPI ID</label>
-            <input type="text" id="opUpiIdInput" placeholder="creatorhub@upi" />
-            <label>Custom QR Image (optional)</label>
-            <input type="file" id="opQrFileInput" accept="image/*" />
-            <button type="button" id="saveOpUpiBtn" class="primary-btn">Save UPI Settings</button>
+          <div id="opTabSlots" class="op-pane" style="display:none;">
+            <div class="op-form">
+              <label>Creator ID (1 - 20) &amp; Slot (1 - 30)</label>
+              <div class="row-2">
+                <input type="number" id="opSlotCreatorId" min="1" max="20" value="1" />
+                <input type="number" id="opSlotNum" min="1" max="30" value="1" />
+              </div>
+              <label>Slot Title</label>
+              <input type="text" id="opSlotTitle" placeholder="e.g. Member Episode 4" />
+              <label>Access Tier</label>
+              <select id="opSlotTier">
+                <option value="free">Free Play</option>
+                <option value="silver">&#8377;45 Silver</option>
+                <option value="gold">&#8377;99 VIP Gold</option>
+              </select>
+              <label>Duration Text (e.g. 21:30)</label>
+              <input type="text" id="opSlotDuration" placeholder="21:30" />
+              <label>Remote MP4 URL (optional)</label>
+              <input type="text" id="opSlotUrl" placeholder="https://..." />
+              <label>Or Upload Local Video to IndexedDB</label>
+              <input type="file" id="opSlotVideoFile" accept="video/*" />
+              <button type="button" id="saveOpSlotBtn" class="primary-btn">Save Video Slot</button>
+            </div>
+          </div>
+
+          <div id="opTabUpi" class="op-pane" style="display:none;">
+            <div class="op-form">
+              <label>Merchant UPI ID</label>
+              <input type="text" id="opUpiIdInput" placeholder="creatorhub@upi" />
+              <label>Custom QR Image (optional)</label>
+              <input type="file" id="opQrFileInput" accept="image/*" />
+              <button type="button" id="saveOpUpiBtn" class="primary-btn">Save UPI Settings</button>
+            </div>
           </div>
         </div>
         <div id="opStatusMsg" class="status-text"></div>
@@ -194,7 +203,7 @@
         </div>
       </div>
   </div>
-                                                  <style>
+                    <style>
       :root {
         --bg: #0b0c10;
         --panel: #14161d;
@@ -370,7 +379,7 @@
         object-fit: cover;
       }
         </style>
-        <style>
+            <style>
       .page-shell {
         max-width: 960px;
         margin: 0 auto;
@@ -1344,14 +1353,11 @@
 
       function getDefaultSlotTier(slotNum) {
         if (slotNum <= 3) return 'free';
-        // Slots 4 to 30 (27 boxes): mix of ₹45 Silver & ₹99 VIP Gold
         return slotNum % 2 === 0 ? 'silver' : 'gold';
       }
 
       function getDefaultSlotDuration(slotNum) {
-        const mins = 12 + ((slotNum * 7) % 34);
-        const secs = String((slotNum * 19) % 60).padStart(2, '0');
-        return mins + ':' + secs;
+        return '';
       }
 
       function getVideoSlotMeta(creatorId, slotNum) {
@@ -1769,6 +1775,17 @@
       }
                         </script>
                             <script>
+      const OPERATOR_PASS = '1234';
+      let isOperatorUnlocked = false;
+
+      function formatClock(sec) {
+        if (!isFinite(sec) || sec < 0) return '--:--';
+        const t = Math.floor(sec);
+        const m = Math.floor(t / 60);
+        const s = t % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
       async function resolveSlotSourceUrl(slot) {
         const blob = await findLocalVideoBlob(slot.key);
         if (blob) {
@@ -1784,11 +1801,52 @@
       async function attachSlotCardMedia(slot, vidEl) {
         const resolved = await resolveSlotSourceUrl(slot);
         if (!resolved.url) return;
+
         if (resolved.isObjectUrl) {
           state.cardPreviewUrls.set(slot.key, resolved.url);
         }
+
         vidEl.src = resolved.url;
+        vidEl.loop = true;
+        vidEl.playsInline = true;
         vidEl.style.display = 'block';
+
+        const card = vidEl.closest('.slot-card');
+        const durTag = card ? card.querySelector('.slot-dur-tag') : null;
+
+        const applyRealDuration = function () {
+          if (isFinite(vidEl.duration) && vidEl.duration > 0) {
+            if (durTag) {
+              durTag.textContent = formatClock(vidEl.duration);
+            }
+          }
+        };
+
+        vidEl.addEventListener('loadedmetadata', applyRealDuration, { once: true });
+        if (vidEl.readyState >= 1) {
+          applyRealDuration();
+        }
+
+        const isLocked = card && card.classList.contains('is-locked');
+        if (isLocked) {
+          vidEl.muted = true;
+          vidEl.style.transform = 'scale(1.08)';
+          vidEl.style.transition = 'transform 5s ease-in-out';
+          vidEl.play().catch(function () {});
+
+          let panToggle = false;
+          if (vidEl._motionTimer) clearInterval(vidEl._motionTimer);
+          vidEl._motionTimer = setInterval(function () {
+            if (!document.body.contains(vidEl)) {
+              clearInterval(vidEl._motionTimer);
+              return;
+            }
+            panToggle = !panToggle;
+            vidEl.style.transform = panToggle
+              ? 'scale(1.13) translateX(-1.5%)'
+              : 'scale(1.07) translateX(1.5%)';
+          }, 2800);
+        }
       }
 
       function clearPreviewTimer() {
@@ -2052,12 +2110,88 @@
         });
       }
 
+      function syncCreatorFormFields() {
+        const idInp = document.getElementById('opCreatorId');
+        if (!idInp) return;
+        const id = Math.max(1, Math.min(CREATOR_COUNT, Number(idInp.value) || 1));
+        const info = getCreatorInfo(id);
+
+        const nameInp = document.getElementById('opCreatorName');
+        const handleInp = document.getElementById('opCreatorHandle');
+        const subsInp = document.getElementById('opCreatorSubs');
+        const avInp = document.getElementById('opCreatorAvatar');
+        const liveInp = document.getElementById('opCreatorLive');
+
+        if (nameInp) nameInp.value = info.name || '';
+        if (handleInp) handleInp.value = info.handle || '';
+        if (subsInp) subsInp.value = info.subs || '';
+        if (avInp) avInp.value = info.avatar || '';
+        if (liveInp) liveInp.checked = Boolean(info.isLive);
+      }
+
+      function syncSlotFormFields() {
+        const cInp = document.getElementById('opSlotCreatorId');
+        const sInp = document.getElementById('opSlotNum');
+        const titleInp = document.getElementById('opSlotTitle');
+        const tierSel = document.getElementById('opSlotTier');
+        const durInp = document.getElementById('opSlotDuration');
+        const urlInp = document.getElementById('opSlotUrl');
+        if (!cInp || !sInp || !tierSel) return;
+
+        const cId = Math.max(1, Math.min(CREATOR_COUNT, Number(cInp.value) || 1));
+        const sNum = Math.max(1, Math.min(SLOTS_PER_CREATOR, Number(sInp.value) || 1));
+        const slot = getVideoSlotMeta(cId, sNum);
+
+        if (titleInp) titleInp.value = slot.title || '';
+        tierSel.value = slot.tier || 'free';
+        if (durInp) durInp.value = slot.duration || '';
+        if (urlInp) urlInp.value = slot.videoUrl || '';
+      }
+
+      function showOperatorPanelUnlocked() {
+        const box = document.getElementById('opAuthBox');
+        const body = document.getElementById('opProtectedBody');
+        if (box) box.style.display = 'none';
+        if (body) body.style.display = 'block';
+        syncCreatorFormFields();
+        syncSlotFormFields();
+        renderOpUtrList();
+      }
+
+      function unlockOperatorWithPassword() {
+        const inp = document.getElementById('opPassInput');
+        const msg = document.getElementById('opAuthMsg');
+        const val = inp ? inp.value.trim() : '';
+
+        if (val === OPERATOR_PASS) {
+          isOperatorUnlocked = true;
+          if (msg) msg.textContent = '';
+          showOperatorPanelUnlocked();
+        } else if (msg) {
+          msg.textContent = 'Wrong operator password.';
+        }
+      }
+
       function openOperatorModal() {
         const modal = document.getElementById('operatorModal');
-        if (!modal) return;
+        const box = document.getElementById('opAuthBox');
+        const body = document.getElementById('opProtectedBody');
+        const inp = document.getElementById('opPassInput');
+        const msg = document.getElementById('opAuthMsg');
         const upiInp = document.getElementById('opUpiIdInput');
-        if (upiInp) upiInp.value = state.opMeta.upiId || DEFAULT_UPI_ID;
-        renderOpUtrList();
+        if (!modal) return;
+
+        if (inp) inp.value = '';
+        if (msg) msg.textContent = '';
+        if (upiInp) upiInp.value = (state.opMeta && state.opMeta.upiId) || DEFAULT_UPI_ID;
+
+        if (isOperatorUnlocked) {
+          showOperatorPanelUnlocked();
+        } else {
+          if (box) box.style.display = 'block';
+          if (body) body.style.display = 'none';
+        }
+
         modal.classList.add('open');
       }
 
@@ -2093,14 +2227,6 @@
         if (modal) modal.classList.remove('open');
       }
 
-      function formatClock(sec) {
-        if (!isFinite(sec) || sec < 0) return '--:--';
-        const t = Math.floor(sec);
-        const m = Math.floor(t / 60);
-        const s = t % 60;
-        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-      }
-
       function bindEvents() {
         document.querySelectorAll('.top-pill[data-filter]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -2125,6 +2251,16 @@
         const closeOpBtn = document.getElementById('closeOperatorBtn');
         if (closeOpBtn) closeOpBtn.addEventListener('click', closeOperatorModal);
 
+        const unlockBtn = document.getElementById('opUnlockBtn');
+        if (unlockBtn) unlockBtn.addEventListener('click', unlockOperatorWithPassword);
+
+        const passInp = document.getElementById('opPassInput');
+        if (passInp) {
+          passInp.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') unlockOperatorWithPassword();
+          });
+        }
+
         document.querySelectorAll('.op-tab[data-optab]').forEach(function (tab) {
           tab.addEventListener('click', function () {
             const target = tab.getAttribute('data-optab');
@@ -2139,6 +2275,12 @@
             });
           });
         });
+
+        const cIdInput = document.getElementById('opCreatorId');
+        if (cIdInput) {
+          cIdInput.addEventListener('change', syncCreatorFormFields);
+          cIdInput.addEventListener('input', syncCreatorFormFields);
+        }
 
         const saveCreatorBtn = document.getElementById('saveOpCreatorBtn');
         if (saveCreatorBtn) {
@@ -2182,6 +2324,11 @@
           });
         }
 
+        const cSlotInp = document.getElementById('opSlotCreatorId');
+        const sSlotInp = document.getElementById('opSlotNum');
+        if (cSlotInp) cSlotInp.addEventListener('change', syncSlotFormFields);
+        if (sSlotInp) sSlotInp.addEventListener('change', syncSlotFormFields);
+
         const saveSlotBtn = document.getElementById('saveOpSlotBtn');
         if (saveSlotBtn) {
           saveSlotBtn.addEventListener('click', async function () {
@@ -2216,7 +2363,7 @@
             state.selectedCreator = cId;
             renderAll();
             const st = document.getElementById('opStatusMsg');
-            if (st) st.textContent = 'Saved ' + key + ' slot settings.';
+            if (st) st.textContent = 'Saved ' + key + ' slot (' + tier.toUpperCase() + ').';
           });
         }
 
