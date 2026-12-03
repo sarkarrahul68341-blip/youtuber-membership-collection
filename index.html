@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>YouTuber Membership Premium Collection</title>
   </head>
   <body>
@@ -11,7 +11,7 @@
         <div class="brand-left">
           <div class="brand-mark">&#9654;</div>
           <div class="brand-texts">
-            <h1 class="brand-title">YouTuber Membership Premium Collection</h1>
+            <div class="brand-title">YouTuber Membership Premium Collection</div>
             <div class="brand-sub">Daily Update &bull; New &bull; Latest</div>
           </div>
         </div>
@@ -24,7 +24,6 @@
         <button type="button" class="top-pill" data-filter="play">Play</button>
         <button type="button" class="top-pill" data-filter="silver">&#128274; &#8377;45</button>
         <button type="button" class="top-pill" data-filter="gold">&#128274; &#8377;99 VIP</button>
-        <button type="button" class="top-pill" id="openPlansTopBtn">1 Month Subscription</button>
       </div>
 
       <div id="quickCreatorBar" class="quick-creator-bar" aria-label="Quick Creators"></div>
@@ -283,19 +282,16 @@
         height: 100%;
         object-fit: cover;
       }
-        </style>
-            <style>
+                        </style>
+                            <style>
       .page-shell {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 12px 14px 44px;
+        padding: 10px 14px 28px;
         display: flex;
         flex-direction: column;
         gap: 14px;
       }
 
-      .profiles-panel,
-      .channel-card {
+      .profiles-panel {
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: 16px;
@@ -311,24 +307,24 @@
       }
 
       .panel-title {
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         font-weight: 700;
       }
 
       .plans-tag {
         background: var(--amber-bg);
         color: var(--gold);
-        border: 1px solid rgba(250, 204, 21, 0.3);
+        border: 1px solid rgba(250, 204, 21, 0.35);
         border-radius: 999px;
-        padding: 3px 10px;
-        font-size: 0.72rem;
+        padding: 4px 10px;
+        font-size: 0.74rem;
         font-weight: 700;
         cursor: pointer;
       }
 
       .creator-grid {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(5, 1fr);
         gap: 12px 8px;
       }
 
@@ -336,25 +332,25 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        text-align: center;
         gap: 6px;
         cursor: pointer;
-        text-align: center;
       }
 
       .creator-ring {
         position: relative;
-        width: 52px;
-        height: 52px;
+        width: 54px;
+        height: 54px;
         border-radius: 50%;
         padding: 2px;
-        border: 2px solid transparent;
+        background: var(--border);
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
       .creator-cell.selected .creator-ring {
-        border-color: var(--gold);
+        background: linear-gradient(135deg, var(--gold), var(--red));
       }
 
       .creator-avatar-circle {
@@ -378,21 +374,21 @@
 
       .live-pill {
         position: absolute;
-        bottom: -4px;
-        background: var(--green);
-        color: #04130d;
-        font-size: 0.58rem;
+        bottom: -2px;
+        background: var(--red);
+        color: #fff;
+        font-size: 0.56rem;
         font-weight: 800;
         padding: 1px 5px;
         border-radius: 999px;
-        text-transform: uppercase;
+        letter-spacing: 0.04em;
       }
 
       .creator-cell-name {
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         font-weight: 600;
         color: var(--text);
-        width: 100%;
+        max-width: 100%;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -402,57 +398,70 @@
         color: var(--gold);
       }
 
+      .channel-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
       .channel-top-meta {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        margin-bottom: 12px;
-        font-size: 0.72rem;
+        flex-wrap: wrap;
       }
 
       .channel-kicker {
-        color: var(--gold);
-        font-weight: 800;
-        letter-spacing: 0.03em;
-        display: flex;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.05em;
+        display: inline-flex;
         align-items: center;
         gap: 8px;
+        flex-wrap: wrap;
       }
 
       .month-badge {
         background: rgba(56, 189, 248, 0.16);
         color: var(--cyan);
-        padding: 2px 8px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
         border-radius: 999px;
+        padding: 2px 8px;
         font-size: 0.68rem;
+        font-weight: 700;
       }
 
       .slot-summary-count {
-        color: var(--muted);
-        font-weight: 600;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text);
       }
 
       .channel-profile-row {
         display: flex;
         align-items: center;
-        gap: 14px;
-        margin-bottom: 14px;
+        gap: 12px;
       }
 
       .channel-big-avatar {
-        width: 68px;
-        height: 68px;
+        width: 58px;
+        height: 58px;
         border-radius: 50%;
-        border: 2px solid var(--gold);
         overflow: hidden;
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 1.35rem;
         font-weight: 800;
         color: #fff;
-        flex-shrink: 0;
+        border: 2px solid var(--red);
         cursor: pointer;
       }
 
@@ -463,20 +472,21 @@
       }
 
       .channel-name {
-        font-size: 1.12rem;
+        font-size: 1.08rem;
         font-weight: 800;
       }
 
       .channel-stats {
         font-size: 0.78rem;
         color: var(--muted);
-        margin-top: 3px;
+        margin-top: 2px;
       }
 
       .channel-btn-row {
         display: flex;
-        flex-wrap: wrap;
+        align-items: center;
         gap: 8px;
+        flex-wrap: wrap;
       }
 
       .btn-sub {
@@ -484,15 +494,16 @@
         color: var(--text);
         border: 1px solid var(--border);
         border-radius: 999px;
-        padding: 8px 16px;
-        font-size: 0.8rem;
+        padding: 7px 14px;
+        font-size: 0.78rem;
         font-weight: 700;
         cursor: pointer;
       }
 
       .btn-sub.subscribed {
-        border-color: var(--green);
+        background: rgba(16, 185, 129, 0.16);
         color: var(--green);
+        border-color: rgba(16, 185, 129, 0.4);
       }
 
       .btn-join {
@@ -500,25 +511,24 @@
         color: #111318;
         border: none;
         border-radius: 999px;
-        padding: 8px 16px;
-        font-size: 0.8rem;
+        padding: 7px 14px;
+        font-size: 0.78rem;
         font-weight: 800;
         cursor: pointer;
       }
 
       .btn-join.active-tier {
-        background: rgba(16, 185, 129, 0.16);
-        color: var(--green);
-        border: 1px solid rgba(16, 185, 129, 0.35);
+        background: var(--green);
+        color: #fff;
       }
 
       .btn-leave {
-        background: rgba(255, 46, 76, 0.16);
-        color: #ff6b81;
-        border: 1px solid rgba(255, 46, 76, 0.32);
+        background: rgba(239, 68, 68, 0.16);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.35);
         border-radius: 999px;
-        padding: 8px 14px;
-        font-size: 0.8rem;
+        padding: 7px 13px;
+        font-size: 0.78rem;
         font-weight: 700;
         cursor: pointer;
       }
@@ -528,24 +538,13 @@
         color: #fff;
         border: none;
         border-radius: 999px;
-        padding: 8px 18px;
-        font-size: 0.8rem;
+        padding: 7px 15px;
+        font-size: 0.78rem;
         font-weight: 800;
         cursor: pointer;
       }
-
-      .mini-pill-btn {
-        background: rgba(15, 17, 23, 0.85);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 4px 11px;
-        font-size: 0.72rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-            </style>
-                <style>
+        </style>
+            <style>
       .video-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -597,30 +596,49 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 8px;
         text-align: center;
         padding: 12px;
         background: rgba(10, 12, 18, 0.32);
         pointer-events: none;
       }
 
-      .lock-circle {
-        width: 40px;
-        height: 40px;
+      .lock-spinner-ring {
+        position: relative;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         background: rgba(15, 17, 23, 0.85);
-        border: 1px solid rgba(250, 204, 21, 0.4);
+        border: 2.5px solid rgba(255, 255, 255, 0.16);
+        border-top-color: var(--gold);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1rem;
+        animation: lockRingSpin 1.15s linear infinite;
+      }
+
+      .lock-inner-icon {
+        font-size: 0.92rem;
+        animation: lockRingCounterSpin 1.15s linear infinite;
+      }
+
+      @keyframes lockRingSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes lockRingCounterSpin {
+        to {
+          transform: rotate(-360deg);
+        }
       }
 
       .lock-title-overlay {
         font-size: 0.78rem;
         font-weight: 800;
         color: #fff;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
       }
 
       .slot-bottom-hud {
@@ -633,6 +651,17 @@
         justify-content: space-between;
         gap: 8px;
         z-index: 4;
+      }
+
+      .mini-pill-btn {
+        background: rgba(10, 12, 18, 0.85);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        padding: 3px 9px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        cursor: pointer;
       }
 
       .slot-dur-tag {
@@ -688,8 +717,9 @@
       }
 
       .tier-pill.gold {
-        background: rgba(245, 158, 11, 0.2);
-        color: #fbbf24;
+        background: rgba(255, 46, 76, 0.18);
+        color: var(--red);
+        border: 1px solid rgba(255, 46, 76, 0.35);
       }
 
       .slot-cta {
@@ -806,10 +836,19 @@
         background: rgba(250, 204, 21, 0.1);
       }
 
+      .plan-card[data-plan="gold"].selected {
+        border-color: var(--red);
+        background: rgba(255, 46, 76, 0.12);
+      }
+
       .plan-name {
         font-size: 0.8rem;
         font-weight: 800;
         color: var(--gold);
+      }
+
+      .plan-card[data-plan="gold"] .plan-name {
+        color: var(--red);
       }
 
       .plan-price {
@@ -919,8 +958,8 @@
         font-weight: 800;
         color: #fff;
       }
-                </style>
-                    <script>
+  </style>
+      <script>
       const CREATOR_COUNT = 20;
       const SLOTS_PER_CREATOR = 30;
       const OP_META_KEY = 'ympc_op_meta_v2';
@@ -1086,8 +1125,8 @@
           }
         });
       }
-        </script>
-            <script>
+      </script>
+          <script>
       function getCreatorInfo(creatorId) {
         const id = Math.max(1, Math.min(CREATOR_COUNT, Number(creatorId) || 1));
         const custom = state.opMeta.creators[String(id)] || {};
@@ -1325,7 +1364,7 @@
         playBtn.textContent = '\u25B6 Play';
         playBtn.addEventListener('click', function () {
           const firstSlot = getVideoSlotMeta(info.id, 1);
-          playSlotMedia(firstSlot, { previewSeconds: canPlaySlot(firstSlot) ? null : 10 });
+          playSlotMedia(firstSlot, { previewSeconds: canPlaySlot(firstSlot) ? null : 15 });
         });
 
         btnRow.appendChild(subBtn);
@@ -1348,8 +1387,8 @@
         banner.appendChild(profileRow);
         banner.appendChild(btnRow);
       }
-            </script>
-                <script>
+          </script>
+              <script>
       function renderVideoGrid() {
         const grid = document.getElementById('videoGrid');
         if (!grid) return;
@@ -1394,7 +1433,7 @@
             const overlay = document.createElement('div');
             overlay.className = 'slot-lock-overlay';
             overlay.innerHTML =
-              '<div class="lock-circle">&#128274;</div>' +
+              '<div class="lock-spinner-ring"><span class="lock-inner-icon">&#128274;</span></div>' +
               '<div class="lock-title-overlay">' +
               (slot.tier === 'gold' ? '\u20B999 VIP Locked' : '\u20B945 Silver Locked') +
               '</div>';
@@ -1434,7 +1473,7 @@
             if (unlocked) {
               playSlotMedia(slot, { previewSeconds: null });
             } else {
-              openPayModal(slot.creatorId, slot.tier);
+              playSlotMedia(slot, { previewSeconds: 15 });
             }
           });
 
@@ -1491,8 +1530,8 @@
           attachSlotCardMedia(slot, vid);
         }
       }
-                </script>
-                    <script>
+              </script>
+                  <script>
       function formatClock(sec) {
         if (!isFinite(sec) || sec < 0) return '00:00';
         const total = Math.floor(sec);
