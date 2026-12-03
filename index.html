@@ -68,6 +68,13 @@
       flex-shrink: 0;
     }
 
+    .brand-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .brand-title {
       font-size: 14px;
       font-weight: 900;
@@ -77,12 +84,27 @@
       text-overflow: ellipsis;
     }
 
+    .daily-latest-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
     .brand-sub {
       font-size: 11px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
     .filter-bar {
@@ -337,6 +359,14 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .channel-top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .channel-top-tag {
@@ -344,6 +374,16 @@
       font-weight: 900;
       letter-spacing: 0.04em;
       color: var(--gold-soft);
+    }
+
+    .plan-1m-pill {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 900;
     }
 
     .channel-stats-right {
@@ -457,8 +497,8 @@
       color: #fff;
       border-color: var(--accent);
     }
-      </style>
-        <style>
+  </style>
+    <style>
     .video-feed {
       display: grid;
       grid-template-columns: 1fr;
@@ -504,31 +544,25 @@
       object-fit: contain;
     }
 
-    .preview-video.locked-ghola {
-      filter: blur(16px) brightness(0.72);
-      transform: scale(1.08);
-    }
-
-    .lock-overlay {
-      position: absolute;
-      inset: 0;
+    .locked-card-box {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      background: rgba(9, 9, 13, 0.36);
+      gap: 8px;
+      background: radial-gradient(circle at top, rgba(255, 184, 0, 0.14), rgba(14, 14, 22, 0.96));
       text-align: center;
-      padding: 12px;
-      pointer-events: none;
+      padding: 16px;
     }
 
     .lock-badge {
-      background: rgba(9, 9, 13, 0.88);
+      background: rgba(9, 9, 13, 0.92);
       color: var(--gold-soft);
       border: 1px solid rgba(255, 209, 92, 0.45);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 13px;
       font-size: 11px;
       font-weight: 900;
     }
@@ -536,10 +570,7 @@
     .lock-sub {
       font-size: 11px;
       font-weight: 700;
-      color: #f4f4f6;
-      background: rgba(0, 0, 0, 0.65);
-      padding: 3px 9px;
-      border-radius: 999px;
+      color: #e4e4e7;
     }
 
     .center-play-btn {
@@ -651,8 +682,8 @@
       background: var(--gold);
       color: #09090d;
     }
-        </style>
-          <style>
+    </style>
+      <style>
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -820,8 +851,11 @@
       <div class="brand-row">
         <div class="brand-icon">&#9654;</div>
         <div style="min-width:0;">
-          <div class="brand-title">YouTuber Membership Premium Collection</div>
-          <div class="brand-sub">1080p &bull; 20 Profiles &bull; 30 Slots/Creator &bull; &#8377;45 / &#8377;99</div>
+          <div class="brand-title-line">
+            <div class="brand-title">YouTuber Membership Premium Collection</div>
+            <span class="daily-latest-badge">Daily Update &bull; New &bull; Latest</span>
+          </div>
+          <div class="brand-sub">1080p &bull; 20 Profiles &bull; 30 Slots/Creator &bull; 1 Month &bull; &#8377;45 / &#8377;99</div>
         </div>
       </div>
       <a href="./operator.html" class="op-btn" title="Open Creator Operator Panel">
@@ -834,7 +868,7 @@
       <button type="button" class="f-pill" data-filter="free">Play</button>
       <button type="button" class="f-pill gold-pill" data-filter="silver">&#128274; &#8377;45</button>
       <button type="button" class="f-pill gold-pill" data-filter="gold">&#128274; &#8377;99 VIP</button>
-      <button type="button" class="f-pill" id="openPlansTopBtn">Plans</button>
+      <button type="button" class="f-pill" id="openPlansTopBtn">Plans (1M)</button>
     </div>
   </header>
 
@@ -844,7 +878,7 @@
     <section class="creator-grid-card">
       <div class="grid-head-row">
         <div class="grid-title">&#128101; 20 Creator Profiles</div>
-        <button type="button" class="grid-plans-btn" id="openPlansGridBtn">Plans &#8377;45 / &#8377;99</button>
+        <button type="button" class="grid-plans-btn" id="openPlansGridBtn">1 Month Plans &#8377;45 / &#8377;99</button>
       </div>
       <div id="creatorGrid" class="creator-grid"></div>
     </section>
@@ -881,20 +915,20 @@
   <div class="modal-backdrop" id="plansModal">
     <div class="modal-box">
       <div class="modal-head">
-        <div class="modal-title" id="plansModalTitle">Creator Membership Plans</div>
+        <div class="modal-title" id="plansModalTitle">Creator Membership Plans (1 Month)</div>
         <button type="button" class="close-btn" id="closePlansBtn">&times;</button>
       </div>
 
       <div class="plan-grid">
         <div class="plan-card selected" data-plan="silver">
-          <div class="plan-price">&#8377;45</div>
+          <div class="plan-price">&#8377;45 / 1M</div>
           <div class="plan-name">Silver Membership</div>
-          <div class="plan-desc">Unlocks Silver episodes for selected creator</div>
+          <div class="plan-desc">1 Month validity &bull; Silver episodes</div>
         </div>
         <div class="plan-card" data-plan="gold">
-          <div class="plan-price">&#8377;99 VIP</div>
+          <div class="plan-price">&#8377;99 / 1M</div>
           <div class="plan-name">VIP Membership</div>
-          <div class="plan-desc">Unlocks all locked episodes for selected creator</div>
+          <div class="plan-desc">1 Month validity &bull; All locked episodes</div>
         </div>
       </div>
 
@@ -951,7 +985,6 @@
       let payCfg = { upiId: DEFAULT_UPI, qrSilver: '', qrGold: '' };
       let subscribedMap = {};
       const blobUrlCache = new Map();
-      const previewTimers = new Map();
 
       function escapeHtml(str) {
         return String(str == null ? '' : str)
@@ -1163,8 +1196,31 @@
       }
             function isCreatorUnlocked(cIdx, tier) {
         if (tier === 'free') return true;
-        const silverFlag = localStorage.getItem('ympc_unlock_c' + cIdx + '_silver_v1') === '1';
-        const goldFlag = localStorage.getItem('ympc_unlock_c' + cIdx + '_gold_v1') === '1';
+        let silverFlag = localStorage.getItem('ympc_unlock_c' + cIdx + '_silver_v1') === '1';
+        let goldFlag = localStorage.getItem('ympc_unlock_c' + cIdx + '_gold_v1') === '1';
+
+        try {
+          const rawOpUtr = localStorage.getItem(OP_UTR_KEY);
+          if (rawOpUtr) {
+            const arr = JSON.parse(rawOpUtr);
+            if (Array.isArray(arr)) {
+              arr.forEach(function (item) {
+                if (!item || String(item.status || '').toLowerCase() !== 'approved') return;
+                const matchCreator = (typeof item.cIdx === 'number') ? (item.cIdx === cIdx) : (cIdx === activeCreatorIdx);
+                if (!matchCreator) return;
+                const planStr = String(item.plan || '').toLowerCase();
+                if (planStr.indexOf('99') !== -1 || planStr.indexOf('gold') !== -1 || planStr.indexOf('vip') !== -1) {
+                  goldFlag = true;
+                  localStorage.setItem('ympc_unlock_c' + cIdx + '_gold_v1', '1');
+                } else {
+                  silverFlag = true;
+                  localStorage.setItem('ympc_unlock_c' + cIdx + '_silver_v1', '1');
+                }
+              });
+            }
+          }
+        } catch (_) {}
+
         if (tier === 'gold') return goldFlag;
         if (tier === 'silver') return silverFlag || goldFlag;
         return false;
@@ -1172,13 +1228,28 @@
 
       function hasAnyCreatorMembership(cIdx) {
         return localStorage.getItem('ympc_unlock_c' + cIdx + '_silver_v1') === '1'
-          || localStorage.getItem('ympc_unlock_c' + cIdx + '_gold_v1') === '1';
+          || localStorage.getItem('ympc_unlock_c' + cIdx + '_gold_v1') === '1'
+          || isCreatorUnlocked(cIdx, 'silver')
+          || isCreatorUnlocked(cIdx, 'gold');
       }
 
       function leaveCreatorMembership(cIdx) {
         try {
           localStorage.removeItem('ympc_unlock_c' + cIdx + '_silver_v1');
           localStorage.removeItem('ympc_unlock_c' + cIdx + '_gold_v1');
+
+          const rawOpUtr = localStorage.getItem(OP_UTR_KEY);
+          if (rawOpUtr) {
+            const arr = JSON.parse(rawOpUtr);
+            if (Array.isArray(arr)) {
+              const filtered = arr.filter(function (item) {
+                if (!item || String(item.status || '').toLowerCase() !== 'approved') return true;
+                const matchCreator = (typeof item.cIdx === 'number') ? (item.cIdx === cIdx) : (cIdx === activeCreatorIdx);
+                return !matchCreator;
+              });
+              localStorage.setItem(OP_UTR_KEY, JSON.stringify(filtered));
+            }
+          }
         } catch (_) {}
       }
 
@@ -1278,43 +1349,6 @@
         }
         return getLocalBlobFromDb(video);
       }
-
-      function attachPreviewLoop(vidEl, cardId) {
-        const oldTimer = previewTimers.get(cardId);
-        if (oldTimer) {
-          clearInterval(oldTimer);
-          previewTimers.delete(cardId);
-        }
-
-        const onTimeUpdate = function () {
-          if (vidEl.currentTime >= 10) {
-            vidEl.currentTime = 0;
-            if (vidEl.paused) {
-              vidEl.play().catch(function () {});
-            }
-          }
-        };
-
-        vidEl.removeEventListener('timeupdate', vidEl._ympcTimeHandler || function () {});
-        vidEl._ympcTimeHandler = onTimeUpdate;
-        vidEl.addEventListener('timeupdate', onTimeUpdate);
-
-        const timer = setInterval(function () {
-          if (!document.body.contains(vidEl)) {
-            clearInterval(timer);
-            previewTimers.delete(cardId);
-            return;
-          }
-          if (vidEl.currentTime >= 10) {
-            vidEl.currentTime = 0;
-          }
-          if (vidEl.paused && vidEl.readyState >= 2) {
-            vidEl.play().catch(function () {});
-          }
-        }, 350);
-
-        previewTimers.set(cardId, timer);
-      }
             function openCreatorPhotoZoom(idx) {
         const prof = profiles[idx] || buildDefaultProfiles()[idx];
         const modal = document.getElementById('photoZoomModal');
@@ -1324,7 +1358,7 @@
         if (!modal || !prof) return;
 
         titleEl.textContent = (prof.name || ('Creator ' + (idx + 1))) + (prof.live ? ' • LIVE' : '');
-        subEl.textContent = (prof.handle || '') + ' • ' + (prof.subs || '');
+        subEl.textContent = (prof.handle || '') + ' • ' + (prof.subs || '') + ' • 1 Month Plan';
 
         if (prof.avatar) {
           bodyEl.innerHTML = '<img src="' + escapeHtml(prof.avatar) + '" alt="' + escapeHtml(prof.name) + '" style="width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid #ffb800;box-shadow:0 8px 28px rgba(0,0,0,0.65);" />';
@@ -1445,26 +1479,25 @@
           ? 'VIP Joined'
           : (silverUnlocked ? 'Silver Active' : 'Join');
 
-        const leaveBtnHtml = isJoined
-          ? '<button type="button" class="ch-btn leave-btn" id="leaveChannelBtn">Leave</button>'
-          : '';
-
         banner.innerHTML = `
           <div class="channel-top-bar">
-            <div class="channel-top-tag">MEMBERSHIP CHANNEL</div>
+            <div class="channel-top-left">
+              <div class="channel-top-tag">MEMBERSHIP CHANNEL</div>
+              <span class="plan-1m-pill">1 Month</span>
+            </div>
             <div class="channel-stats-right">${playCount} Play &bull; ${lockedCount} Locked</div>
           </div>
           <div class="channel-user-row">
             <div class="channel-big-avatar" id="bannerBigAvatar" style="background:${escapeHtml(prof.color || '#222232')};">${avatarHtml}</div>
             <div style="min-width:0;flex:1;">
               <div class="channel-name">${escapeHtml(prof.name)}${liveHtml}</div>
-              <div class="channel-meta">${escapeHtml(prof.handle)} &bull; ${escapeHtml(prof.subs)} &bull; ${TOTAL_SLOTS} videos</div>
+              <div class="channel-meta">${escapeHtml(prof.handle)} &bull; ${escapeHtml(prof.subs)} &bull; 1 Month &bull; ${TOTAL_SLOTS} videos</div>
             </div>
           </div>
           <div class="channel-actions">
             <button type="button" class="ch-btn ${isSub ? 'sub-active' : ''}" id="subChannelBtn">${isSub ? 'Subscribed' : 'Subscribe'}</button>
             <button type="button" class="ch-btn join-btn ${isJoined ? 'join-active' : ''}" id="joinChannelBtn">&#9733; ${joinText}</button>
-            ${leaveBtnHtml}
+            <button type="button" class="ch-btn leave-btn" id="leaveChannelBtn">Leave</button>
             <button type="button" class="ch-btn play-all-btn" id="playFirstBtn">&#9654; Play</button>
           </div>
         `;
@@ -1483,13 +1516,10 @@
           openPlansModal(goldUnlocked ? 'gold' : 'silver');
         });
 
-        const leaveBtn = document.getElementById('leaveChannelBtn');
-        if (leaveBtn) {
-          leaveBtn.addEventListener('click', function () {
-            leaveCreatorMembership(activeCreatorIdx);
-            renderAll();
-          });
-        }
+        document.getElementById('leaveChannelBtn').addEventListener('click', function () {
+          leaveCreatorMembership(activeCreatorIdx);
+          renderAll();
+        });
 
         document.getElementById('playFirstBtn').addEventListener('click', function () {
           const firstFree = videos.find(function (v) {
@@ -1502,9 +1532,6 @@
         const feed = document.getElementById('videoFeed');
         if (!feed) return;
         feed.innerHTML = '';
-
-        previewTimers.forEach(function (t) { clearInterval(t); });
-        previewTimers.clear();
 
         const prof = profiles[activeCreatorIdx] || buildDefaultProfiles()[activeCreatorIdx];
         const list = videos.filter(function (v) {
@@ -1520,7 +1547,6 @@
 
         list.forEach(function (vid) {
           const unlocked = isCreatorUnlocked(activeCreatorIdx, vid.tier);
-          const isLockedPreview = !unlocked;
           const slotNum = (typeof vid.slot === 'number' ? vid.slot : 0) + 1;
 
           const card = document.createElement('article');
@@ -1530,70 +1556,88 @@
           thumbWrap.className = 'thumb-wrap';
           thumbWrap.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
 
-          const vidEl = document.createElement('video');
-          vidEl.className = 'preview-video' + (isLockedPreview ? ' locked-ghola' : '');
-          vidEl.muted = true;
-          vidEl.playsInline = true;
-          vidEl.preload = 'metadata';
-          vidEl.disablePictureInPicture = true;
-          vidEl.setAttribute('controlsList', 'nodownload noplaybackrate');
-          vidEl.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
-          if (vid.thumb) vidEl.poster = vid.thumb;
-
-          const centerBtn = document.createElement('button');
-          centerBtn.type = 'button';
-          centerBtn.className = 'center-play-btn';
-          centerBtn.textContent = unlocked ? '\u25b6' : '\ud83d\udd12';
-
-          const muteBtn = document.createElement('button');
-          muteBtn.type = 'button';
-          muteBtn.className = 'mute-btn';
-          muteBtn.textContent = 'Mute';
-          muteBtn.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            if (!unlocked) {
-              openPlansModal(vid.tier === 'gold' ? 'gold' : 'silver');
-              return;
-            }
-            vidEl.muted = !vidEl.muted;
-            muteBtn.textContent = vidEl.muted ? 'Mute' : 'Sound';
-          });
-
           const durPill = document.createElement('div');
           durPill.className = 'dur-pill';
           durPill.textContent = vid.dur || '--:--';
 
-          vidEl.addEventListener('loadedmetadata', function () {
-            const realFormatted = formatDuration(vidEl.duration);
-            if (realFormatted) {
-              durPill.textContent = realFormatted;
-              vid.dur = realFormatted;
-            }
-          });
-
-          thumbWrap.appendChild(vidEl);
-          thumbWrap.appendChild(centerBtn);
-          thumbWrap.appendChild(muteBtn);
-          thumbWrap.appendChild(durPill);
-
-          if (isLockedPreview) {
-            const lockOv = document.createElement('div');
-            lockOv.className = 'lock-overlay';
+          if (!unlocked) {
+            const lockedBox = document.createElement('div');
+            lockedBox.className = 'locked-card-box';
             const badgeText = vid.tier === 'gold'
-              ? '\ud83d\udd12 \u20b999 VIP Locked (10s Preview)'
-              : '\ud83d\udd12 \u20b945 Silver Locked (10s Preview)';
-            lockOv.innerHTML = '<div class="lock-badge">' + badgeText + '</div>'
+              ? '\ud83d\udd12 \u20b999 VIP Locked (1 Month)'
+              : '\ud83d\udd12 \u20b945 Silver Locked (1 Month)';
+            lockedBox.innerHTML = '<div class="lock-badge">' + badgeText + '</div>'
               + '<div class="lock-sub">Tap to unlock ' + escapeHtml(prof.name) + '</div>';
-            thumbWrap.appendChild(lockOv);
-          }
+            thumbWrap.appendChild(lockedBox);
+            thumbWrap.appendChild(durPill);
 
-          thumbWrap.addEventListener('click', function () {
-            if (unlocked) {
-              openPlayerModal(vid);
-            } else {
+            thumbWrap.addEventListener('click', function () {
               openPlansModal(vid.tier === 'gold' ? 'gold' : 'silver');
-            }
-          });
+            });
+
+            resolveVideoPlayableSrc(vid).then(function (src) {
+              if (!src || !document.body.contains(durPill) || vid.dur) return;
+              const probe = document.createElement('video');
+              probe.preload = 'metadata';
+              probe.src = src;
+              probe.addEventListener('loadedmetadata', function () {
+                const realFormatted = formatDuration(probe.duration);
+                if (realFormatted) {
+                  durPill.textContent = realFormatted;
+                  vid.dur = realFormatted;
+                }
+              });
+            });
+          } else {
+            const vidEl = document.createElement('video');
+            vidEl.className = 'preview-video';
+            vidEl.muted = true;
+            vidEl.playsInline = true;
+            vidEl.preload = 'metadata';
+            vidEl.disablePictureInPicture = true;
+            vidEl.setAttribute('controlsList', 'nodownload noplaybackrate');
+            vidEl.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+            if (vid.thumb) vidEl.poster = vid.thumb;
+
+            const centerBtn = document.createElement('button');
+            centerBtn.type = 'button';
+            centerBtn.className = 'center-play-btn';
+            centerBtn.textContent = '\u25b6';
+
+            const muteBtn = document.createElement('button');
+            muteBtn.type = 'button';
+            muteBtn.className = 'mute-btn';
+            muteBtn.textContent = 'Mute';
+            muteBtn.addEventListener('click', function (ev) {
+              ev.stopPropagation();
+              vidEl.muted = !vidEl.muted;
+              muteBtn.textContent = vidEl.muted ? 'Mute' : 'Sound';
+            });
+
+            vidEl.addEventListener('loadedmetadata', function () {
+              const realFormatted = formatDuration(vidEl.duration);
+              if (realFormatted) {
+                durPill.textContent = realFormatted;
+                vid.dur = realFormatted;
+              }
+            });
+
+            thumbWrap.appendChild(vidEl);
+            thumbWrap.appendChild(centerBtn);
+            thumbWrap.appendChild(muteBtn);
+            thumbWrap.appendChild(durPill);
+
+            thumbWrap.addEventListener('click', function () {
+              openPlayerModal(vid);
+            });
+
+            resolveVideoPlayableSrc(vid).then(function (src) {
+              if (!src || !document.body.contains(vidEl)) return;
+              vidEl.src = src;
+              vidEl.load();
+              vidEl.play().catch(function () {});
+            });
+          }
 
           const body = document.createElement('div');
           body.className = 'card-body';
@@ -1603,7 +1647,7 @@
             : (vid.tier === 'gold' ? 'tier-gold' : 'tier-silver');
           const tierLabel = vid.tier === 'free'
             ? 'Free Play'
-            : (vid.tier === 'gold' ? '\u20b999 VIP' : '\u20b945 Silver');
+            : (vid.tier === 'gold' ? '\u20b999 VIP (1M)' : '\u20b945 Silver (1M)');
 
           body.innerHTML = `
             <h3 class="card-title">${escapeHtml(vid.title)}</h3>
@@ -1625,14 +1669,6 @@
           card.appendChild(thumbWrap);
           card.appendChild(body);
           feed.appendChild(card);
-
-          resolveVideoPlayableSrc(vid).then(function (src) {
-            if (!src || !document.body.contains(vidEl)) return;
-            vidEl.src = src;
-            vidEl.load();
-            vidEl.play().catch(function () {});
-            attachPreviewLoop(vidEl, vid.id);
-          });
         });
       }
 
@@ -1690,7 +1726,7 @@
 
       function refreshPlansModalUi() {
         const prof = profiles[activeCreatorIdx] || buildDefaultProfiles()[activeCreatorIdx];
-        document.getElementById('plansModalTitle').textContent = (prof.name || 'Creator') + ' — Membership';
+        document.getElementById('plansModalTitle').textContent = (prof.name || 'Creator') + ' — 1 Month Membership';
         document.querySelectorAll('.plan-card').forEach(function (card) {
           card.classList.toggle('selected', card.getAttribute('data-plan') === selectedPlan);
         });
@@ -1699,7 +1735,7 @@
         document.getElementById('upiDisplayText').textContent = 'UPI: ' + upi;
 
         const customQr = selectedPlan === 'gold' ? payCfg.qrGold : payCfg.qrSilver;
-        const amtLabel = selectedPlan === 'gold' ? '\u20b999 VIP' : '\u20b945 Silver';
+        const amtLabel = selectedPlan === 'gold' ? '\u20b999 VIP (1M)' : '\u20b945 Silver (1M)';
         document.getElementById('qrPreviewImg').src = customQr || buildDefaultQrSvg(amtLabel, upi);
         document.getElementById('planStatusMsg').textContent = '';
       }
@@ -1791,6 +1827,7 @@
           if (!Array.isArray(opList)) opList = [];
           opList.unshift({
             id: newReq.id,
+            cIdx: activeCreatorIdx,
             utr: isUrl ? newReq.id : rawProof,
             plan: planLabel,
             userUrl: isUrl ? rawProof : '',
@@ -1809,6 +1846,11 @@
           loadState();
           renderAll();
         }
+      });
+
+      window.addEventListener('focus', function () {
+        loadState();
+        renderAll();
       });
 
       loadState();
