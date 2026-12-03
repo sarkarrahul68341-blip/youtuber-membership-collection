@@ -56,7 +56,7 @@
         <div id="videoGrid" class="video-grid"></div>
       </section>
         </main>
-            <!-- Plans & UPI Payment Modal -->
+        <!-- Plans & UPI Payment Modal -->
     <div id="payModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
       <div class="modal-card pay-card">
         <div class="modal-head">
@@ -174,8 +174,8 @@
         </div>
         <div id="opStatusMsg" class="status-text"></div>
       </div>
-  </div>
-      <!-- Profile Avatar Zoom Modal -->
+    </div>
+        <!-- Profile Avatar Zoom Modal -->
     <div id="profileZoomModal" class="modal" role="dialog" aria-modal="true">
       <div class="modal-card zoom-card">
         <div class="modal-head">
@@ -363,7 +363,9 @@
         height: 100%;
         object-fit: cover;
       }
-            .page-shell {
+    </style>
+        <style>
+      .page-shell {
         max-width: 960px;
         margin: 0 auto;
         padding: 12px 14px 44px;
@@ -679,8 +681,10 @@
         margin-top: 8px;
         font-size: 0.78rem;
         color: var(--muted);
-          }
-            .video-grid {
+      }
+        </style>
+            <style>
+      .video-grid {
         display: flex;
         flex-direction: column;
         gap: 14px;
@@ -1098,8 +1102,8 @@
         font-weight: 800;
         color: #fff;
       }
-    </style>
-        <script>
+            </style>
+                <script>
       const CREATOR_COUNT = 20;
       const SLOTS_PER_CREATOR = 30;
       const DEFAULT_UPI_ID = 'creatorhub@upi';
@@ -1118,8 +1122,8 @@
 
       const DEFAULT_CREATOR_PRESETS = {
         1: { name: 'Puja bhabhi', handle: '@pujabhabhi1', subs: '35.0K subscribers', isLive: false },
-        2: { name: 'Mahi Singh🔥', handle: '@mahisingh2', subs: '28.4K subscribers', isLive: false },
-        3: { name: 'Durga Amisha🥵', handle: '@durgaamisha3', subs: '41.2K subscribers', isLive: false },
+        2: { name: 'Mahi Singh\uD83D\uDD25', handle: '@mahisingh2', subs: '28.4K subscribers', isLive: false },
+        3: { name: 'Durga Amisha\uD83E\uDD75', handle: '@durgaamisha3', subs: '41.2K subscribers', isLive: false },
         4: { name: 'Creator 4', handle: '@creator4', subs: '19.0K subscribers', isLive: true },
         5: { name: 'Mampi', handle: '@mampi5', subs: '22.5K subscribers', isLive: false }
       };
@@ -1216,7 +1220,9 @@
         const savedUtrs = getStorageData(OP_UTR_KEY, []);
         state.utrs = Array.isArray(savedUtrs) ? savedUtrs : [];
       }
-                function openMediaDB() {
+                </script>
+                    <script>
+      function openMediaDB() {
         return new Promise(function (resolve, reject) {
           if (!('indexedDB' in window)) {
             resolve(null);
@@ -1332,7 +1338,7 @@
 
       function getDefaultSlotTier(slotNum) {
         if (slotNum <= 3) return 'free';
-        // Slots 4 to 30 (27 boxes): mix of ₹45 Silver (14 boxes) & ₹99 VIP Gold (13 boxes)
+        // Slots 4 to 30 (27 boxes): mix of ₹45 Silver & ₹99 VIP Gold
         return slotNum % 2 === 0 ? 'silver' : 'gold';
       }
 
@@ -1352,10 +1358,10 @@
         const tier = normalizeTier((custom && custom.tier) || getDefaultSlotTier(sNum));
         const defaultTitle =
           sNum <= 3
-            ? 'Creator ' + cId + ' — Play ' + sNum
+            ? 'Creator ' + cId + ' \u2014 Play ' + sNum
             : tier === 'silver'
-              ? 'Creator ' + cId + ' — Member Episode ' + sNum
-              : 'Creator ' + cId + ' — Slot ' + sNum;
+              ? 'Creator ' + cId + ' \u2014 Member Episode ' + sNum
+              : 'Creator ' + cId + ' \u2014 Slot ' + sNum;
 
         const title = (custom && custom.title) || defaultTitle;
         const duration = (custom && custom.duration) || getDefaultSlotDuration(sNum);
@@ -1370,8 +1376,10 @@
           duration: duration,
           videoUrl: videoUrl
         };
-            }
-                function fillAvatarElement(container, info, fallbackText) {
+      }
+                    </script>
+                        <script>
+      function fillAvatarElement(container, info, fallbackText) {
         container.innerHTML = '';
         container.style.backgroundColor = info.color;
 
@@ -1514,14 +1522,13 @@
 
         const statsEl = document.createElement('div');
         statsEl.className = 'channel-stats';
-        statsEl.textContent =
+        statsEl.innerHTML =
           info.handle +
           ' &bull; ' +
           info.subs +
           ' &bull; 1 Month &bull; ' +
           SLOTS_PER_CREATOR +
           ' videos';
-        statsEl.innerHTML = statsEl.textContent;
 
         textCol.appendChild(nameEl);
         textCol.appendChild(statsEl);
@@ -1753,8 +1760,10 @@
 
           attachSlotCardMedia(slot, vid);
         });
-        }
-                async function resolveSlotSourceUrl(slot) {
+      }
+                        </script>
+                            <script>
+      async function resolveSlotSourceUrl(slot) {
         const blob = await findLocalVideoBlob(slot.key);
         if (blob) {
           const url = URL.createObjectURL(blob);
@@ -2286,4 +2295,4 @@
         if (submitUtrBtn) submitUtrBtn.addEventListener('click', handleUtrSubmit);
 
         const closePayBtn = document.getElementById('closePayModalBtn');
-        if (closePayBtn) closePayBtn.addEven
+        if (closePayBtn) closeP
