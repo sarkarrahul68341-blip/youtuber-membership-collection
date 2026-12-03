@@ -33,7 +33,6 @@
         <div class="panel-head">
           <div class="panel-title-wrap">
             <div class="panel-title">Update profile</div>
-            <div class="panel-sub-tag">Daily latest update new</div>
           </div>
           <button type="button" id="plansBadgeBtn" class="plans-tag">Plans &#8377;45 / &#8377;99</button>
         </div>
@@ -147,8 +146,8 @@
       <div class="footer-support-line">
         Help &amp; Support: <a href="mailto:Debobhai256@gmail.com">Debobhai256@gmail.com</a>
       </div>
-            </footer>
-                <style>
+  </footer>
+      <style>
       :root {
         --bg: #0f1117;
         --panel: #171a23;
@@ -337,8 +336,8 @@
         height: 100%;
         object-fit: cover;
       }
-        </style>
-            <style>
+          </style>
+              <style>
       .page-shell {
         max-width: 1120px;
         margin: 0 auto;
@@ -374,12 +373,6 @@
         font-size: 0.94rem;
         font-weight: 800;
         color: var(--text);
-      }
-
-      .panel-sub-tag {
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: var(--cyan);
       }
 
       .plans-tag {
@@ -597,8 +590,8 @@
         color: var(--cyan);
         text-decoration: none;
       }
-            </style>
-                <style>
+        </style>
+            <style>
       .video-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -765,7 +758,7 @@
         display: none;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
+        gap: 8px;
         padding: 7px 10px;
         background: #12151e;
         border-bottom: 1px solid var(--border);
@@ -775,62 +768,57 @@
         display: flex;
       }
 
-      .yt-controls-group {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .player-ctrl-chip {
-        background: #1d2230;
-        color: var(--text);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 999px;
-        padding: 5px 9px;
-        font-size: 0.68rem;
+      .yt-status-line {
+        font-size: 0.7rem;
         font-weight: 700;
-        cursor: pointer;
+        color: var(--muted);
         white-space: nowrap;
-        transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
-      .player-ctrl-chip:hover {
-        background: #272d3f;
-      }
-
-      .player-ctrl-chip.is-open {
-        border-color: var(--red);
+      .yt-dots-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #1d2230;
         color: #fff;
-        background: rgba(255, 46, 76, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 1.05rem;
+        font-weight: 800;
+        line-height: 1;
+        cursor: pointer;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
-      .slot-card.vip-yt-mode .player-ctrl-chip {
-        border-color: rgba(250, 204, 21, 0.35);
+      .yt-dots-btn.is-open {
+        border-color: var(--red);
+        background: rgba(255, 46, 76, 0.2);
       }
 
-      .slot-card.vip-yt-mode .player-ctrl-chip.is-open {
-        border-color: var(--gold);
-        background: rgba(250, 204, 21, 0.18);
+      .slot-card.vip-yt-mode .yt-dots-btn {
+        border-color: rgba(250, 204, 21, 0.4);
         color: var(--gold);
       }
 
       .yt-menu-popover {
         position: absolute;
-        left: 10px;
         right: 10px;
         bottom: calc(100% + 6px);
-        z-index: 20;
+        width: 215px;
+        z-index: 25;
         display: none;
         flex-direction: column;
         gap: 4px;
-        background: rgba(20, 23, 33, 0.98);
-        backdrop-filter: blur(10px);
+        background: rgba(18, 21, 30, 0.98);
+        backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 12px;
         padding: 8px;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
       }
 
       .yt-menu-popover.open {
@@ -841,9 +829,8 @@
         font-size: 0.68rem;
         font-weight: 800;
         color: var(--muted);
-        padding: 2px 6px 4px;
+        padding: 3px 8px 5px;
         border-bottom: 1px solid var(--border);
-        letter-spacing: 0.03em;
       }
 
       .yt-menu-option {
@@ -855,24 +842,19 @@
         color: var(--text);
         border: none;
         border-radius: 8px;
-        padding: 6px 8px;
+        padding: 7px 8px;
         font-size: 0.74rem;
         font-weight: 700;
         cursor: pointer;
         text-align: left;
       }
 
-      .yt-menu-option:hover {
-        background: rgba(255, 255, 255, 0.07);
-      }
-
+      .yt-menu-option:hover,
       .yt-menu-option.active {
-        background: rgba(255, 46, 76, 0.18);
-        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
       }
 
       .slot-card.vip-yt-mode .yt-menu-option.active {
-        background: rgba(250, 204, 21, 0.16);
         color: var(--gold);
       }
 
@@ -1173,8 +1155,8 @@
         font-weight: 800;
         color: #fff;
       }
-                </style>
-                    <script>
+            </style>
+                <script>
       const CREATOR_COUNT = 20;
       const SLOTS_PER_CREATOR = 30;
       const OPERATOR_PASSCODE = '524678';
@@ -1320,8 +1302,8 @@
           }
         });
       }
-                    </script>
-                        <script>
+                </script>
+                    <script>
       function getCreatorInfo(creatorId) {
         const id = Math.max(1, Math.min(CREATOR_COUNT, Number(creatorId) || 1));
         const custom =
@@ -1629,14 +1611,9 @@
         banner.appendChild(profileRow);
         banner.appendChild(btnRow);
       }
-                        </script>
-                            <script>
+                    </script>
+                        <script>
       const ZOOM_MODES = ['fit', 'fill', 'wide'];
-      const ZOOM_LABELS = {
-        fit: 'Fit (16:9)',
-        fill: 'Fill Screen',
-        wide: 'Zoom 1.3x'
-      };
       const SPEED_MODES = [0.5, 0.75, 1, 1.25, 1.5, 2];
       const QUALITY_MODES = ['Auto', '1080p HD', '720p', '480p'];
 
@@ -1645,9 +1622,8 @@
           if (exceptCard && c === exceptCard) return;
           const pop = c.querySelector('.yt-menu-popover');
           if (pop) pop.classList.remove('open');
-          c.querySelectorAll('.player-ctrl-chip').forEach(function (chip) {
-            chip.classList.remove('is-open');
-          });
+          const dBtn = c.querySelector('.yt-dots-btn');
+          if (dBtn) dBtn.classList.remove('is-open');
         });
       }
 
@@ -1678,104 +1654,102 @@
         vid.playbackRate = speed;
 
         if (card) {
-          const isVip = slot.tier === 'gold';
-          card.classList.toggle('vip-yt-mode', isVip);
-          const zBtn = card.querySelector('[data-ctrl="zoom"]');
-          const sBtn = card.querySelector('[data-ctrl="speed"]');
-          const qBtn = card.querySelector('[data-ctrl="quality"]');
-          if (zBtn) zBtn.textContent = 'Zoom: ' + zoomMode.toUpperCase();
-          if (sBtn) sBtn.textContent = 'Speed: ' + speed + 'x';
-          if (qBtn) qBtn.textContent = 'Quality: ' + quality;
+          card.classList.toggle('vip-yt-mode', slot.tier === 'gold');
+          const statusLine = card.querySelector('.yt-status-line');
+          if (statusLine) {
+            statusLine.textContent =
+              quality + ' \u2022 ' + zoomMode.toUpperCase() + ' \u2022 ' + speed + 'x';
+          }
         }
       }
 
-      function openYtOptionMenu(card, slot, vid, menuType, anchorBtn) {
-        if (!card) return;
+      function renderYtDotsMenu(card, slot, vid, view) {
         const pop = card.querySelector('.yt-menu-popover');
         if (!pop) return;
+        pop.innerHTML = '';
 
-        const alreadyOpen =
-          pop.classList.contains('open') &&
-          pop.getAttribute('data-menu-type') === menuType;
+        const header = document.createElement('div');
+        header.className = 'yt-menu-title';
 
-        closeAllPlayerPopovers(card);
-        if (alreadyOpen) {
-          pop.classList.remove('open');
+        if (!view || view === 'main') {
+          header.textContent =
+            slot.tier === 'gold' ? 'VIP Player Settings' : 'Player Settings';
+          pop.appendChild(header);
+
+          const rows = [
+            { key: 'quality', label: 'Quality', val: slot._quality || 'Auto' },
+            { key: 'zoom', label: 'Zoom', val: (slot._zoomMode || 'fit').toUpperCase() },
+            { key: 'speed', label: 'Playback speed', val: (slot._speed || 1) + 'x' }
+          ];
+
+          rows.forEach(function (r) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'yt-menu-option';
+            btn.innerHTML =
+              '<span>' + r.label + '</span><span>' + r.val + ' &#8250;</span>';
+            btn.addEventListener('click', function (ev) {
+              ev.stopPropagation();
+              renderYtDotsMenu(card, slot, vid, r.key);
+            });
+            pop.appendChild(btn);
+          });
           return;
         }
 
-        pop.setAttribute('data-menu-type', menuType);
-        pop.innerHTML = '';
+        const backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.className = 'yt-menu-option';
+        backBtn.innerHTML = '<span>&#8249; Back</span><span></span>';
+        backBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          renderYtDotsMenu(card, slot, vid, 'main');
+        });
+        pop.appendChild(backBtn);
 
-        const titleEl = document.createElement('div');
-        titleEl.className = 'yt-menu-title';
-
-        let items = [];
+        let options = [];
         let currentVal = '';
-
-        if (menuType === 'quality') {
-          titleEl.textContent =
-            slot.tier === 'gold'
-              ? 'VIP YouTube Player • Video Quality'
-              : 'Video Quality';
+        if (view === 'quality') {
           currentVal = slot._quality || 'Auto';
-          items = QUALITY_MODES.map(function (q) {
+          options = QUALITY_MODES.map(function (q) {
             return { value: q, label: q };
           });
-        } else if (menuType === 'zoom') {
-          titleEl.textContent =
-            slot.tier === 'gold' ? 'VIP YouTube Player • Zoom Size' : 'Zoom Size';
+        } else if (view === 'zoom') {
           currentVal = slot._zoomMode || 'fit';
-          items = ZOOM_MODES.map(function (z) {
-            return { value: z, label: ZOOM_LABELS[z] || z.toUpperCase() };
-          });
-        } else if (menuType === 'speed') {
-          titleEl.textContent =
-            slot.tier === 'gold'
-              ? 'VIP YouTube Player • Playback Speed'
-              : 'Playback Speed';
+          options = [
+            { value: 'fit', label: 'Fit (16:9)' },
+            { value: 'fill', label: 'Fill Screen' },
+            { value: 'wide', label: 'Zoom 1.3x' }
+          ];
+        } else if (view === 'speed') {
           currentVal = slot._speed || 1;
-          items = SPEED_MODES.map(function (sp) {
-            return {
-              value: sp,
-              label: sp === 1 ? '1x (Normal)' : sp + 'x'
-            };
+          options = SPEED_MODES.map(function (sp) {
+            return { value: sp, label: sp === 1 ? 'Normal (1x)' : sp + 'x' };
           });
         }
 
-        pop.appendChild(titleEl);
-
-        items.forEach(function (item) {
+        options.forEach(function (opt) {
           const optBtn = document.createElement('button');
           optBtn.type = 'button';
-          const isSelected = String(item.value) === String(currentVal);
-          optBtn.className = 'yt-menu-option' + (isSelected ? ' active' : '');
+          const active = String(opt.value) === String(currentVal);
+          optBtn.className = 'yt-menu-option' + (active ? ' active' : '');
           optBtn.innerHTML =
             '<span>' +
-            item.label +
+            opt.label +
             '</span><span>' +
-            (isSelected ? '&#10003;' : '') +
+            (active ? '&#10003;' : '') +
             '</span>';
-
           optBtn.addEventListener('click', function (ev) {
             ev.stopPropagation();
-            if (menuType === 'quality') {
-              slot._quality = item.value;
-            } else if (menuType === 'zoom') {
-              slot._zoomMode = item.value;
-            } else if (menuType === 'speed') {
-              slot._speed = Number(item.value);
-            }
-            applyVideoPlayerSettings(vid, card, slot);
-            pop.classList.remove('open');
-            if (anchorBtn) anchorBtn.classList.remove('is-open');
-          });
+            if (view === 'quality') slot._quality = opt.value;
+            else if (view === 'zoom') slot._zoomMode = opt.value;
+            else if (view === 'speed') slot._speed = Number(opt.value);
 
+            applyVideoPlayerSettings(vid, card, slot);
+            closeAllPlayerPopovers(null);
+          });
           pop.appendChild(optBtn);
         });
-
-        if (anchorBtn) anchorBtn.classList.add('is-open');
-        pop.classList.add('open');
       }
 
       function renderVideoGrid() {
@@ -1895,45 +1869,32 @@
           const popoverMenu = document.createElement('div');
           popoverMenu.className = 'yt-menu-popover';
 
-          const controlsGroup = document.createElement('div');
-          controlsGroup.className = 'yt-controls-group';
+          const statusLine = document.createElement('div');
+          statusLine.className = 'yt-status-line';
+          statusLine.textContent = 'Auto \u2022 FIT \u2022 1x';
 
-          const qualityBtn = document.createElement('button');
-          qualityBtn.type = 'button';
-          qualityBtn.className = 'player-ctrl-chip';
-          qualityBtn.setAttribute('data-ctrl', 'quality');
-          qualityBtn.textContent = 'Quality: ' + slot._quality;
-          qualityBtn.addEventListener('click', function (ev) {
+          const dotsBtn = document.createElement('button');
+          dotsBtn.type = 'button';
+          dotsBtn.className = 'yt-dots-btn';
+          dotsBtn.setAttribute('aria-label', 'Player options');
+          dotsBtn.innerHTML = '&#8942;';
+          dotsBtn.addEventListener('click', function (ev) {
             ev.stopPropagation();
-            openYtOptionMenu(card, slot, vid, 'quality', qualityBtn);
+            const isOpen = popoverMenu.classList.contains('open');
+            closeAllPlayerPopovers(card);
+            if (!isOpen) {
+              renderYtDotsMenu(card, slot, vid, 'main');
+              popoverMenu.classList.add('open');
+              dotsBtn.classList.add('is-open');
+            } else {
+              popoverMenu.classList.remove('open');
+              dotsBtn.classList.remove('is-open');
+            }
           });
-
-          const zoomBtn = document.createElement('button');
-          zoomBtn.type = 'button';
-          zoomBtn.className = 'player-ctrl-chip';
-          zoomBtn.setAttribute('data-ctrl', 'zoom');
-          zoomBtn.textContent = 'Zoom: ' + slot._zoomMode.toUpperCase();
-          zoomBtn.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            openYtOptionMenu(card, slot, vid, 'zoom', zoomBtn);
-          });
-
-          const speedBtn = document.createElement('button');
-          speedBtn.type = 'button';
-          speedBtn.className = 'player-ctrl-chip';
-          speedBtn.setAttribute('data-ctrl', 'speed');
-          speedBtn.textContent = 'Speed: ' + slot._speed + 'x';
-          speedBtn.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            openYtOptionMenu(card, slot, vid, 'speed', speedBtn);
-          });
-
-          controlsGroup.appendChild(qualityBtn);
-          controlsGroup.appendChild(zoomBtn);
-          controlsGroup.appendChild(speedBtn);
 
           playerBar.appendChild(popoverMenu);
-          playerBar.appendChild(controlsGroup);
+          playerBar.appendChild(statusLine);
+          playerBar.appendChild(dotsBtn);
 
           const body = document.createElement('div');
           body.className = 'slot-body';
@@ -2012,8 +1973,8 @@
         const modal = document.getElementById('operatorAuthModal');
         if (modal) modal.classList.remove('open');
       }
-                            </script>
-                                 <script>
+            </script>
+                <script>
       function clearPreviewTimer() {
         if (state.previewTimer) {
           clearTimeout(state.previewTimer);
