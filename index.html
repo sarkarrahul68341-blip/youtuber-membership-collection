@@ -17,6 +17,7 @@
       --accent: #ff2e54;
       --gold: #ffb800;
       --gold-soft: #ffd15c;
+      --live: #10b981;
     }
 
     * { box-sizing: border-box; }
@@ -121,17 +122,36 @@
     }
 
     .op-btn {
-      background: var(--surface-2);
-      color: #ffd15c;
-      border: 1px solid rgba(255, 184, 0, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(16, 185, 129, 0.22));
+      color: #e0f2fe;
+      border: 1px solid rgba(96, 165, 250, 0.5);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 11px;
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
+    .op-logo-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+  <style>
     .container {
       max-width: 920px;
       margin: 0 auto;
@@ -240,6 +260,12 @@
       min-width: 0;
     }
 
+    .avatar-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+    }
+
     .grid-avatar {
       width: 52px;
       height: 52px;
@@ -267,6 +293,20 @@
       object-position: center top;
     }
 
+    .live-pill {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--live);
+      color: #042014;
+      font-size: 8px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
     .grid-label {
       font-size: 11px;
       font-weight: 700;
@@ -282,7 +322,8 @@
       color: var(--gold-soft);
       font-weight: 900;
     }
-        .channel-banner {
+
+    .channel-banner {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -347,6 +388,20 @@
       font-size: 18px;
       font-weight: 900;
       color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .channel-live-badge {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 900;
     }
 
     .channel-meta {
@@ -402,7 +457,8 @@
       color: #fff;
       border-color: var(--accent);
     }
-
+      </style>
+        <style>
     .video-feed {
       display: grid;
       grid-template-columns: 1fr;
@@ -594,8 +650,10 @@
     .action-unlock {
       background: var(--gold);
       color: #09090d;
-      }
-        .modal-backdrop {
+    }
+        </style>
+          <style>
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
@@ -756,7 +814,6 @@
       font-weight: 700;
     }
   </style>
-</head>
 <body>
   <header class="topbar">
     <div class="top-main">
@@ -767,7 +824,10 @@
           <div class="brand-sub">1080p &bull; 20 Profiles &bull; 30 Slots/Creator &bull; &#8377;45 / &#8377;99</div>
         </div>
       </div>
-      <a href="./operator.html" class="op-btn">Operator</a>
+      <a href="./operator.html" class="op-btn" title="Open Creator Operator Panel">
+        <span class="op-logo-badge">&#9889;</span>
+        <span>Operator</span>
+      </a>
     </div>
     <div class="filter-bar">
       <button type="button" class="f-pill active" data-filter="all">All</button>
@@ -859,13 +919,21 @@
       <div id="photoZoomSub" style="font-size:12px;color:#a1a1aa;margin-top:8px;"></div>
     </div>
   </div>
-          <script>
+    <script>
     (function () {
       const TOTAL_PROFILES = 20;
       const TOTAL_SLOTS = 30;
       const DEFAULT_UPI = 'puja6489@ptyes';
-      const DB_NAME = 'ympc_media_db_v1';
-      const STORE_NAMES = ['videos_store', 'videos'];
+
+      const OP_DB_NAME = 'CreatorVideoOperatorDB_v1';
+      const OP_STORE_NAME = 'video_slots';
+      const OP_META_PREFIX = 'creator_operator_meta_';
+      const OP_PROFILE_PREFIX = 'creator_profile_info_';
+      const OP_QR_KEY = 'creator_package_qr_codes_v1';
+      const OP_UTR_KEY = 'creator_utr_requests_v1';
+
+      const LEGACY_DB_NAME = 'ympc_media_db_v1';
+      const LEGACY_STORE_NAMES = ['videos_store', 'videos'];
       const REQ_STORAGE_KEY = 'ympc_payment_requests_v1';
 
       const AVATAR_PALETTE = [
@@ -920,7 +988,8 @@
             handle: '@' + name.toLowerCase().replace(/[^a-z0-9]/g, '') + (i + 1),
             subs: (35 + ((i * 7) % 60)) + '.' + ((i * 3) % 9) + 'K subscribers',
             color: AVATAR_PALETTE[i % AVATAR_PALETTE.length],
-            avatar: ''
+            avatar: '',
+            live: false
           };
         });
       }
@@ -934,6 +1003,7 @@
             list.push({
               id: id,
               dbKey: id,
+              opBlobKey: 'p' + (c + 1) + '_s' + (s + 1),
               cIdx: c,
               slot: s,
               title: 'Creator ' + (c + 1) + ' — ' + (isPlay ? ('Play ' + (s + 1)) : ('Member Episode ' + (s + 1))),
@@ -968,12 +1038,36 @@
                   handle: '@' + nm.toLowerCase().replace(/[^a-z0-9]/g, '') + (i + 1),
                   subs: def.subs,
                   color: def.color,
-                  avatar: typeof it.avatar === 'string' ? it.avatar : ''
+                  avatar: typeof it.avatar === 'string' ? it.avatar : '',
+                  live: Boolean(it.live)
                 };
               });
             }
           }
         } catch (_) {}
+
+        for (let p = 1; p <= TOTAL_PROFILES; p++) {
+          try {
+            const rawOpProf = localStorage.getItem(OP_PROFILE_PREFIX + p);
+            if (rawOpProf) {
+              const opProf = JSON.parse(rawOpProf);
+              const def = profiles[p - 1];
+              const cleanName = (opProf && typeof opProf.name === 'string' && opProf.name.trim())
+                ? opProf.name.trim()
+                : def.name;
+              profiles[p - 1] = {
+                name: cleanName,
+                handle: '@' + cleanName.toLowerCase().replace(/[^a-z0-9]/g, '') + p,
+                subs: def.subs,
+                color: def.color,
+                avatar: (opProf && typeof opProf.photo === 'string' && opProf.photo)
+                  ? opProf.photo
+                  : ((opProf && opProf.photo === '') ? '' : def.avatar),
+                live: Boolean(opProf && opProf.live)
+              };
+            }
+          } catch (_) {}
+        }
 
         try {
           const rawV = localStorage.getItem('ympc_v6') || localStorage.getItem('ympc_videos_v1');
@@ -999,6 +1093,7 @@
                 videos[pos] = Object.assign({}, def, sv, {
                   id: id,
                   dbKey: sv.dbKey || id,
+                  opBlobKey: 'p' + (cIdx + 1) + '_s' + (slot + 1),
                   cIdx: cIdx,
                   slot: slot,
                   dur: typeof sv.dur === 'string' ? sv.dur : '',
@@ -1009,19 +1104,64 @@
           }
         } catch (_) {}
 
+        for (let p = 1; p <= TOTAL_PROFILES; p++) {
+          try {
+            const rawMeta = localStorage.getItem(OP_META_PREFIX + p);
+            if (rawMeta) {
+              const metaArr = JSON.parse(rawMeta);
+              if (Array.isArray(metaArr)) {
+                metaArr.forEach(function (slotObj) {
+                  if (!slotObj || typeof slotObj !== 'object') return;
+                  const sIdx = (Number(slotObj.slot) || 1) - 1;
+                  if (sIdx < 0 || sIdx >= TOTAL_SLOTS) return;
+                  const pos = (p - 1) * TOTAL_SLOTS + sIdx;
+                  const def = videos[pos];
+                  if (!slotObj.type) {
+                    videos[pos] = Object.assign({}, def, {
+                      title: 'Creator ' + p + ' — ' + (sIdx < 3 ? ('Play ' + (sIdx + 1)) : ('Member Episode ' + (sIdx + 1))),
+                      url: '',
+                      isLocal: false
+                    });
+                  } else if (slotObj.type === 'local') {
+                    videos[pos] = Object.assign({}, def, {
+                      title: slotObj.title || def.title,
+                      url: 'local://indexeddb',
+                      isLocal: true
+                    });
+                  } else if (slotObj.type === 'link') {
+                    videos[pos] = Object.assign({}, def, {
+                      title: slotObj.title || def.title,
+                      url: slotObj.url || '',
+                      isLocal: false
+                    });
+                  }
+                });
+              }
+            }
+          } catch (_) {}
+        }
+
         try {
           const su = (localStorage.getItem('ympc_u4') || '').trim();
           payCfg.upiId = (!su || su === 'creator@upi') ? DEFAULT_UPI : su;
           payCfg.qrSilver = localStorage.getItem('ympc_qr45_img_v1') || '';
           payCfg.qrGold = localStorage.getItem('ympc_qr99_img_v1') || '';
+
+          const rawOpQr = localStorage.getItem(OP_QR_KEY);
+          if (rawOpQr) {
+            const parsedQr = JSON.parse(rawOpQr);
+            if (parsedQr && typeof parsedQr === 'object') {
+              if (parsedQr.qr45) payCfg.qrSilver = parsedQr.qr45;
+              if (parsedQr.qr99) payCfg.qrGold = parsedQr.qr99;
+            }
+          }
         } catch (_) {}
 
         try {
           subscribedMap = JSON.parse(localStorage.getItem('ympc_subs_v1') || '{}') || {};
         } catch (_) {}
       }
-
-      function isCreatorUnlocked(cIdx, tier) {
+            function isCreatorUnlocked(cIdx, tier) {
         if (tier === 'free') return true;
         const silverFlag = localStorage.getItem('ympc_unlock_c' + cIdx + '_silver_v1') === '1';
         const goldFlag = localStorage.getItem('ympc_unlock_c' + cIdx + '_gold_v1') === '1';
@@ -1042,13 +1182,13 @@
         } catch (_) {}
       }
 
-      function openMediaDb() {
+      function openDbByName(dbName, storeNames) {
         return new Promise(function (resolve, reject) {
           if (!window.indexedDB) return reject(new Error('IndexedDB not supported'));
-          const req = indexedDB.open(DB_NAME, 1);
+          const req = indexedDB.open(dbName, 1);
           req.onupgradeneeded = function (ev) {
             const db = ev.target.result;
-            STORE_NAMES.forEach(function (stName) {
+            storeNames.forEach(function (stName) {
               if (!db.objectStoreNames.contains(stName)) {
                 db.createObjectStore(stName, { keyPath: 'id' });
               }
@@ -1059,53 +1199,71 @@
         });
       }
 
+      function readBlobFromDbStore(db, stName, keys) {
+        return new Promise(function (resolve) {
+          try {
+            if (!db.objectStoreNames.contains(stName)) return resolve(null);
+            const tx = db.transaction(stName, 'readonly');
+            const store = tx.objectStore(stName);
+            let i = 0;
+            function nextKey() {
+              if (i >= keys.length) return resolve(null);
+              const k = keys[i++];
+              const req = store.get(k);
+              req.onsuccess = function () {
+                const res = req.result;
+                const b = res && (res.blob || res.file);
+                if (b instanceof Blob) resolve(b);
+                else nextKey();
+              };
+              req.onerror = nextKey;
+            }
+            nextKey();
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
       async function getLocalBlobFromDb(video) {
         if (!video) return '';
-        const candidateKeys = [
+        const opKeys = [
+          video.opBlobKey,
+          'p' + ((video.cIdx || 0) + 1) + '_s' + ((video.slot || 0) + 1)
+        ].filter(Boolean);
+
+        const legacyKeys = [
           video.dbKey,
           video.id,
           'c' + ((video.cIdx || 0) + 1) + '-v' + ((video.slot || 0) + 1),
           'c' + ((video.cIdx || 0) + 1) + '-s' + ((video.slot || 0) + 1)
         ].filter(Boolean);
 
-        const cacheKey = candidateKeys.join('|');
+        const cacheKey = opKeys.join('|') + '||' + legacyKeys.join('|');
         if (blobUrlCache.has(cacheKey)) return blobUrlCache.get(cacheKey);
 
         try {
-          const db = await openMediaDb();
-          const storeNames = STORE_NAMES.filter(function (n) { return db.objectStoreNames.contains(n); });
-          for (let s = 0; s < storeNames.length; s++) {
-            const stName = storeNames[s];
-            const foundBlob = await new Promise(function (resolve) {
-              try {
-                const tx = db.transaction(stName, 'readonly');
-                const store = tx.objectStore(stName);
-                let i = 0;
-                function nextKey() {
-                  if (i >= candidateKeys.length) return resolve(null);
-                  const k = candidateKeys[i++];
-                  const req = store.get(k);
-                  req.onsuccess = function () {
-                    const res = req.result;
-                    const b = res && (res.blob || res.file);
-                    if (b instanceof Blob) resolve(b);
-                    else nextKey();
-                  };
-                  req.onerror = nextKey;
-                }
-                nextKey();
-              } catch (_) {
-                resolve(null);
-              }
-            });
+          const opDb = await openDbByName(OP_DB_NAME, [OP_STORE_NAME]);
+          const opBlob = await readBlobFromDbStore(opDb, OP_STORE_NAME, opKeys);
+          if (opBlob instanceof Blob) {
+            const url = URL.createObjectURL(opBlob);
+            blobUrlCache.set(cacheKey, url);
+            return url;
+          }
+        } catch (_) {}
 
-            if (foundBlob instanceof Blob) {
-              const url = URL.createObjectURL(foundBlob);
+        try {
+          const legDb = await openDbByName(LEGACY_DB_NAME, LEGACY_STORE_NAMES);
+          for (let s = 0; s < LEGACY_STORE_NAMES.length; s++) {
+            const legBlob = await readBlobFromDbStore(legDb, LEGACY_STORE_NAMES[s], legacyKeys);
+            if (legBlob instanceof Blob) {
+              const url = URL.createObjectURL(legBlob);
               blobUrlCache.set(cacheKey, url);
               return url;
             }
           }
         } catch (_) {}
+
         return '';
       }
 
@@ -1157,7 +1315,7 @@
 
         previewTimers.set(cardId, timer);
       }
-                  function openCreatorPhotoZoom(idx) {
+            function openCreatorPhotoZoom(idx) {
         const prof = profiles[idx] || buildDefaultProfiles()[idx];
         const modal = document.getElementById('photoZoomModal');
         const titleEl = document.getElementById('photoZoomTitle');
@@ -1165,7 +1323,7 @@
         const subEl = document.getElementById('photoZoomSub');
         if (!modal || !prof) return;
 
-        titleEl.textContent = prof.name || ('Creator ' + (idx + 1));
+        titleEl.textContent = (prof.name || ('Creator ' + (idx + 1))) + (prof.live ? ' • LIVE' : '');
         subEl.textContent = (prof.handle || '') + ' • ' + (prof.subs || '');
 
         if (prof.avatar) {
@@ -1205,7 +1363,7 @@
           }
 
           const lbl = document.createElement('span');
-          lbl.textContent = prof.name || ('Creator ' + (idx + 1));
+          lbl.textContent = (prof.name || ('Creator ' + (idx + 1))) + (prof.live ? ' • LIVE' : '');
 
           btn.appendChild(miniAv);
           btn.appendChild(lbl);
@@ -1227,6 +1385,9 @@
             openCreatorPhotoZoom(idx);
           });
 
+          const avWrap = document.createElement('div');
+          avWrap.className = 'avatar-wrap';
+
           const av = document.createElement('div');
           av.className = 'grid-avatar';
           av.style.background = prof.color || '#222232';
@@ -1239,11 +1400,20 @@
             av.textContent = (prof.name || 'C').trim().charAt(0).toUpperCase() || 'C';
           }
 
+          avWrap.appendChild(av);
+
+          if (prof.live) {
+            const liveBadge = document.createElement('span');
+            liveBadge.className = 'live-pill';
+            liveBadge.textContent = 'LIVE';
+            avWrap.appendChild(liveBadge);
+          }
+
           const lbl = document.createElement('div');
           lbl.className = 'grid-label';
           lbl.textContent = prof.name || ('Creator ' + (idx + 1));
 
-          item.appendChild(av);
+          item.appendChild(avWrap);
           item.appendChild(lbl);
           grid.appendChild(item);
         });
@@ -1267,6 +1437,10 @@
           avatarHtml = '<img src="' + escapeHtml(prof.avatar) + '" alt="' + escapeHtml(prof.name) + '" />';
         }
 
+        const liveHtml = prof.live
+          ? '<span class="channel-live-badge">LIVE</span>'
+          : '';
+
         const joinText = goldUnlocked
           ? 'VIP Joined'
           : (silverUnlocked ? 'Silver Active' : 'Join');
@@ -1283,7 +1457,7 @@
           <div class="channel-user-row">
             <div class="channel-big-avatar" id="bannerBigAvatar" style="background:${escapeHtml(prof.color || '#222232')};">${avatarHtml}</div>
             <div style="min-width:0;flex:1;">
-              <div class="channel-name">${escapeHtml(prof.name)}</div>
+              <div class="channel-name">${escapeHtml(prof.name)}${liveHtml}</div>
               <div class="channel-meta">${escapeHtml(prof.handle)} &bull; ${escapeHtml(prof.subs)} &bull; ${TOTAL_SLOTS} videos</div>
             </div>
           </div>
@@ -1324,8 +1498,7 @@
           if (firstFree) openPlayerModal(firstFree);
         });
       }
-
-      function renderVideoFeed() {
+            function renderVideoFeed() {
         const feed = document.getElementById('videoFeed');
         if (!feed) return;
         feed.innerHTML = '';
@@ -1592,6 +1765,8 @@
         }
         const isUrl = /^https?:\/\//i.test(rawProof);
         const amount = selectedPlan === 'gold' ? 99 : 45;
+        const planLabel = selectedPlan === 'gold' ? '\u20b999' : '\u20b945';
+
         let list = [];
         try {
           list = JSON.parse(localStorage.getItem(REQ_STORAGE_KEY) || '[]');
@@ -1611,8 +1786,29 @@
         list.unshift(newReq);
         try { localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
 
+        try {
+          let opList = JSON.parse(localStorage.getItem(OP_UTR_KEY) || '[]');
+          if (!Array.isArray(opList)) opList = [];
+          opList.unshift({
+            id: newReq.id,
+            utr: isUrl ? newReq.id : rawProof,
+            plan: planLabel,
+            userUrl: isUrl ? rawProof : '',
+            status: 'pending',
+            createdAt: Date.now()
+          });
+          localStorage.setItem(OP_UTR_KEY, JSON.stringify(opList));
+        } catch (_) {}
+
         document.getElementById('utrProofInp').value = '';
         document.getElementById('planStatusMsg').textContent = 'Request ' + newReq.id + ' submitted! Operator approval pending.';
+      });
+
+      window.addEventListener('storage', function (ev) {
+        if (!ev || !ev.key || ev.key.startsWith('creator_') || ev.key.startsWith('ympc_')) {
+          loadState();
+          renderAll();
+        }
       });
 
       loadState();
@@ -1621,4 +1817,3 @@
   </script>
 </body>
 </html>
-  
