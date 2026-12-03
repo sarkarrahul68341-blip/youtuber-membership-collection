@@ -497,8 +497,8 @@
       color: #fff;
       border-color: var(--accent);
     }
-      </style>
-        <style>
+  </style>
+    <style>
     .video-feed {
       display: grid;
       grid-template-columns: 1fr;
@@ -544,72 +544,39 @@
       object-fit: contain;
     }
 
-    @keyframes lockGlowPulse {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(255, 209, 92, 0.25);
-      }
-      50% {
-        transform: scale(1.03);
-        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 209, 92, 0.28);
-      }
-    }
-
-    @keyframes blurAmbientShift {
-      0%, 100% {
-        filter: blur(18px) saturate(1.25) brightness(0.76);
-        transform: scale(1.08);
-      }
-      50% {
-        filter: blur(21px) saturate(1.4) brightness(0.84);
-        transform: scale(1.13);
-      }
-    }
-
-    .locked-card-box {
-      position: relative;
+    .locked-video-blur {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: blur(16px) saturate(1.25) brightness(0.8);
+      transform: scale(1.1);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .locked-overlay {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: radial-gradient(circle at 30% 25%, rgba(255, 46, 84, 0.34), rgba(255, 184, 0, 0.22) 52%, rgba(12, 12, 20, 0.96) 100%);
+      gap: 7px;
+      background: rgba(9, 9, 13, 0.25);
       text-align: center;
       padding: 16px;
-      overflow: hidden;
-    }
-
-    .locked-blur-layer {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 22% 28%, rgba(255, 46, 84, 0.48), transparent 55%),
-        radial-gradient(circle at 78% 68%, rgba(255, 184, 0, 0.38), transparent 58%),
-        linear-gradient(135deg, rgba(24, 24, 38, 0.92), rgba(10, 10, 16, 0.96));
-      animation: blurAmbientShift 4.2s ease-in-out infinite;
-      z-index: 0;
-    }
-
-    .locked-content-layer {
-      position: relative;
       z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
     }
 
     .lock-badge {
-      background: rgba(9, 9, 13, 0.92);
+      background: rgba(9, 9, 13, 0.9);
       color: var(--gold-soft);
-      border: 1px solid rgba(255, 209, 92, 0.5);
+      border: 1px solid rgba(255, 209, 92, 0.48);
       border-radius: 999px;
       padding: 6px 14px;
       font-size: 11px;
       font-weight: 900;
-      animation: lockGlowPulse 2.6s ease-in-out infinite;
     }
 
     .lock-sub {
@@ -732,8 +699,8 @@
       background: var(--gold);
       color: #09090d;
     }
-        </style>
-          <style>
+    </style>
+      <style>
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1619,25 +1586,48 @@
           durPill.textContent = vid.dur || '--:--';
 
           if (!unlocked) {
-            const lockedBox = document.createElement('div');
-            lockedBox.className = 'locked-card-box';
+            const bgVid = document.createElement('video');
+            bgVid.className = 'locked-video-blur';
+            bgVid.muted = true;
+            bgVid.playsInline = true;
+            bgVid.preload = 'metadata';
+            bgVid.disablePictureInPicture = true;
+            bgVid.setAttribute('controlsList', 'nodownload noplaybackrate');
+            bgVid.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+            if (vid.thumb) bgVid.poster = vid.thumb;
 
-            const blurLayer = document.createElement('div');
-            blurLayer.className = 'locked-blur-layer';
-
-            const contentLayer = document.createElement('div');
-            contentLayer.className = 'locked-content-layer';
-
+            const overlay = document.createElement('div');
+            overlay.className = 'locked-overlay';
             const badgeText = vid.tier === 'gold'
               ? '\ud83d\udd12 \u20b999 VIP Locked (1 Month Subscription)'
               : '\ud83d\udd12 \u20b945 Silver Locked (1 Month Subscription)';
-
-            contentLayer.innerHTML = '<div class="lock-badge">' + badgeText + '</div>'
+            overlay.innerHTML = '<div class="lock-badge">' + badgeText + '</div>'
               + '<div class="lock-sub">Tap to unlock ' + escapeHtml(prof.name) + '</div>';
 
-            lockedBox.appendChild(blurLayer);
-            lockedBox.appendChild(contentLayer);
-            thumbWrap.appendChild(lockedBox);
+            let previewTimer = null;
+            bgVid.addEventListener('loadedmetadata', function () {
+              const realFormatted = formatDuration(bgVid.duration);
+              if (realFormatted) {
+                durPill.textContent = realFormatted;
+                vid.dur = realFormatted;
+              }
+            });
+
+            bgVid.addEventListener('timeupdate', function () {
+              if (bgVid.currentTime >= 12) {
+                bgVid.pause();
+                bgVid.currentTime = 0;
+                if (previewTimer) clearTimeout(previewTimer);
+                previewTimer = setTimeout(function () {
+                  if (document.body.contains(bgVid)) {
+                    bgVid.play().catch(function () {});
+                  }
+                }, 1500);
+              }
+            });
+
+            thumbWrap.appendChild(bgVid);
+            thumbWrap.appendChild(overlay);
             thumbWrap.appendChild(durPill);
 
             thumbWrap.addEventListener('click', function () {
@@ -1645,17 +1635,10 @@
             });
 
             resolveVideoPlayableSrc(vid).then(function (src) {
-              if (!src || !document.body.contains(durPill) || vid.dur) return;
-              const probe = document.createElement('video');
-              probe.preload = 'metadata';
-              probe.src = src;
-              probe.addEventListener('loadedmetadata', function () {
-                const realFormatted = formatDuration(probe.duration);
-                if (realFormatted) {
-                  durPill.textContent = realFormatted;
-                  vid.dur = realFormatted;
-                }
-              });
+              if (!src || !document.body.contains(bgVid)) return;
+              bgVid.src = src;
+              bgVid.load();
+              bgVid.play().catch(function () {});
             });
           } else {
             const vidEl = document.createElement('video');
