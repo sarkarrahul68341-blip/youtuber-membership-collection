@@ -146,8 +146,8 @@
       <div class="footer-support-line">
         Help &amp; Support: <a href="mailto:Debobhai256@gmail.com">Debobhai256@gmail.com</a>
       </div>
-  </footer>
-      <style>
+            </footer>
+                <style>
       :root {
         --bg: #0f1117;
         --panel: #171a23;
@@ -336,8 +336,8 @@
         height: 100%;
         object-fit: cover;
       }
-          </style>
-              <style>
+        </style>
+            <style>
       .page-shell {
         max-width: 1120px;
         margin: 0 auto;
@@ -590,8 +590,8 @@
         color: var(--cyan);
         text-decoration: none;
       }
-        </style>
-            <style>
+            </style>
+                <style>
       .video-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -1155,8 +1155,8 @@
         font-weight: 800;
         color: #fff;
       }
-            </style>
-                <script>
+                </style>
+                    <script>
       const CREATOR_COUNT = 20;
       const SLOTS_PER_CREATOR = 30;
       const OPERATOR_PASSCODE = '524678';
@@ -1302,8 +1302,8 @@
           }
         });
       }
-                </script>
-                    <script>
+                    </script>
+                        <script>
       function getCreatorInfo(creatorId) {
         const id = Math.max(1, Math.min(CREATOR_COUNT, Number(creatorId) || 1));
         const custom =
@@ -1611,11 +1611,12 @@
         banner.appendChild(profileRow);
         banner.appendChild(btnRow);
       }
-                    </script>
-                        <script>
+                        </script>
+                            <script>
       const ZOOM_MODES = ['fit', 'fill', 'wide'];
       const SPEED_MODES = [0.5, 0.75, 1, 1.25, 1.5, 2];
       const QUALITY_MODES = ['Auto', '1080p HD', '720p', '480p'];
+      const LOCKED_PREVIEW_SECONDS = 15;
 
       function closeAllPlayerPopovers(exceptCard) {
         document.querySelectorAll('.slot-card').forEach(function (c) {
@@ -1792,6 +1793,8 @@
           const vid = document.createElement('video');
           vid.className = 'slot-thumb-video';
           vid.playsInline = true;
+          vid.autoplay = true;
+          vid.loop = true;
           vid.muted = true;
           vid.controlsList = 'nodownload noplaybackrate';
           vid.setAttribute('controlsList', 'nodownload noplaybackrate');
@@ -1800,6 +1803,15 @@
           vid.addEventListener('contextmenu', function (e) {
             e.preventDefault();
           });
+
+          if (isLocked) {
+            vid.addEventListener('timeupdate', function () {
+              if (vid.currentTime >= LOCKED_PREVIEW_SECONDS) {
+                vid.currentTime = 0;
+                vid.play().catch(function () {});
+              }
+            });
+          }
 
           thumbBox.appendChild(fallbackBg);
           thumbBox.appendChild(vid);
@@ -1820,10 +1832,19 @@
             const lockTitle = document.createElement('div');
             lockTitle.className = 'lock-title-overlay';
             lockTitle.textContent =
-              slot.tier === 'gold' ? '\u20B999 VIP Locked' : '\u20B945 Silver Locked';
+              slot.tier === 'gold'
+                ? '\u20B999 VIP Locked (15s Preview)'
+                : '\u20B945 Silver Locked (15s Preview)';
+
+            const lockSub = document.createElement('div');
+            lockSub.className = 'lock-title-overlay';
+            lockSub.style.fontSize = '0.7rem';
+            lockSub.style.opacity = '0.9';
+            lockSub.textContent = 'Tap to unlock ' + creatorInfo.name;
 
             lockOverlay.appendChild(ring);
             lockOverlay.appendChild(lockTitle);
+            lockOverlay.appendChild(lockSub);
             thumbBox.appendChild(lockOverlay);
           }
 
@@ -1948,7 +1969,7 @@
           card.appendChild(body);
           grid.appendChild(card);
 
-          attachSlotCardMedia(slot, vid);
+          attachSlotCardMedia(slot, vid, isLocked);
         }
       }
 
@@ -2004,12 +2025,13 @@
         return '';
       }
 
-      async function attachSlotCardMedia(slot, vid) {
+      async function attachSlotCardMedia(slot, vid, isLocked) {
         if (!slot || !vid) return;
         const srcUrl = await resolveSlotVideoSrc(slot);
         if (!srcUrl) return;
         setCardVideoSrc(vid, slot.key, srcUrl);
-        vid.muted = state.mutedSlots.has(slot.key);
+        vid.muted = isLocked ? true : state.mutedSlots.has(slot.key);
+        vid.currentTime = 0;
         vid.play().catch(function () {});
       }
 
