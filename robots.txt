@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://hul68341-blip.github.io/youtuber-membership-collection/sitemap.xml
